@@ -1,0 +1,25 @@
+{
+ "tail": "5 failed, 2053 passed in 56.70s",
+ "failed": [
+  "tests/test_fleet.py::test_login_card_follows_auth_state[raw0-info]",
+  "tests/test_fleet.py::test_login_card_follows_auth_state[raw1-attention]",
+  "tests/test_fleet.py::test_login_card_follows_auth_state[raw2-attention]",
+  "tests/test_fleet.py::test_login_card_follows_auth_state[raw3-attention]",
+  "tests/test_fleet.py::test_login_card_once_per_state_and_closed_when_fixed"
+ ],
+ "exit": 1,
+ "wall_s": 57.9,
+ "again": {
+  "tail": "5 failed in 3.22s",
+  "failed": [
+   "tests/test_fleet.py::test_login_card_follows_auth_state[raw0-info]",
+   "tests/test_fleet.py::test_login_card_follows_auth_state[raw1-attention]",
+   "tests/test_fleet.py::test_login_card_follows_auth_state[raw2-attention]",
+   "tests/test_fleet.py::test_login_card_follows_auth_state[raw3-attention]",
+   "tests/test_fleet.py::test_login_card_once_per_state_and_closed_when_fixed"
+  ],
+  "exit": 1,
+  "wall_s": 4.4
+ },
+ "caught": true
+}

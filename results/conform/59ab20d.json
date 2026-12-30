@@ -1,0 +1,7 @@
+{
+ "subject": "59ab20d",
+ "table": {
+  "ok": false,
+  "why": "Table.lean:230:28: error: Tactic `decide` proved that the proposition\n  ∀ (e : Edge),\n    e ∈ items →\n      e.kind = Kind.change ∨ e.kind = Kind.ops → e.target = St.done ∨ e.target = St.shipping → e.verified = true\nis false\n"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "tail": "3 failed, 2055 passed in 62.04s (0:01:02)",
+ "failed": [
+  "tests/test_live_check.py::test_chat_check_gives_up_on_a_stuck_turn",
+  "tests/test_live_check.py::test_chat_check_really_talks_and_leaves_nothing[False]",
+  "tests/test_live_check.py::test_chat_check_really_talks_and_leaves_nothing[True]"
+ ],
+ "exit": 1,
+ "wall_s": 63.1,
+ "again": {
+  "tail": "3 failed in 3.57s",
+  "failed": [
+   "tests/test_live_check.py::test_chat_check_gives_up_on_a_stuck_turn",
+   "tests/test_live_check.py::test_chat_check_really_talks_and_leaves_nothing[False]",
+   "tests/test_live_check.py::test_chat_check_really_talks_and_leaves_nothing[True]"
+  ],
+  "exit": 1,
+  "wall_s": 4.7
+ },
+ "caught": true
+}

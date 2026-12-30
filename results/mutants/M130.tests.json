@@ -1,0 +1,19 @@
+{
+ "tail": "2 failed, 2056 passed in 58.21s",
+ "failed": [
+  "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[always]",
+  "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[cancelled]"
+ ],
+ "exit": 1,
+ "wall_s": 59.4,
+ "again": {
+  "tail": "2 failed in 3.72s",
+  "failed": [
+   "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[always]",
+   "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[cancelled]"
+  ],
+  "exit": 1,
+  "wall_s": 4.9
+ },
+ "caught": true
+}

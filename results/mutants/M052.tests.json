@@ -1,0 +1,19 @@
+{
+ "tail": "2 failed, 2056 passed in 61.40s (0:01:01)",
+ "failed": [
+  "tests/test_work_manager.py::test_lost_deploy_due_is_repaired_by_tick_once",
+  "tests/test_work_manager.py::test_plan_on_restarting_repo_deploys_once_after_last_merge[rest_dropped]"
+ ],
+ "exit": 1,
+ "wall_s": 62.7,
+ "again": {
+  "tail": "2 failed in 4.08s",
+  "failed": [
+   "tests/test_work_manager.py::test_lost_deploy_due_is_repaired_by_tick_once",
+   "tests/test_work_manager.py::test_plan_on_restarting_repo_deploys_once_after_last_merge[rest_dropped]"
+  ],
+  "exit": 1,
+  "wall_s": 5.3
+ },
+ "caught": true
+}

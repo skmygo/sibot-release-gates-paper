@@ -1,0 +1,15 @@
+{
+ "caught": true,
+ "runs": 1,
+ "spent": {
+  "table+gate": 4.0,
+  "no fault": 0.1
+ },
+ "by": "no fault",
+ "detail": {
+  "rule": "error",
+  "where": "no fault",
+  "detail": "report: AttributeError(\"'NoneType' object has no attribute 'registry'\")"
+ },
+ "wall_s": 4.0
+}

@@ -1,0 +1,28 @@
+{
+ "caught": true,
+ "runs": 4506,
+ "spent": {
+  "table+gate": 5.6,
+  "no fault": 1.1,
+  "intake": 4.8,
+  "program": 240.5,
+  "random": 191.0,
+  "systematic": 368.8
+ },
+ "by": "systematic",
+ "detail": {
+  "where": [
+   "rpc",
+   66,
+   "die"
+  ],
+  "scenario": "push-bad",
+  "faults": 1,
+  "machines": 2,
+  "rule": "R3-stall",
+  "t": 12846.4,
+  "item": 1,
+  "state": "shipping"
+ },
+ "wall_s": 811.7
+}

@@ -1,0 +1,19 @@
+{
+ "tail": "2 failed, 2056 passed in 59.83s",
+ "failed": [
+  "tests/test_work_manager.py::test_merged_pr_handed_in_again_is_not_shipped[more_commits]",
+  "tests/test_work_manager.py::test_merged_pr_handed_in_again_is_not_shipped[reverted]"
+ ],
+ "exit": 1,
+ "wall_s": 61.2,
+ "again": {
+  "tail": "2 failed in 3.82s",
+  "failed": [
+   "tests/test_work_manager.py::test_merged_pr_handed_in_again_is_not_shipped[more_commits]",
+   "tests/test_work_manager.py::test_merged_pr_handed_in_again_is_not_shipped[reverted]"
+  ],
+  "exit": 1,
+  "wall_s": 4.8
+ },
+ "caught": true
+}

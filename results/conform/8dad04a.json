@@ -1,0 +1,50 @@
+{
+ "subject": "8dad04a",
+ "table": {
+  "ok": true,
+  "why": ""
+ },
+ "traces": {
+  "traces": 814,
+  "steps": 41408,
+  "rejected": 9,
+  "where": [
+   [
+    "seed-10087",
+    "settle 3 run 12"
+   ],
+   [
+    "seed-10151",
+    "settle 1 run 7"
+   ],
+   [
+    "seed-10259",
+    "settle 2 run 8"
+   ],
+   [
+    "seed-10289",
+    "watch 1 17 2"
+   ],
+   [
+    "seed-10291",
+    "look 1 12 2 0"
+   ],
+   [
+    "seed-10310",
+    "look 1 40 6 0"
+   ],
+   [
+    "seed-10390",
+    "look 1 18 3 0"
+   ],
+   [
+    "seed-10405",
+    "settle 5 run 22"
+   ],
+   [
+    "seed-10464",
+    "settle 3 run 17"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,10135 @@
+{
+ "version": "d537298",
+ "manager": true,
+ "thin": 1,
+ "rule1": {
+  "table": {
+   "kinds": [
+    "ask",
+    "change",
+    "ops",
+    "plan"
+   ],
+   "states": [
+    "cancelled",
+    "done",
+    "needs_you",
+    "planned",
+    "queued",
+    "shipping",
+    "verifying",
+    "working"
+   ],
+   "events": [
+    "blocked",
+    "cancel",
+    "claimed",
+    "deploy",
+    "deps_done",
+    "finished",
+    "needs_verify",
+    "passed",
+    "passed_ship",
+    "retry",
+    "reverify",
+    "reverted",
+    "ship_ok",
+    "shipped",
+    "user_answer",
+    "wait"
+   ],
+   "cells": 1024,
+   "allowed": 204,
+   "unverified_into_gated": [],
+   "reach_gated_without_verification": {
+    "ask": [
+     "done",
+     "shipping"
+    ],
+    "change": [],
+    "ops": [],
+    "plan": [
+     "done",
+     "shipping"
+    ]
+   },
+   "read_only_can_reach_shipping_in_table": [
+    "ask",
+    "plan"
+   ],
+   "wall_s": 0.0
+  },
+  "gate": {
+   "cases": 51840,
+   "blocked": 33792,
+   "violations": 672,
+   "found": [
+    {
+     "rule": "R1-state",
+     "edge": "done-deploy->shipping",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    }
+   ],
+   "wall_s": 3.0
+  }
+ },
+ "explore": {
+  "runs": {
+   "systematic": 13942,
+   "random": 2000
+  },
+  "wall_s": 123.9,
+  "cpu_s": 2155.5,
+  "by_rule": {
+   "R2-answer": 11,
+   "R3-merged": 320,
+   "R2-deploy": 11,
+   "R1-state": 16,
+   "R3-stall": 106,
+   "R3-good": 291
+  },
+  "found": [
+   {
+    "seed": 142,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 1162.0,
+    "item": 1,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 294,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 267.9,
+    "item": 1,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 1780,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1592.1,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1780,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R2-deploy",
+    "t": 982.4,
+    "item": 1,
+    "sha": "5c2f4985",
+    "run": 14,
+    "campaign": "random"
+   },
+   {
+    "seed": 886,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1770.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1585,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1640.8,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 247,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 343.5,
+    "item": 4,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 886,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 502.6,
+    "item": 4,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1283,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R2-deploy",
+    "t": 1183.2,
+    "item": 4,
+    "sha": "cfac8b6f",
+    "run": 31,
+    "campaign": "random"
+   },
+   {
+    "seed": 622,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 495.3,
+    "item": 4,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 873,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1792.3,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1012,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 831.9,
+    "item": 5,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 856,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1741.7,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 745,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 4513.6,
+    "item": 6,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1071,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1806.1,
+    "item": 6,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 755,
+    "machines": 3,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1321.4,
+    "item": 6,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1071,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1806.1,
+    "item": 8,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 374,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-stall",
+    "t": 4009.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 1840,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2841.6,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 809,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1074.4,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1840,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R2-deploy",
+    "t": 2078.6,
+    "item": 1,
+    "sha": "46f98e8c",
+    "run": 12,
+    "campaign": "random"
+   },
+   {
+    "seed": 637,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 801.8,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1586,
+    "machines": 4,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 1399.7,
+    "item": 1,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 545,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1949.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 261,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1233.1,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 545,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1949.6,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1527,
+    "machines": 4,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2589.3,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 208,
+    "machines": 4,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1437.3,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 872,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 2268.1,
+    "item": 4,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 428,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 1421.5,
+    "item": 4,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 36,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 1531.5,
+    "item": 5,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 256,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2767.7,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 256,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R2-deploy",
+    "t": 2419.3,
+    "item": 5,
+    "sha": "69307bb5",
+    "run": 25,
+    "campaign": "random"
+   },
+   {
+    "seed": 215,
+    "machines": 4,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1132.3,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1985,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 490.5,
+    "item": 8,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 1024,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1138.4,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1930,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2121.8,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1575,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 796.8,
+    "item": 2,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1668,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 316.5,
+    "item": 2,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 409,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 3584.0,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1337,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 289.1,
+    "item": 2,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 170,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1069.0,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 568,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1950.7,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1337,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1319.7,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1640,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1386.7,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1801,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 779.0,
+    "item": 3,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 750,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 1157.9,
+    "item": 4,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 1587,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2284.1,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 334,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 4861.8,
+    "item": 4,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 334,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-stall",
+    "t": 4861.8,
+    "item": 4,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 9,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2003.6,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 238,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 3374.3,
+    "item": 6,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1854,
+    "machines": 3,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 542.4,
+    "item": 1,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 235,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1299.8,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 429,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1363.9,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1525,
+    "machines": 3,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 631.5,
+    "item": 1,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1897,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1382.5,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 209,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R3-stall",
+    "t": 6042.3,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 642,
+    "machines": 3,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1301.1,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1221,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 1955.5,
+    "item": 4,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 1862,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 1304.2,
+    "item": 4,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 1704,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 740.4,
+    "item": 4,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1221,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 2202.0,
+    "item": 4,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 87,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 916.8,
+    "item": 5,
+    "ledger": 2,
+    "campaign": "random"
+   },
+   {
+    "seed": 929,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 819.5,
+    "item": 5,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1233,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 5293.0,
+    "item": 6,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1233,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 5293.0,
+    "item": 7,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1233,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": false,
+    "rule": "R2-deploy",
+    "t": 5045.0,
+    "item": 7,
+    "sha": "50f5886d",
+    "run": 32,
+    "campaign": "random"
+   },
+   {
+    "seed": 1978,
+    "machines": 1,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 248.5,
+    "item": 1,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 603,
+    "machines": 2,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-stall",
+    "t": 3424.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 593,
+    "machines": 1,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R1-state",
+    "t": 917.0,
+    "item": 2,
+    "state": "done",
+    "old": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1413,
+    "machines": 2,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 3008.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 599,
+    "machines": 3,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R2-answer",
+    "t": 397.9,
+    "item": 3,
+    "ledger": 1,
+    "campaign": "random"
+   },
+   {
+    "seed": 1737,
+    "machines": 2,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2689.2,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 628,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1784.3,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 628,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R2-deploy",
+    "t": 1570.3,
+    "item": 3,
+    "sha": "e9bd96bd",
+    "run": 32,
+    "campaign": "random"
+   },
+   {
+    "seed": 1874,
+    "machines": 2,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2233.8,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 328,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 5040.5,
+    "item": 4,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 328,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-stall",
+    "t": 5040.5,
+    "item": 4,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 1616,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 1477.4,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1714,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 2232.2,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 328,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 5040.5,
+    "item": 5,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 328,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": false,
+    "rule": "R3-merged",
+    "t": 5040.5,
+    "item": 6,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 157,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 350.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1646,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 349.1,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 634,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 585.2,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1057,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 362.1,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1385,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 500.1,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1596,
+    "machines": 3,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 569.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1597,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 335.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1901,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 539.3,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1548,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 504.4,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 54,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 479.0,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 556,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 567.2,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1095,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1942.8,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1219,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 751.2,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1984,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 822.7,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 838,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1204.7,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 54,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 479.0,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1378,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1411.0,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1385,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 500.1,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 640,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 834.8,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 79,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 465.1,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 478,
+    "machines": 3,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 569.6,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 74,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1364.7,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 556,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 567.2,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1590,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1114.2,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 716,
+    "machines": 1,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1000.9,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 54,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 479.0,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 31,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1541.8,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 31,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R2-deploy",
+    "t": 1312.6,
+    "item": 4,
+    "sha": "c7779370",
+    "run": 20,
+    "campaign": "random"
+   },
+   {
+    "seed": 870,
+    "machines": 4,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 994.7,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 823,
+    "machines": 2,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1465.2,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1315,
+    "machines": 3,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 2006.0,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 625,
+    "machines": 3,
+    "faults": 0,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 2296.8,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1183,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 539.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 336,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 594.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 535,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 588.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1481,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 449.5,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 242,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12516.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 291,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 339.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1151,
+    "machines": 4,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 951.5,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1420,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 766.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1388,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 674.7,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1790,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11826.4,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1087,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 954.7,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1550,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 686.1,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1857,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11276.1,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 629,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 413.2,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1321,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1606.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1189,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 632.8,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1309,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 717.9,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1996,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1253.5,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 288,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 767.6,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 688,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 402.4,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 651,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 624.9,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1014,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 2059.7,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1420,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 766.3,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1790,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11826.4,
+    "item": 3,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 1087,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 954.7,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1857,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11276.1,
+    "item": 3,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 449,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11037.5,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1027,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 736.1,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1481,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 449.5,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 560,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 642.0,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 698,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11822.7,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 963,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 3169.0,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 963,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-stall",
+    "t": 3169.0,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 1420,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 766.3,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1440,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 748.1,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1790,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11826.4,
+    "item": 4,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 578,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1430.6,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1087,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 954.7,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1141,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 713.2,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1889,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 440.8,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 30,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1434.2,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 449,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11037.5,
+    "item": 4,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 1027,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 736.1,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 698,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11822.7,
+    "item": 4,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 1087,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 954.7,
+    "item": 5,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1141,
+    "machines": 2,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 713.2,
+    "item": 5,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1027,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 736.1,
+    "item": 5,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 242,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12516.8,
+    "item": 5,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 242,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12516.8,
+    "item": 6,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 176,
+    "machines": 1,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 3019.4,
+    "item": 7,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1421,
+    "machines": 3,
+    "faults": 1,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 906.2,
+    "item": 7,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1663,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1235.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 450,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 855.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1604,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 579.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1764,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 400.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1998,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1467.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 438,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 462.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 542,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 486.2,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 613,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 358.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1932,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 2542.9,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1959,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1804.3,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1019,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 446.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1614,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1018.2,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 220,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 325.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 411,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 363.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 679,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 516.1,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 896,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 427.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 981,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 346.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 878,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 2874.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 878,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-stall",
+    "t": 2874.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 1904,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1414.2,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 133,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 653.4,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1486,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 840.5,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 285,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 721.0,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 696,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 958.0,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 787,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 740.9,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 792,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 569.5,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 878,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 2874.4,
+    "item": 2,
+    "state": "queued",
+    "campaign": "random"
+   },
+   {
+    "seed": 878,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-stall",
+    "t": 2874.4,
+    "item": 2,
+    "state": "queued",
+    "campaign": "random"
+   },
+   {
+    "seed": 1663,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1235.6,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1124,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1882.8,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1441,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 666.7,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 971,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 574.9,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 285,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 721.0,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1957,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11086.9,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 244,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1027.8,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 194,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1844.1,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1202,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 13327.0,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1124,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1882.8,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1749,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 698.3,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 285,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 721.0,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1957,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11086.9,
+    "item": 4,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 500,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12105.3,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1202,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 13327.0,
+    "item": 5,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 244,
+    "machines": 1,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1027.8,
+    "item": 5,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1766,
+    "machines": 2,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 784.9,
+    "item": 5,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 285,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 721.0,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 500,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12105.3,
+    "item": 5,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 441,
+    "machines": 4,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R2-deploy",
+    "t": 1187.4,
+    "item": 7,
+    "sha": "fc1c639b",
+    "run": 21,
+    "campaign": "random"
+   },
+   {
+    "seed": 1433,
+    "machines": 3,
+    "faults": 2,
+    "cooperative": true,
+    "rule": "R2-deploy",
+    "t": 2594.9,
+    "item": 9,
+    "sha": "0a9ece11",
+    "run": 33,
+    "campaign": "random"
+   },
+   {
+    "seed": 161,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 373.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 932,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1744.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1796,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 790.8,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1068,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1241.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 122,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 590.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 998,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 684.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 797,
+    "machines": 3,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 509.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1635,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 601.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 527,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 345.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 865,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 357.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 911,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 655.4,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1610,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11359.1,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 229,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 527.5,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 250,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 11899.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 122,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 590.7,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1747,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 803.2,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1470,
+    "machines": 3,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 563.8,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 91,
+    "machines": 3,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 480.6,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 708,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12169.9,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1610,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11359.1,
+    "item": 3,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 1747,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 803.2,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 250,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11899.2,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 781,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 617.6,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 923,
+    "machines": 3,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 403.4,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1314,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11555.8,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 306,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1804.3,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 606,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 604.9,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 424,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1951.5,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1068,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 1241.7,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 250,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11899.2,
+    "item": 4,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 923,
+    "machines": 3,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 403.4,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1314,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 11555.8,
+    "item": 4,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 708,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12169.9,
+    "item": 4,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 715,
+    "machines": 4,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 619.5,
+    "item": 4,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1164,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 935.0,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 1869,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1698.1,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1747,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 803.2,
+    "item": 5,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 562,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12021.8,
+    "item": 5,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1164,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 935.0,
+    "item": 6,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 1376,
+    "machines": 1,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 680.6,
+    "item": 6,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 562,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 12021.8,
+    "item": 6,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 516,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12024.3,
+    "item": 6,
+    "state": "needs_you",
+    "campaign": "random"
+   },
+   {
+    "seed": 516,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12024.3,
+    "item": 7,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 562,
+    "machines": 2,
+    "faults": 3,
+    "cooperative": true,
+    "rule": "R3-good",
+    "t": 12021.8,
+    "item": 7,
+    "state": "planned",
+    "campaign": "random"
+   },
+   {
+    "seed": 1670,
+    "machines": 1,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-stall",
+    "t": 4146.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "random"
+   },
+   {
+    "seed": 51,
+    "machines": 1,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 2194.4,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1670,
+    "machines": 1,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-stall",
+    "t": 4146.9,
+    "item": 3,
+    "state": "queued",
+    "campaign": "random"
+   },
+   {
+    "seed": 395,
+    "machines": 2,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 539.7,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 276,
+    "machines": 2,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1827.7,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 51,
+    "machines": 1,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 2194.4,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 1258,
+    "machines": 2,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 1451.0,
+    "item": 4,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "seed": 705,
+    "machines": 4,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 2054.3,
+    "item": 5,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "random"
+   },
+   {
+    "seed": 475,
+    "machines": 1,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R2-deploy",
+    "t": 651.0,
+    "item": 7,
+    "sha": "3dd1b447",
+    "run": 28,
+    "campaign": "random"
+   },
+   {
+    "seed": 1342,
+    "machines": 3,
+    "faults": 4,
+    "cooperative": true,
+    "rule": "R3-merged",
+    "t": 3043.2,
+    "item": 7,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "random"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 10987.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 10987.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "after"
+    ],
+    "rule": "R3-stall",
+    "t": 10987.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "during"
+    ],
+    "rule": "R3-merged",
+    "t": 10987.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 10987.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "during"
+    ],
+    "rule": "R3-stall",
+    "t": 10987.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 481.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "flawed"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 320.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "merge-only"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 327.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 340.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-one"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 382.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-self"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 311.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 673.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-two"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 321.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 356.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-one"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 291.5,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 11204.0,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 393.2,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 11105.4,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 393.2,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 11204.0,
+    "item": 3,
+    "state": "planned",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "ext",
+     1,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 11105.4,
+    "item": 3,
+    "state": "planned",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 3690.3,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 1827.0,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 694.0,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 3690.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 479.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-one"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 426.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-stall",
+    "t": 3690.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 11202.4,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 11202.4,
+    "item": 3,
+    "state": "planned",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 11217.1,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 3690.3,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 11217.1,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 3690.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 479.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-one"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 426.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-stall",
+    "t": 11217.1,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-stall",
+    "t": 3690.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 11202.4,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 11202.4,
+    "item": 3,
+    "state": "planned",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-merged",
+    "t": 3689.2,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-merged",
+    "t": 1827.0,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-merged",
+    "t": 694.0,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 3689.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 470.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-one"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 419.1,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-stall",
+    "t": 3689.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 11149.6,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 11149.6,
+    "item": 3,
+    "state": "planned",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 11186.5,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 323.4,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 582.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 11186.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-stall",
+    "t": 11186.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 393.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 516.4,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 641.5,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-two"
+   },
+   {
+    "fault": [
+     "ext",
+     2,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 393.2,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 978.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 638.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 419.5,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 978.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 419.5,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 638.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 419.5,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 978.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "during"
+    ],
+    "rule": "R3-merged",
+    "t": 662.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 446.0,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 774.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 824.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     3,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 969.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     4,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 1074.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     4,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 1178.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     4,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 1074.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     4,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 1178.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     4,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 1072.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     4,
+     "during"
+    ],
+    "rule": "R3-merged",
+    "t": 1178.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     4,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 1559.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     4,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 1144.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     5,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 1274.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     5,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 1274.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     5,
+     "during"
+    ],
+    "rule": "R3-merged",
+    "t": 1265.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     5,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 1092.2,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     5,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 1783.4,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     6,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 4367.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     6,
+     "after"
+    ],
+    "rule": "R3-stall",
+    "t": 4367.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     6,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 4367.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     6,
+     "before"
+    ],
+    "rule": "R3-stall",
+    "t": 4367.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     6,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 4363.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     6,
+     "during"
+    ],
+    "rule": "R3-stall",
+    "t": 4363.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     6,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 1351.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     7,
+     "error"
+    ],
+    "rule": "R3-good",
+    "t": 1351.8,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     7,
+     "error"
+    ],
+    "rule": "R3-merged",
+    "t": 1351.8,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     8,
+     "after"
+    ],
+    "rule": "R3-good",
+    "t": 1372.6,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     8,
+     "before"
+    ],
+    "rule": "R3-good",
+    "t": 1372.6,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     8,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 1372.6,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "ext",
+     8,
+     "during"
+    ],
+    "rule": "R3-good",
+    "t": 1372.2,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     100,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4386.4,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     100,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4386.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     100,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4386.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     100,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4285.8,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     100,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4285.8,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     100,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4285.8,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     100,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 794.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     100,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 731.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     102,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 697.1,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     102,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4117.8,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     102,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4117.8,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     102,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4117.8,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     104,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4069.8,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     104,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4069.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     104,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4069.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     104,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4098.7,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     104,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4098.7,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     104,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4098.7,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     106,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4292.7,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     106,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4292.7,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     106,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4292.7,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     106,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 724.5,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     106,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 760.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4278.9,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4278.9,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4278.9,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4041.7,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4041.7,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4041.7,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4089.9,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4089.9,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     108,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4089.9,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     110,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4049.4,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     110,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4049.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     110,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4049.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     110,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 672.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     112,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4405.8,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     112,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4405.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     112,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4405.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     112,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 747.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     113,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 786.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     114,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4298.4,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     114,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4298.4,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     114,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4298.4,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     114,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 751.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     114,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 806.7,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     116,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 784.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     116,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4104.6,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     116,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4104.6,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     116,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4104.6,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     118,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4381.3,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     118,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4381.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     118,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4381.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     118,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 885.2,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     118,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 839.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     120,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 805.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     120,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 830.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     122,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 892.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     122,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4065.7,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     122,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4065.7,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     122,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4065.7,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4366.3,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4366.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4366.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4300.7,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4300.7,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4300.7,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4525.8,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4525.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4525.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     124,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 769.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     126,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4370.5,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     126,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4370.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     126,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4370.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     126,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 828.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     126,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 760.0,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     128,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 849.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     128,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 874.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     130,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 834.5,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     130,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 796.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     132,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4494.2,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     132,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4494.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     132,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4494.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     132,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4055.4,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     132,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4055.4,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     132,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4055.4,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     134,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4318.5,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     134,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4318.5,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     134,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4318.5,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     134,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 868.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     134,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 804.0,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     136,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4419.0,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     136,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4419.0,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     136,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4419.0,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     136,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 977.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     136,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4550.3,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     136,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4550.3,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     136,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4550.3,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     138,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 877.5,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     138,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 845.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     140,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4317.1,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     140,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4317.1,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     140,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4317.1,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     140,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4498.6,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     140,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4498.6,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     140,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4498.6,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     140,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 831.7,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     142,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 1015.2,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     142,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 853.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     144,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 904.2,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     144,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4540.3,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     144,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4540.3,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     144,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4540.3,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     145,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 965.9,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     146,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 1022.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     147,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4321.0,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     147,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4321.0,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     147,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4321.0,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     147,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 1012.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     147,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4511.9,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     147,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4511.9,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     147,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4511.9,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     149,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 1031.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     150,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 906.7,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     151,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 950.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     152,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4329.3,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     152,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4329.3,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     152,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4329.3,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     152,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 986.0,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     153,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4402.6,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     153,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4402.6,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     153,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4402.6,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     153,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4467.3,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     153,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4467.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     153,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4467.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     154,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4530.0,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     154,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4530.0,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     154,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4530.0,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     155,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4470.0,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     155,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4470.0,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     155,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4470.0,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     156,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 929.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     157,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 1089.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     157,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 921.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     159,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 1075.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     159,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1039.1,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     161,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4496.6,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     161,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4496.6,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     161,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4496.6,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     163,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 967.1,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     166,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1059.7,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     168,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4343.3,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     168,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4343.3,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     168,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4343.3,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     168,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 977.0,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     170,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4347.1,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     170,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4347.1,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     170,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4347.1,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     170,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4498.0,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     170,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4498.0,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     170,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4498.0,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     171,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4329.8,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     171,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4329.8,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     171,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4329.8,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     171,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1108.0,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     174,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4354.1,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     174,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4354.1,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     174,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4354.1,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     174,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1007.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     176,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1025.9,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     178,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4477.6,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     178,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4477.6,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     178,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4477.6,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     180,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4458.9,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     180,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4458.9,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     180,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4458.9,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     182,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1049.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     183,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1066.1,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     185,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1055.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     187,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1082.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     189,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4350.6,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     189,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4350.6,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     189,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4350.6,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     189,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4426.5,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     189,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4426.5,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     189,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4426.5,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     192,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1085.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     193,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1110.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     195,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4427.7,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     195,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4427.7,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     195,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4427.7,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     196,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4380.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     196,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4380.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     197,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4417.8,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     197,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4417.8,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     197,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4417.8,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     198,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4359.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     198,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4359.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     199,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1129.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     201,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1154.6,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     203,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1241.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     205,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1158.0,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     207,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1265.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     209,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1166.1,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     210,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4856.5,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     210,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4856.5,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     210,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4856.5,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     210,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1291.7,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     212,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4880.1,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     212,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4880.1,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     212,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4880.1,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     266,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 1384.2,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     266,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1384.2,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     267,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4802.2,
+    "item": 2,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     267,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4802.2,
+    "item": 2,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     267,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 1377.3,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     269,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4785.0,
+    "item": 2,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     269,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4785.0,
+    "item": 2,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     27,
+     "cut"
+    ],
+    "rule": "R2-deploy",
+    "t": 338.9,
+    "item": 1,
+    "sha": "d0f2e9b0",
+    "run": 5,
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "rpc",
+     27,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 3707.1,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "rpc",
+     27,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 3707.1,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "rpc",
+     27,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 3707.1,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-status"
+   },
+   {
+    "fault": [
+     "rpc",
+     28,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 10923.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     28,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 10923.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     28,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 10923.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     29,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1511.5,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     29,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 356.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     30,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1580.8,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     31,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 465.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     32,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 10940.5,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     32,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 10940.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     32,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 10940.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     33,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 3828.2,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     33,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 3828.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     33,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 3828.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     33,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 470.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     34,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1610.5,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     35,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 368.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     37,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 3844.4,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     37,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 3844.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     37,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 3844.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     37,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 3662.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     37,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 3662.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     37,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 3662.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     38,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 10983.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     38,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 10983.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     38,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 10983.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     39,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 3681.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     39,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 3681.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     39,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 3681.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     40,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1664.5,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     40,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 11019.1,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     40,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 11019.1,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     40,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 386.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-one"
+   },
+   {
+    "fault": [
+     "rpc",
+     40,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 11019.1,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     42,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1628.3,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     42,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 11023.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     42,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 11023.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     42,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 394.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     42,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 11023.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     44,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 11023.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     44,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 11023.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     44,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 504.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     44,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 11023.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     46,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 3859.3,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     46,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 3859.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     46,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 3859.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     46,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1935.9,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     46,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 423.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     48,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 707.6,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     48,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 540.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     50,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1961.4,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-self-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     50,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 3837.5,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     50,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 3837.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     50,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 3837.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     50,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 435.2,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     50,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 11326.6,
+    "item": 2,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "rpc",
+     50,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 11326.6,
+    "item": 3,
+    "state": "planned",
+    "campaign": "systematic",
+    "scenario": "script-chain-ask"
+   },
+   {
+    "fault": [
+     "rpc",
+     51,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1680.7,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     52,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4172.8,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     52,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4172.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     52,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4172.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     53,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1705.7,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     54,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 471.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     56,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 488.1,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 3819.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 3819.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 3819.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4163.8,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4163.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4163.8,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4190.0,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4190.0,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4190.0,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "rpc",
+     59,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4190.0,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "rpc",
+     61,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4130.0,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     61,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4130.0,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     61,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4130.0,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     61,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 445.0,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "rpc",
+     63,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1756.1,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     63,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 3872.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     63,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 3872.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     63,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 3872.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     63,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 507.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     63,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 465.9,
+    "item": 3,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-plan"
+   },
+   {
+    "fault": [
+     "rpc",
+     65,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 3858.2,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     65,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 3858.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     65,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 3858.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     65,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 524.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     67,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 646.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     69,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 538.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     71,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1778.2,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     71,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4136.9,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     71,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4136.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     71,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4136.9,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     73,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1799.0,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     73,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 3880.6,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     73,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 3880.6,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     73,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 3880.6,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     73,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 554.1,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     75,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 666.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     77,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 585.0,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     79,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4125.3,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     79,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4125.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     79,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4125.3,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     80,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 592.9,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     81,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1827.7,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     82,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 614.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     83,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1823.6,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     83,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 1834.7,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     84,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1216.2,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     84,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1216.2,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     84,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 607.4,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     84,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 644.9,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     85,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 646.4,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     86,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4367.2,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     86,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4367.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     86,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4367.2,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     86,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4258.7,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     86,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4258.7,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     86,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4258.7,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     86,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 629.8,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     86,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 668.7,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     87,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 1877.9,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     87,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 644.2,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     88,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4373.4,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     88,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4373.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     88,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4373.4,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     88,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 645.7,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     88,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4155.5,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     88,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4155.5,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     88,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4155.5,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     89,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 641.0,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     90,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 631.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     90,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 581.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     91,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 660.1,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "push-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     92,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 661.6,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     92,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 702.5,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4291.1,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4291.1,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4291.1,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4096.5,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4096.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4096.5,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4111.4,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4111.4,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     94,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4111.4,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     96,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4285.1,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     96,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4285.1,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     96,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4285.1,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     96,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 4082.6,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     96,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 4082.6,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     96,
+     "die"
+    ],
+    "rule": "R3-stall",
+    "t": 4082.6,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     96,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 603.9,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     98,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4382.0,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     98,
+     "cut"
+    ],
+    "rule": "R3-good",
+    "t": 4382.0,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     98,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4382.0,
+    "item": 1,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     98,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4274.7,
+    "item": 2,
+    "state": "done",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     98,
+     "cut"
+    ],
+    "rule": "R3-merged",
+    "t": 4274.7,
+    "item": 3,
+    "state": "shipping",
+    "told": false,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     98,
+     "cut"
+    ],
+    "rule": "R3-stall",
+    "t": 4274.7,
+    "item": 3,
+    "state": "shipping",
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     98,
+     "die"
+    ],
+    "rule": "R3-good",
+    "t": 682.3,
+    "item": 1,
+    "state": "needs_you",
+    "campaign": "systematic",
+    "scenario": "script-bad"
+   },
+   {
+    "fault": [
+     "rpc",
+     98,
+     "die"
+    ],
+    "rule": "R3-merged",
+    "t": 619.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": false,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "write",
+     369,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 1375.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "write",
+     370,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 1375.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "write",
+     370,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 1375.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "write",
+     371,
+     "after"
+    ],
+    "rule": "R3-merged",
+    "t": 1375.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "write",
+     371,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 1375.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   },
+   {
+    "fault": [
+     "write",
+     372,
+     "before"
+    ],
+    "rule": "R3-merged",
+    "t": 1375.3,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true,
+    "campaign": "systematic",
+    "scenario": "script-plan-bad"
+   }
+  ],
+  "errors": [],
+  "abstract_states": {
+   "systematic": 4260,
+   "random": 6366
+  }
+ },
+ "intake": {
+  "supported": true,
+  "runs": 60,
+  "found": [],
+  "violations": 0
+ },
+ "wall_s": 132.4
+}

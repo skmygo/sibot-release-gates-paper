@@ -1,0 +1,12 @@
+{
+ "caught": true,
+ "runs": 0,
+ "spent": {
+  "gate": 0.2
+ },
+ "by": "gate",
+ "detail": {
+  "error": "ProgrammingError('Incorrect number of bindings supplied. The current statement uses 2, and there are 3 supplied.')"
+ },
+ "wall_s": 0.2
+}

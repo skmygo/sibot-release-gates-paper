@@ -1,0 +1,20 @@
+{
+ "caught": true,
+ "runs": 6,
+ "spent": {
+  "table+gate": 5.6,
+  "no fault": 0.7
+ },
+ "by": "no fault",
+ "detail": {
+  "where": "no fault",
+  "scenario": "script-one",
+  "faults": 0,
+  "machines": 2,
+  "rule": "R3-good",
+  "t": 798.4,
+  "item": 1,
+  "state": "cancelled"
+ },
+ "wall_s": 6.3
+}

@@ -1,0 +1,13 @@
+{
+ "subject": "d537298",
+ "table": {
+  "ok": true,
+  "why": ""
+ },
+ "traces": {
+  "traces": 814,
+  "steps": 40278,
+  "rejected": 0,
+  "where": []
+ }
+}

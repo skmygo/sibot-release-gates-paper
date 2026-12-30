@@ -1,0 +1,21 @@
+{
+ "tail": "3 failed, 2055 passed in 57.87s",
+ "failed": [
+  "tests/test_worker_script.py::test_merge_pr_already_merged_is_ok[view0-True-]",
+  "tests/test_worker_script.py::test_merge_pr_already_merged_is_ok[view1-False-head_moved]",
+  "tests/test_worker_script.py::test_merge_pr_already_merged_is_ok[view2-False-conflict]"
+ ],
+ "exit": 1,
+ "wall_s": 59.2,
+ "again": {
+  "tail": "3 failed in 1.82s",
+  "failed": [
+   "tests/test_worker_script.py::test_merge_pr_already_merged_is_ok[view0-True-]",
+   "tests/test_worker_script.py::test_merge_pr_already_merged_is_ok[view1-False-head_moved]",
+   "tests/test_worker_script.py::test_merge_pr_already_merged_is_ok[view2-False-conflict]"
+  ],
+  "exit": 1,
+  "wall_s": 2.8
+ },
+ "caught": true
+}

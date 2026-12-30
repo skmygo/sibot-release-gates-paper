@@ -11,6 +11,7 @@
 \emergencystretch=1.5em
 \newcommand{\code}[1]{\texttt{#1}}
 \input{generated/numbers}
+\input{generated/times}
 
 \title{When a Personal Agent Rewrites Itself:\\What Tests, Simulation, and Lean Each Catch in Its Release Rules}
 \author{}
@@ -191,7 +192,7 @@ is accepted and released.
 \paragraph{Doing an outside action once.}  Several recent studies inject faults around an agent's tool calls.  Xu~\cite{xu2026idempotency}
 shows that idempotency alone does not give recovery and that disabling reconciliation leaves outcomes ambiguous.  Li~\cite{li2026exactly}
 compares where exactly-once behaviour can be enforced and finds that when a write commits late, reading back is not enough.
-Our holes H1, H4 and H6 (\S\ref{sec:newest}) are instances of the same problem one level up, with a whole release as the action.
+Our holes H1, H4, H6 and H7 (\S\ref{sec:newest}) are instances of the same problem one level up, with a whole release as the action.
 Atomix~\cite{mohammadi2026atomix}, ACRFence~\cite{zheng2026acrfence}, verified tool calls~\cite{mansoor2026verified} and
 AgentFaultBench~\cite{gupta2026faultbench} treat retries, restores and recovery of tool calls.
 
@@ -217,7 +218,7 @@ happens elsewhere.
 defect that the tests had caught at once would never have been committed, so ``the tests of the time caught none'' is close to true
 by construction.  The loosened versions do not have this bias, and there the comparison is fair.
 \item \textbf{The simulator's author knew part of the answers.}  Five defects and all commit titles were known when the simulator was
-written.  The rules and the budget were fixed before the replay, except for two changes listed in the repository.
+written.  The rules and the budget were fixed before the replay, except for the changes listed in the repository (\code{docs/simulation.md}).
 \item \textbf{Model and program differ.}  Table~\ref{tab:gap} lists what the simulation leaves out.  The Lean theorems are about a model;
 the recorded traces show that the program did nothing the model forbids in the runs we made, not that it never will.
 \item \textbf{Violations need reading.}  Which defect caused a violation was decided by reading traces.  The deciding run is stored for every claim.

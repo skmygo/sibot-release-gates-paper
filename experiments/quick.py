@@ -65,7 +65,7 @@ def main() -> None:
             same = {k: v for k, v in now[layer].items() if k != "wall_s"} == {k: v for k, v in committed["rule1"][layer].items() if k != "wall_s"}
             say(f"rule 1, {layer} layer", same, f"{now[layer]['cells' if layer == 'table' else 'cases']} cases")
         got = subprocess.run([PYTHON, "experiments/holes.py", "--src", str(src), "--out", str(out)], cwd=ROOT, check=True, capture_output=True, text=True)
-        say("open holes", all(x["reproduced"] and not x["without_fault"] for x in json.loads(out.read_text(encoding="utf-8"))), f"{len(got.stdout.splitlines())} runs")
+        say("open holes", all(x["reproduced"] and not x["control"] for x in json.loads(out.read_text(encoding="utf-8"))), f"{len(got.stdout.splitlines())} runs")
 
     want: dict[Any, list[str]] = {("seed", s): [] for s in range(SEEDS)}
     for f in committed["explore"]["found"]:

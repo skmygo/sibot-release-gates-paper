@@ -1,0 +1,29 @@
+\appendix
+\section{All historical defects}\label{app:history}
+
+Tests: the full suite of the version before the fix.  Enum.: enumeration of rule 1.  Sim.: simulation.  Lean: the mechanical
+definition of \S\ref{sec:criterion}.  A bullet means caught.  A star marks the five defects named by the user in advance.
+
+{\small
+\begin{longtable}{@{}l l p{0.56\linewidth} c c c c@{}}
+\toprule
+ID & Rule & Defect & Tests & Enum. & Sim. & Lean \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{generated/history_all}
+\end{longtable}}
+
+\section{Loosened versions by operator}\label{app:operators}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Operator & Drawn & Tests & Enum.+sim. & Neither & Lean \\
+\midrule
+\input{generated/loosened_ops}
+\bottomrule
+\end{tabular}
+\end{table}

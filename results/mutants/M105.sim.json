@@ -1,0 +1,26 @@
+{
+ "caught": true,
+ "runs": 188,
+ "spent": {
+  "table+gate": 4.6,
+  "no fault": 1.2,
+  "intake": 4.7,
+  "program": 273.4,
+  "random": 35.5
+ },
+ "by": "random",
+ "detail": {
+  "where": {
+   "seed": 173
+  },
+  "scenario": "random-173",
+  "faults": 0,
+  "machines": 3,
+  "rule": "R2-deploy",
+  "t": 2374.7,
+  "item": 3,
+  "sha": "bb706d21",
+  "run": 37
+ },
+ "wall_s": 319.5
+}

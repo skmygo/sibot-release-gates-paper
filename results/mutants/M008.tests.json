@@ -1,0 +1,29 @@
+{
+ "tail": "7 failed, 2051 passed in 60.37s (0:01:00)",
+ "failed": [
+  "tests/test_work_machine.py::test_run_illegal_edges_raise[claimed-lease_expired]",
+  "tests/test_work_machine.py::test_run_illegal_edges_raise[interrupted-beat]",
+  "tests/test_work_machine.py::test_run_illegal_edges_raise[lost_contact-unclaim]",
+  "tests/test_work_machine.py::test_run_illegal_edges_raise[queued-beat]",
+  "tests/test_work_machine.py::test_run_illegal_edges_raise[queued-report_ok]",
+  "tests/test_work_machine.py::test_run_illegal_edges_raise[succeeded-beat]",
+  "tests/test_work_machine.py::test_terminal_states_have_no_exit"
+ ],
+ "exit": 1,
+ "wall_s": 61.7,
+ "again": {
+  "tail": "7 failed in 1.67s",
+  "failed": [
+   "tests/test_work_machine.py::test_run_illegal_edges_raise[claimed-lease_expired]",
+   "tests/test_work_machine.py::test_run_illegal_edges_raise[interrupted-beat]",
+   "tests/test_work_machine.py::test_run_illegal_edges_raise[lost_contact-unclaim]",
+   "tests/test_work_machine.py::test_run_illegal_edges_raise[queued-beat]",
+   "tests/test_work_machine.py::test_run_illegal_edges_raise[queued-report_ok]",
+   "tests/test_work_machine.py::test_run_illegal_edges_raise[succeeded-beat]",
+   "tests/test_work_machine.py::test_terminal_states_have_no_exit"
+  ],
+  "exit": 1,
+  "wall_s": 2.9
+ },
+ "caught": true
+}

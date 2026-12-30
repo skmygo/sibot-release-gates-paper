@@ -1,0 +1,19 @@
+{
+ "tail": "2 failed, 2056 passed in 57.81s",
+ "failed": [
+  "tests/test_work_board.py::test_trail_reads_as_words",
+  "tests/test_work_tools.py::test_pass_notes_reach_summary_status_and_card"
+ ],
+ "exit": 1,
+ "wall_s": 59.1,
+ "again": {
+  "tail": "2 failed in 4.05s",
+  "failed": [
+   "tests/test_work_board.py::test_trail_reads_as_words",
+   "tests/test_work_tools.py::test_pass_notes_reach_summary_status_and_card"
+  ],
+  "exit": 1,
+  "wall_s": 5.2
+ },
+ "caught": true
+}

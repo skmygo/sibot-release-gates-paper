@@ -1,0 +1,54 @@
+{
+ "subject": "0b7dc60",
+ "table": {
+  "ok": true,
+  "why": ""
+ },
+ "traces": {
+  "traces": 814,
+  "steps": 40871,
+  "rejected": 10,
+  "where": [
+   [
+    "seed-10087",
+    "settle 3 run 12"
+   ],
+   [
+    "seed-10151",
+    "settle 1 run 7"
+   ],
+   [
+    "seed-10247",
+    "settle 5 run 20"
+   ],
+   [
+    "seed-10289",
+    "watch 1 17 2"
+   ],
+   [
+    "seed-10291",
+    "look 1 12 2 0"
+   ],
+   [
+    "seed-10310",
+    "look 1 41 5 0"
+   ],
+   [
+    "seed-10317",
+    "watch 2 21 5"
+   ],
+   [
+    "seed-10390",
+    "look 1 18 3 0"
+   ],
+   [
+    "seed-10402",
+    "watch 2 31 3"
+   ],
+   [
+    "seed-10464",
+    "settle 3 run 17"
+   ]
+  ]
+ }
+}

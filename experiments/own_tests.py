@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
 import time
@@ -23,6 +24,7 @@ from pathlib import Path
 
 from versions import PYTHON, ROOT, export, git, history, sha
 
+SUITE_LIMIT_S = 900        # it takes about one minute
 LINE = re.compile(r"^(FAILED|ERROR) (\S+)")
 
 
@@ -39,10 +41,16 @@ def suite(src: Path, files: list[str] | None = None, workers: int = 4) -> dict:
             args.remove("--timeout=300")
         if "--full" not in (work / "tests/conftest.py").read_text(encoding="utf-8"):
             args.remove("--full")
-        res = subprocess.run(args, cwd=work, env=env, capture_output=True, text=True, timeout=1500)
-        bad = sorted({m[2] for line in res.stdout.splitlines() if (m := LINE.match(line))})
-        tail = res.stdout.strip().splitlines()[-1] if res.stdout.strip() else res.stderr[-300:]
-        return {"tail": tail, "failed": bad, "exit": res.returncode, "wall_s": round(time.monotonic() - started, 1)}
+        run = subprocess.Popen(args, cwd=work, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+        try:
+            out, err = run.communicate(timeout=SUITE_LIMIT_S)
+        except subprocess.TimeoutExpired:                    # the whole group: pytest's own workers would go on
+            os.killpg(run.pid, signal.SIGKILL)
+            run.communicate()
+            return {"tail": "did not finish", "failed": [], "exit": 124, "wall_s": round(time.monotonic() - started, 1)}
+        bad = sorted({m[2] for line in out.splitlines() if (m := LINE.match(line))})
+        tail = out.strip().splitlines()[-1] if out.strip() else err[-300:]
+        return {"tail": tail, "failed": bad, "exit": run.returncode, "wall_s": round(time.monotonic() - started, 1)}
 
 
 def one(fix: str) -> dict:

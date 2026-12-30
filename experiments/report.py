@@ -1,7 +1,7 @@
 """Turns the raw results into every number and table of the paper.
 
     python experiments/report.py [--check]
-Writes paper/generated/*.tex and results/summary.json; --check only compares with the files that are there.
+Writes paper/generated/*.tex, docs/summary.zh.md and results/summary.json; --check only compares with the files that are there.
 Reads files of this repository only, so it runs without the studied system.
 """
 
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import sys
 from collections import Counter
@@ -46,7 +47,7 @@ def pct(a: float, b: float) -> str:
     return f"{100 * a / b:.0f}\\%"
 
 
-def history() -> tuple[dict[str, Any], str, str]:
+def history() -> tuple[dict[str, Any], str, str, str]:
     data, own, claims, shown = read("data/history.json"), read("results/own_tests.json"), read("data/attribution.json")["defects"], read("results/attribution.json")
     lean = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "results/conform").glob("*.json")}
     rows, by_rule = [], {r: Counter() for r in RULES}
@@ -59,8 +60,8 @@ def history() -> tuple[dict[str, Any], str, str]:
         enum, sim = layer in ("table", "gate", "program"), layer in ("intake", "single", "random")
         v = lean.get(o["before"], {})
         table_broken, refused = not v["table"]["ok"], bool(v.get("traces", {}).get("rejected"))
-        row = {"id": d["id"], "rule": d["rule"], "what": d["what"], "given": bool(d.get("given")), "tests": tests, "enum": enum, "sim": sim,
-               "lean": claim.get("lean", False) and (table_broken or refused), "added_test_fails": o["fix_tests"]["exit"] not in (0, None)}
+        row = {"id": d["id"], "rule": d["rule"], "what": d["what"], "given": d["id"] in data["given"], "tests": tests, "enum": enum, "sim": sim,
+               "lean": claim.get("lean", False) and (table_broken or refused), "missed": None if layer else claim["missed"], "added_test_fails": o["fix_tests"]["exit"] not in (0, None)}
         rows.append(row)
         c = by_rule[d["rule"][:2]]
         c["n"] += 1
@@ -74,11 +75,16 @@ def history() -> tuple[dict[str, Any], str, str]:
     mark = {True: r"$\bullet$", False: "--"}
     big = "\n".join(f"{r['id']}{'*' if r['given'] else ''} & {r['rule']} & {tex(r['what'])} & {mark[r['tests']]} & {mark[r['enum']]} & {mark[r['sim']]} & {mark[r['lean']]} \\\\"
                     for r in rows)
-    facts = {"rows": rows, "total": {k: total[k] for k in keys}, "commits": len({d["fix"] for d in data["included"]}),
+    facts = {"rows": rows, "total": {k: total[k] for k in keys}, "commits": len({c for d in data["included"] for c in (d["fix"], *d.get("also", ()))}),
              "excluded": sum(len(v.split()) if isinstance(v, str) else len(v) for v in data["excluded"].values()),
              "given": sum(r["given"] for r in rows), "given_caught": sum(r["given"] and (r["enum"] or r["sim"]) for r in rows),
              "added_tests_fail": sum(r["added_test_fails"] for r in rows)}
-    return facts, small, big
+    labels, why = read("data/attribution.json")["classes"], Counter(r["missed"] for r in rows if r["missed"])
+    facts["missed"] = dict(why)
+    missed = "\n".join(f"{tex(labels[k])} & {', '.join(r['id'] for r in rows if r['missed'] == k)} & {why[k]} \\\\" for k in labels)
+    if facts["commits"] + facts["excluded"] != data["universe"]["commits"]:
+        sys.exit("some commit is neither included nor excluded")
+    return facts, small, big, missed
 
 
 def loosened() -> tuple[dict[str, Any], str, str, str]:
@@ -129,7 +135,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    hist, hist_small, hist_big = history()
+    hist, hist_small, hist_big, hist_missed = history()
     loose, loose_small, loose_ops, loose_missed = loosened()
     newest, lean = read(f"results/versions/{NEWEST}.json"), read(f"results/conform/{NEWEST}.json")
     sat, holes, flaky, size = read("results/saturation.json"), read("results/holes.json"), read("results/flaky.json"), read("results/size.json")
@@ -142,7 +148,8 @@ def main() -> None:
         "SysCommits": size["commits"], "SysTests": size["tests"], "SysCoreLines": size["server_lines"], "SysWorkerLines": size["worker_lines"],
         "HistUniverse": hist["excluded"] + hist["commits"], "HistDefects": h["n"], "HistCommits": hist["commits"], "HistExcluded": hist["excluded"],
         "HistTests": h["tests"], "HistEnum": h["enum"], "HistSim": h["sim"], "HistEither": h["either"], "HistMissed": h["n"] - h["either"], "HistLean": h["lean"],
-        "HistGivenCaught": hist["given_caught"], "HistAdded": hist["added_tests_fail"],
+        "HistGivenCaught": hist["given_caught"], **{f"HistMiss{k.title().replace('_', '')}": hist["missed"].get(k, 0) for k in ("no_program", "outside", "scenario", "judge", "not_hit")},
+        "HistAdded": hist["added_tests_fail"],
         "HistRuns": sum(sum(v["explore"]["runs"].values()) for v in every if "explore" in v), "HistVersions": len(every),
         "TabCells": rule1["table"]["cells"], "TabAllowed": rule1["table"]["allowed"], "GateCases": rule1["gate"]["cases"], "GateBad": rule1["gate"]["violations"],
         "ProgCases": rule1["program"]["cases"], "ProgBad": rule1["program"]["violations"], "AskShapes": rule1["program"]["read_only_cases"],
@@ -156,14 +163,18 @@ def main() -> None:
     }
     text = {k: num(v) for k, v in n.items()}
     text |= {"MutTestsPct": pct(m["tests"], m["n"]), "MutSimPct": pct(m["sim"], m["n"]), "MutEitherPct": pct(m["n"] - m["neither"], m["n"]),
-             "SatNew": f"{100 * sat['large']['new_share']:.1f}\\%", "SatFresh": f"{100 * sat['same_scale_fresh_seeds']['new_share']:.1f}\\%",
-             "TestsMedian": str(loose["median_s"]["tests"]), "SimCaughtMedian": str(loose["median_s"]["sim_caught"]), "SimCleanMedian": num(loose["median_s"]["sim_clean"])}
+             "SatNew": f"{100 * sat['large']['new_share']:.1f}\\%", "SatFresh": f"{100 * sat['same_scale_fresh_seeds']['new_share']:.1f}\\%"}
+    spent = loose.pop("median_s")                            # measured times differ from run to run, so they have files of their own
+    times = {"TestsMedian": num(spent["tests"]), "SimCaughtMedian": num(spent["sim_caught"]), "SimCleanMedian": num(spent["sim_clean"])}
     files = {
+        "times.tex": "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in times.items()),
         "numbers.tex": "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in text.items()),
-        "history.tex": hist_small, "history_all.tex": hist_big, "loosened.tex": loose_small, "loosened_ops.tex": loose_ops, "loosened_missed.tex": loose_missed,
+        "history.tex": hist_small, "history_all.tex": hist_big, "history_missed.tex": hist_missed, "loosened.tex": loose_small, "loosened_ops.tex": loose_ops, "loosened_missed.tex": loose_missed,
     }
     # rows for tabular: no newline token may follow the last \\, or booktabs' rules complain
-    outputs = {ROOT / "paper/generated" / k: "% generated by experiments/report.py\n" + v.rstrip("\n") + ("\n" if k == "numbers.tex" else "%\n") for k, v in files.items()}
+    outputs = {ROOT / "paper/generated" / k: "% generated by experiments/report.py\n" + v.rstrip("\n") + ("\n" if k in ("numbers.tex", "times.tex") else "%\n") for k, v in files.items()}
+    plain = {k: v.replace("{,}", ",").replace("\\%", "%") for k, v in text.items()}
+    outputs[ROOT / "docs/summary.zh.md"] = re.sub(r"\{\{(\w+)\}\}", lambda m: plain[m[1]], (ROOT / "docs/summary.zh.in.md").read_text(encoding="utf-8"))
     outputs[ROOT / "results/summary.json"] = json.dumps({"numbers": n, "history": hist, "loosened": loose}, ensure_ascii=False, indent=1) + "\n"
     stale = [p for p, v in outputs.items() if not p.exists() or p.read_text(encoding="utf-8") != v]
     if a.check:

@@ -1,0 +1,509 @@
+{
+ "096e1c7": {
+  "before": "ab075be",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_worker_bg.py::test_blocked_mark_only_counts_when_nothing_moves[stale-done]"
+   ],
+   "tail": "1 failed, 78 passed in 22.47s",
+   "wall_s": 23.4
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "2054 passed in 127.94s (0:02:07)",
+   "wall_s": 128.9
+  }
+ },
+ "0b7c4e0": {
+  "before": "59ab20d",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_machine.py",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-before-owner-changed-again]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-of-older-attempt]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[kind-rewritten-by-set_item]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[kind-rewritten-by-transition-facts]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[ops-needs_you-passed]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[override-not-by-you]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[owner-reports-PASS-itself]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[owner-run-relabelled-verifier]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[queued-blocked-needs_you-passed]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[queued-blocked-needs_you-ship_ok]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[verdict-column-set-by-hand]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[verifier-FAIL]",
+    "tests/test_work_store.py::test_change_cannot_skip_verification[verifying-without-verifier-run]",
+    "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[budget-False]",
+    "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[restart-False]",
+    "tests/test_work_store.py::test_verified_change_can_finish[you-override]"
+   ],
+   "tail": "16 failed, 11 passed, 1 error in 3.19s",
+   "wall_s": 4.2
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1650 passed in 49.94s",
+   "wall_s": 50.9
+  }
+ },
+ "0b7dc60": {
+  "before": "1d7f41e",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_policy.py::test_forbidden_paths[si_bot-app/prompting/repos.yaml-True]",
+    "tests/test_worker_script.py::test_deploy_guard_waits_for_the_merged_build[False]",
+    "tests/test_worker_script.py::test_deploy_guard_waits_for_the_merged_build[True]"
+   ],
+   "tail": "3 failed, 124 passed in 11.79s",
+   "wall_s": 12.9
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1644 passed in 37.49s",
+   "wall_s": 38.7
+  }
+ },
+ "0e5d8f5": {
+  "before": "ee4cac2",
+  "fix_tests": {
+   "exit": 3,
+   "failed": [],
+   "tail": "26 passed in 2.05s",
+   "wall_s": 3.0
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1717 passed in 44.07s",
+   "wall_s": 45.1
+  }
+ },
+ "35694b5": {
+  "before": "5b419b9",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_turns.py::test_concurrent_same_client_id_joins_first_turn[new]"
+   ],
+   "tail": "1 failed, 14 passed in 4.85s",
+   "wall_s": 5.6
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1634 passed in 34.83s",
+   "wall_s": 35.7
+  }
+ },
+ "5371834": {
+  "before": "0bc671d",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_handoff.py"
+   ],
+   "tail": "1 error in 1.63s",
+   "wall_s": 2.8
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1958 passed in 46.83s",
+   "wall_s": 47.8
+  }
+ },
+ "53cb139": {
+  "before": "e72ec39",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_handoff.py::test_planner_out_of_continuations_after_waiting_is_not_stuck",
+    "tests/test_work_manager.py::test_fixed_version_is_shipped_when_the_bad_one_already_was",
+    "tests/test_work_manager.py::test_instruction_added_in_the_last_round_is_followed[run]",
+    "tests/test_work_manager.py::test_instruction_added_in_the_last_round_is_followed[verify]",
+    "tests/test_work_manager.py::test_machine_that_comes_back_still_gets_to_report",
+    "tests/test_work_manager.py::test_merged_pr_handed_in_again_is_not_shipped[more_commits]",
+    "tests/test_work_manager.py::test_merged_pr_handed_in_again_is_not_shipped[other_url]",
+    "tests/test_work_manager.py::test_merged_pr_handed_in_again_is_not_shipped[reverted]",
+    "tests/test_work_manager.py::test_orphan_waits_for_a_report_that_was_just_handed_in",
+    "tests/test_work_manager.py::test_outage_card_closes_when_nothing_had_to_change",
+    "tests/test_work_manager.py::test_requested_delivery_and_scope_survive_planning[False]",
+    "tests/test_work_manager.py::test_requested_delivery_and_scope_survive_planning[True]",
+    "tests/test_work_manager.py::test_steer_is_stamped_after_the_claim_it_missed",
+    "tests/test_work_manager.py::test_unpushed_work_stays_pinned_after_a_run_that_never_started",
+    "tests/test_work_scheduler.py",
+    "tests/test_work_stall.py::test_choosing_to_change_the_code_is_not_a_recheck"
+   ],
+   "tail": "15 failed, 89 passed, 1 error in 10.13s",
+   "wall_s": 11.5
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1972 passed in 129.45s (0:02:09)",
+   "wall_s": 130.9
+  }
+ },
+ "53d6ec6": {
+  "before": "9a0cebc",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_fleet.py::test_report_ended_maps_to_run_state[body8-failed-blocked]",
+    "tests/test_worker_bg.py::test_turn_end_judged_as_asking_is_done"
+   ],
+   "tail": "2 failed, 62 passed in 10.54s",
+   "wall_s": 11.8
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1866 passed in 49.39s",
+   "wall_s": 50.6
+  }
+ },
+ "58e5e24": {
+  "before": "24a3a45",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_manager.py::test_plan_child_naming_an_unknown_machine_is_not_pinned"
+   ],
+   "tail": "1 failed, 32 passed in 6.60s",
+   "wall_s": 8.3
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1577 passed in 33.81s",
+   "wall_s": 34.8
+  }
+ },
+ "6ad1b09": {
+  "before": "8dad04a",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_briefs.py::test_remote_repo_workdir_never_names_placement[owner-commit]",
+    "tests/test_briefs.py::test_remote_repo_workdir_never_names_placement[planner-commit]",
+    "tests/test_briefs.py::test_remote_repo_workdir_never_names_placement[verifier-commit]",
+    "tests/test_work_machine.py::test_change_and_ops_cannot_finish_without_verifying",
+    "tests/test_work_machine.py::test_terminal_states_have_no_exit",
+    "tests/test_work_manager.py::test_plan_on_restarting_repo_deploys_once_after_last_merge[chain_to_ask]",
+    "tests/test_work_manager.py::test_plan_on_restarting_repo_deploys_once_after_last_merge[leaves]",
+    "tests/test_work_manager.py::test_plan_on_restarting_repo_deploys_once_after_last_merge[rest_dropped_busy]",
+    "tests/test_work_scheduler.py::test_one_deploy_per_repo_at_a_time",
+    "tests/test_worker_bg.py::test_stop_command_wip_commits_worktree_only[commit-pause-False]",
+    "tests/test_worker_script.py::test_two_deploys_of_one_repo_never_overlap"
+   ],
+   "tail": "11 failed, 207 passed in 22.69s",
+   "wall_s": 23.7
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1735 passed in 40.98s",
+   "wall_s": 42.2
+  }
+ },
+ "7341260": {
+  "before": "f4f64b1",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[False]",
+    "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[True]",
+    "tests/test_worker_script.py::test_combined_deploy_reverts_every_merge"
+   ],
+   "tail": "3 failed, 88 passed in 18.37s",
+   "wall_s": 19.4
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1742 passed in 39.95s",
+   "wall_s": 40.9
+  }
+ },
+ "739211f": {
+  "before": "7716532",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_worker_bg.py::test_restart_adopts_live_session",
+    "tests/test_worker_bg.py::test_slow_setup_keeps_beating_and_honours_stop[cancel]",
+    "tests/test_worker_bg.py::test_slow_setup_keeps_beating_and_honours_stop[continue]",
+    "tests/test_worker_bg.py::test_slow_setup_keeps_beating_and_honours_stop[superseded]"
+   ],
+   "tail": "4 failed, 13 passed in 8.51s",
+   "wall_s": 9.5
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1645 passed in 31.13s",
+   "wall_s": 31.9
+  }
+ },
+ "7716532": {
+  "before": "4b07e0d",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_worker_script.py::test_deploy_guard_refuses_commit_not_on_branch[cherry_picked_onto_main]",
+    "tests/test_worker_script.py::test_deploy_guard_refuses_commit_not_on_branch[not_a_sha]"
+   ],
+   "tail": "2 failed, 20 passed in 9.60s",
+   "wall_s": 10.9
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1642 passed in 30.90s",
+   "wall_s": 32.0
+  }
+ },
+ "858cc8f": {
+  "before": "4fcd8e7",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_ledger.py::test_inbox_typed_answer_needs_text_and_an_ask_on_the_card",
+    "tests/test_work_manager.py::test_typed_answer_on_ship_never_merges"
+   ],
+   "tail": "2 failed, 48 passed in 4.71s",
+   "wall_s": 5.8
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1825 passed in 45.18s",
+   "wall_s": 46.4
+  }
+ },
+ "92b02cf": {
+  "before": "cc2d2a9",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_manager.py::test_contradictory_pass_is_a_gap[report0]",
+    "tests/test_work_manager.py::test_contradictory_pass_is_a_gap[report1]",
+    "tests/test_work_manager.py::test_contradictory_pass_is_a_gap[report2]"
+   ],
+   "tail": "3 failed, 25 passed in 3.62s",
+   "wall_s": 4.5
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1722 passed in 38.36s",
+   "wall_s": 39.3
+  }
+ },
+ "94663ed": {
+  "before": "2310d8b",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_scheduler.py::test_offer_to_full_pinned_machine_is_claimed_later"
+   ],
+   "tail": "1 failed, 21 passed in 2.68s",
+   "wall_s": 3.4
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1871 passed in 48.26s",
+   "wall_s": 49.5
+  }
+ },
+ "99e09ff": {
+  "before": "ee14529",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_worker_bg.py::test_open_foreground_tool_marks_busy_until_it_returns"
+   ],
+   "tail": "1 failed, 54 passed in 26.57s",
+   "wall_s": 27.6
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1649 passed in 36.44s",
+   "wall_s": 37.7
+  }
+ },
+ "9be3578": {
+  "before": "11f26f8",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[runs]",
+    "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[work_items]"
+   ],
+   "tail": "2 failed, 14 passed in 7.83s",
+   "wall_s": 9.6
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1758 passed in 60.51s (0:01:00)",
+   "wall_s": 62.4
+  }
+ },
+ "b3c10ef": {
+  "before": "087d4a3",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_manager.py::test_concurrent_answers_only_one_counts"
+   ],
+   "tail": "1 failed, 30 passed in 2.94s",
+   "wall_s": 3.6
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1727 passed in 36.24s",
+   "wall_s": 37.3
+  }
+ },
+ "b615d00": {
+  "before": "99e09ff",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_worker_script.py::test_deploy_guard_passes_a_newer_build_that_contains_the_merge[newer]"
+   ],
+   "tail": "1 failed, 34 passed in 12.74s",
+   "wall_s": 14.0
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1651 passed in 37.89s",
+   "wall_s": 38.9
+  }
+ },
+ "bb3fc73": {
+  "before": "cdb2a3a",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_manager.py::test_plan_children_go_to_the_machine_the_planner_named"
+   ],
+   "tail": "1 failed, 31 passed in 3.61s",
+   "wall_s": 4.7
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1569 passed in 37.97s",
+   "wall_s": 39.2
+  }
+ },
+ "bff1c0a": {
+  "before": "739d523",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_manager.py::test_pr_reported_as_a_number_is_merged[7_0]",
+    "tests/test_work_manager.py::test_pr_reported_as_a_number_is_merged[7_1]"
+   ],
+   "tail": "2 failed, 80 passed in 5.22s",
+   "wall_s": 5.9
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "2110 passed in 58.49s",
+   "wall_s": 59.7
+  }
+ },
+ "cc2d2a9": {
+  "before": "0ec9bc2",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_manager.py::test_answer_resumes_where_it_blocked[gap]",
+    "tests/test_work_manager.py::test_verifier_gap_escalates_then_asks_what_is_missing"
+   ],
+   "tail": "2 failed, 23 passed in 3.05s",
+   "wall_s": 4.0
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1722 passed in 39.38s",
+   "wall_s": 40.4
+  }
+ },
+ "d583b29": {
+  "before": "7341260",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_machine.py::test_terminal_states_have_no_exit",
+    "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[True]"
+   ],
+   "tail": "2 failed, 112 passed in 5.09s",
+   "wall_s": 6.2
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1745 passed in 48.63s",
+   "wall_s": 49.8
+  }
+ },
+ "e72ec39": {
+  "before": "d537298",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_briefs.py",
+    "tests/test_ledger.py",
+    "tests/test_prompts.py::test_bad_machine_data_is_rejected[patch4]",
+    "tests/test_registry.py::test_seed_deploy_sets_listed_repos_only",
+    "tests/test_work_handoff.py",
+    "tests/test_work_machine.py::test_change_and_ops_cannot_finish_without_verifying",
+    "tests/test_work_manager.py",
+    "tests/test_work_policy.py",
+    "tests/test_work_scheduler.py",
+    "tests/test_work_stall.py",
+    "tests/test_worker_script.py::test_changed_files_list_both_ends_of_a_rename"
+   ],
+   "tail": "4 failed, 250 passed, 7 errors in 132.01s (0:02:12)",
+   "wall_s": 133.2
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "2026 passed in 187.42s (0:03:07)",
+   "wall_s": 189.8
+  }
+ },
+ "f4f64b1": {
+  "before": "6ad1b09",
+  "fix_tests": {
+   "exit": 1,
+   "failed": [
+    "tests/test_work_manager.py::test_lost_deploy_due_is_repaired_by_tick_once"
+   ],
+   "tail": "1 failed, 42 passed in 4.52s",
+   "wall_s": 5.7
+  },
+  "own": {
+   "exit": 0,
+   "failed": [],
+   "tail": "1741 passed in 42.19s",
+   "wall_s": 43.3
+  }
+ }
+}

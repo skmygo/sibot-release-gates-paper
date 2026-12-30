@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 61.02s (0:01:01)",
+ "failed": [
+  "tests/test_work_store.py::test_change_cannot_skip_verification[override-not-by-you]"
+ ],
+ "exit": 1,
+ "wall_s": 62.1,
+ "again": {
+  "tail": "1 failed in 1.52s",
+  "failed": [
+   "tests/test_work_store.py::test_change_cannot_skip_verification[override-not-by-you]"
+  ],
+  "exit": 1,
+  "wall_s": 2.1
+ },
+ "caught": true
+}

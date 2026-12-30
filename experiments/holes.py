@@ -30,7 +30,12 @@ CASES: list[dict[str, Any]] = [
      "what": "the dispatcher releases itself, the new version does not start, and the one worker that was to roll it back dies: nobody is left"},
     {"id": "H6", "scenario": "script-one", "fault": ("ext", 2, "after"), "rule": "R2-deploy", "found_by": "Lean model",
      "what": "worker dies between release and report, and the next worker's one look at the version gets no answer: released again"},
+    {"id": "H7", "scenario": "status-two-plans", "fault": None, "rule": "R2-deploy", "found_by": "simulation",
+     "what": "same kind of setting as H1, no fault: a bad change is rolled back while a second change waits for its release; the rollback "
+             "releases both, then the second change releases the same commit again"},
 ]
+TWO_PLANS = [ItemSpec(kind="plan", plan=[{"key": "a"}]), ItemSpec(kind="plan", plan=[{"key": "b", "tag": "bad"}])]
+SCENARIO["status-two-plans"] = Scenario("status-two-plans", "script-status", TWO_PLANS)
 
 
 def main() -> None:
@@ -41,17 +46,23 @@ def main() -> None:
     sut = load(a.src)
     out = []
     for case in CASES:
-        kind, k, what = case["fault"]
         sc: Scenario = SCENARIO[case["scenario"]]
-        calm = Sim(sut, sc).run()["violations"]
-        if case["id"] == "H6":
-            sim: Any = Flaky(sut, Scenario("script-one", "script", [ItemSpec()]), 0, Planned({(kind, k): what}))
+        sim: Any
+        if case["fault"] is None:            # needs no fault: the control is the same run with a version to look for
+            calm, sim = Sim(sut, Scenario(sc.name, "script", sc.items)).run()["violations"], Sim(sut, sc)
+        else:
+            kind, k, what = case["fault"]
+            calm = Sim(sut, sc).run()["violations"]
+        if case["fault"] is None:
+            pass
+        elif case["id"] == "H6":
+            sim = Flaky(sut, Scenario("script-one", "script", [ItemSpec()]), 0, Planned({(kind, k): what}))
             sim.nth, sim.seen = 2, set()
         else:
             sim = Sim(sut, sc, faults=Planned({(kind, k): what}))
         got = sim.run()["violations"]
-        out.append({**case, "without_fault": len(calm), "reproduced": any(v["rule"] == case["rule"] for v in got), "violations": got})
-        print(case["id"], out[-1]["reproduced"], [v["rule"] for v in got], "without fault:", len(calm))
+        out.append({**case, "control": len(calm), "reproduced": any(v["rule"] == case["rule"] for v in got), "violations": got})
+        print(case["id"], out[-1]["reproduced"], [v["rule"] for v in got], "control:", len(calm))
     if a.out:
         Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 

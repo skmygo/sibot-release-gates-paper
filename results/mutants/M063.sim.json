@@ -1,0 +1,22 @@
+{
+ "caught": true,
+ "runs": 10,
+ "spent": {
+  "table+gate": 5.7,
+  "no fault": 1.0
+ },
+ "by": "no fault",
+ "detail": {
+  "where": "no fault",
+  "scenario": "script-plan-bad",
+  "faults": 0,
+  "machines": 2,
+  "rule": "R3-merged",
+  "t": 11320.5,
+  "item": 2,
+  "state": "done",
+  "told": false,
+  "reverted": true
+ },
+ "wall_s": 6.6
+}

@@ -1,0 +1,15 @@
+{
+ "caught": true,
+ "runs": 14,
+ "spent": {
+  "table+gate": 5.0,
+  "no fault": 1.2,
+  "intake": 11.4
+ },
+ "by": "intake",
+ "detail": {
+  "rule": "crash",
+  "detail": "TimeoutError"
+ },
+ "wall_s": 17.6
+}

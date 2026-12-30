@@ -1,0 +1,30 @@
+{
+ "tail": "22 failed, 2036 passed in 61.62s (0:01:01)",
+ "failed": [
+  "tests/test_claude_login.py::test_relogin_round_trip_over_http",
+  "tests/test_fleet.py::test_fleet_auth[cf_ray]",
+  "tests/test_fleet.py::test_fleet_auth[no_token]",
+  "tests/test_fleet.py::test_fleet_auth[other_machines_run]",
+  "tests/test_fleet.py::test_fleet_auth[wrong_token]",
+  "tests/test_live_check.py::test_chat_check_gives_up_on_a_stuck_turn",
+  "tests/test_live_check.py::test_chat_check_is_only_for_the_deploying_run[no_token]",
+  "tests/test_live_check.py::test_chat_check_is_only_for_the_deploying_run[not_deploying]",
+  "tests/test_live_check.py::test_chat_check_is_only_for_the_deploying_run[other_machine]",
+  "tests/test_live_check.py::test_chat_check_really_talks_and_leaves_nothing[False]",
+  "tests/test_live_check.py::test_chat_check_really_talks_and_leaves_nothing[True]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[ledger]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[lessons]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[machines]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[placements]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[projects]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[push_subs]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[repos]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[runs]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[trail]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[turns]",
+  "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[work_items]"
+ ],
+ "exit": 1,
+ "wall_s": 62.9,
+ "caught": true
+}

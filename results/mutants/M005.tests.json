@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 62.17s (0:01:02)",
+ "failed": [
+  "tests/test_work_machine.py::test_terminal_states_have_no_exit"
+ ],
+ "exit": 1,
+ "wall_s": 63.4,
+ "again": {
+  "tail": "1 failed in 2.38s",
+  "failed": [
+   "tests/test_work_machine.py::test_terminal_states_have_no_exit"
+  ],
+  "exit": 1,
+  "wall_s": 3.6
+ },
+ "caught": true
+}

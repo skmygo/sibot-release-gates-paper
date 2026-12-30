@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 56.16s",
+ "failed": [
+  "tests/test_report.py::test_plan_deps_unknown_or_cyclic"
+ ],
+ "exit": 1,
+ "wall_s": 57.2,
+ "again": {
+  "tail": "1 failed in 1.95s",
+  "failed": [
+   "tests/test_report.py::test_plan_deps_unknown_or_cyclic"
+  ],
+  "exit": 1,
+  "wall_s": 2.9
+ },
+ "caught": true
+}

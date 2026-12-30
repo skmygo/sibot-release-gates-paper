@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 58.57s",
+ "failed": [
+  "tests/test_fleet.py::test_disconnected_poll_does_not_keep_claim"
+ ],
+ "exit": 1,
+ "wall_s": 59.9,
+ "again": {
+  "tail": "1 failed in 3.40s",
+  "failed": [
+   "tests/test_fleet.py::test_disconnected_poll_does_not_keep_claim"
+  ],
+  "exit": 1,
+  "wall_s": 4.5
+ },
+ "caught": true
+}

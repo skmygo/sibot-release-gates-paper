@@ -1,0 +1,5 @@
+{
+ "caught": true,
+ "by": "died",
+ "detail": "TypeError: argument of type 'NoneType' is not iterable"
+}

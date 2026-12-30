@@ -1,0 +1,35 @@
+{
+ "tail": "10 failed, 2048 passed in 55.68s",
+ "failed": [
+  "tests/test_work_machine.py::test_revive_only_after_lost_contact[LOST]",
+  "tests/test_work_machine.py::test_revive_only_after_lost_contact[None]",
+  "tests/test_work_machine.py::test_revive_only_after_lost_contact[budget]",
+  "tests/test_work_machine.py::test_revive_only_after_lost_contact[memory]",
+  "tests/test_work_machine.py::test_revive_only_after_lost_contact[paused]",
+  "tests/test_work_machine.py::test_revive_only_after_lost_contact[preempt]",
+  "tests/test_work_machine.py::test_revive_only_after_lost_contact[restart]",
+  "tests/test_work_machine.py::test_revive_only_after_lost_contact[stuck]",
+  "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[budget-False]",
+  "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[restart-False]"
+ ],
+ "exit": 1,
+ "wall_s": 56.8,
+ "again": {
+  "tail": "10 failed in 1.72s",
+  "failed": [
+   "tests/test_work_machine.py::test_revive_only_after_lost_contact[LOST]",
+   "tests/test_work_machine.py::test_revive_only_after_lost_contact[None]",
+   "tests/test_work_machine.py::test_revive_only_after_lost_contact[budget]",
+   "tests/test_work_machine.py::test_revive_only_after_lost_contact[memory]",
+   "tests/test_work_machine.py::test_revive_only_after_lost_contact[paused]",
+   "tests/test_work_machine.py::test_revive_only_after_lost_contact[preempt]",
+   "tests/test_work_machine.py::test_revive_only_after_lost_contact[restart]",
+   "tests/test_work_machine.py::test_revive_only_after_lost_contact[stuck]",
+   "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[budget-False]",
+   "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[restart-False]"
+  ],
+  "exit": 1,
+  "wall_s": 2.8
+ },
+ "caught": true
+}

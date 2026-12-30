@@ -1,0 +1,12 @@
+\paragraph{Contributions.}
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item A measurement on a system in daily use: \HistDefects{} past defects and \MutSample{} loosened versions, checked under the same three rules by the
+project's own tests, by enumeration and simulation of the real code, and by a Lean model.
+\item Reasons for every miss.  In \HistMissJudge{} cases the simulator ran into a past defect and the check of the rules did not object, more than
+were missed for lack of random runs.
+\item A criterion for using a proof assistant that was fixed before the experiments, and an account of how it turned out, including
+its flaw.
+\item \Holes{} open holes in the newest version, each with a fixed run that reproduces it.  One of them came from an assumption the proof demanded.
+\end{itemize}
+The idea of standing release gates for self-modifying systems is not ours (\S\ref{sec:related}); the measurement is.

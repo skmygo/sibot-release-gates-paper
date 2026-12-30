@@ -2,7 +2,8 @@
  "universe": {
   "range": "5e890a6^..df05677",
   "paths": ["app/work", "app/fleet", "worker", "app/agent", "app/chat", "app/routes", "app/notify", "app/tools"],
-  "what": "every non-merge commit on main that touches the dispatcher, the workers, the message intake or the notifications, from the first version of the work-item tables to the version studied"
+  "what": "every non-merge commit on main that touches the dispatcher, the workers, the message intake or the notifications, from the first version of the work-item tables to the version studied",
+  "commits": 139
  },
  "criterion": "One entry per defect, not per commit. A defect is included when (1) its commit message, diff or added test describes behaviour that was wrong in an earlier commit of main, and (2) with that behaviour, some run could break R1, R2 or R3 as defined in docs/rules.md. Machines that never come back, input that a participant got wrong, and delays or repeated work with an upper bound are not violations.",
  "excluded_classes": {

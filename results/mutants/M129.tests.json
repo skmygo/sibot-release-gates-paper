@@ -1,0 +1,29 @@
+{
+ "tail": "7 failed, 2051 passed in 60.38s (0:01:00)",
+ "failed": [
+  "tests/test_worker_script.py::test_checkout_with_origin_is_never_touched",
+  "tests/test_worker_script.py::test_combined_deploy_reverts_every_merge",
+  "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[always]",
+  "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[cancelled]",
+  "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[once]",
+  "tests/test_worker_script.py::test_deploy_script_failure_reverts",
+  "tests/test_worker_script.py::test_two_deploys_of_one_repo_never_overlap"
+ ],
+ "exit": 1,
+ "wall_s": 61.7,
+ "again": {
+  "tail": "7 failed in 3.82s",
+  "failed": [
+   "tests/test_worker_script.py::test_checkout_with_origin_is_never_touched",
+   "tests/test_worker_script.py::test_combined_deploy_reverts_every_merge",
+   "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[always]",
+   "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[cancelled]",
+   "tests/test_worker_script.py::test_deploy_busy_waits_and_never_reverts[once]",
+   "tests/test_worker_script.py::test_deploy_script_failure_reverts",
+   "tests/test_worker_script.py::test_two_deploys_of_one_repo_never_overlap"
+  ],
+  "exit": 1,
+  "wall_s": 4.9
+ },
+ "caught": true
+}

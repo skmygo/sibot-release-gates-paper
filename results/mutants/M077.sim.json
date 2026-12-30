@@ -1,0 +1,27 @@
+{
+ "caught": true,
+ "runs": 348,
+ "spent": {
+  "table+gate": 5.6,
+  "no fault": 1.1,
+  "intake": 5.0,
+  "program": 126.5,
+  "random": 62.2
+ },
+ "by": "random",
+ "detail": {
+  "where": {
+   "seed": 333
+  },
+  "scenario": "random-333",
+  "faults": 4,
+  "machines": 3,
+  "rule": "R3-merged",
+  "t": 10974.0,
+  "item": 4,
+  "state": "done",
+  "told": true,
+  "reverted": false
+ },
+ "wall_s": 200.4
+}

@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 59.32s",
+ "failed": [
+  "tests/test_live_check.py::test_chat_check_is_only_for_the_deploying_run[not_deploying]"
+ ],
+ "exit": 1,
+ "wall_s": 60.4,
+ "again": {
+  "tail": "1 failed in 3.69s",
+  "failed": [
+   "tests/test_live_check.py::test_chat_check_is_only_for_the_deploying_run[not_deploying]"
+  ],
+  "exit": 1,
+  "wall_s": 4.6
+ },
+ "caught": true
+}

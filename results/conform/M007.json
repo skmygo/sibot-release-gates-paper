@@ -1,0 +1,13 @@
+{
+ "subject": "M007",
+ "table": {
+  "ok": false,
+  "why": "TypeError: argument of type 'NoneType' is not iterable"
+ },
+ "traces": {
+  "traces": 814,
+  "steps": 5681,
+  "rejected": 0,
+  "where": []
+ }
+}

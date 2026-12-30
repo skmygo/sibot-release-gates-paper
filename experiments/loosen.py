@@ -39,14 +39,21 @@ def tags(sc: Any) -> set[str]:
 
 def known(v: dict[str, Any], sc: Any, faults: int, ext: set[str]) -> bool:
     """Situations in which the unmodified version is known to fail (docs/holes.md).  `ext`: what happened to external effects."""
+    status_only, bad = sc.how == "script-status", "bad" in tags(sc)
+    if v["rule"] == "R2-deploy" and status_only and bad:      # H7 needs no fault
+        return True
     if v["rule"] not in ("R2-deploy", "R3-merged", "R3-good", "R3-stall") or not faults:
         return False
-    status_only, bad = sc.how == "script-status", "bad" in tags(sc)
     if v["rule"] == "R2-deploy":
         return status_only or bad or "during" in ext
     if v["rule"] == "R3-merged":
         return status_only or bad or "error" in ext
     return bad and sc.self_hosted
+
+
+def last_line(err: str) -> str:
+    """The kind of error only: a traceback would quote the private source and local paths."""
+    return (err.strip().splitlines() or [""])[-1][:200]
 
 
 class Hang(Exception):
@@ -127,7 +134,7 @@ def one(src: str) -> dict[str, Any]:
     mark = time.monotonic()
     res = subprocess.run([sys.executable, str(ROOT / "experiments/intake.py"), "--src", src, "--seeds", "8"], capture_output=True, text=True, timeout=600)
     if res.returncode:
-        return caught("intake", {"rule": "crash", "detail": res.stderr[-300:]})
+        return caught("intake", {"rule": "crash", "detail": last_line(res.stderr)})
     said = json.loads(res.stdout.strip().splitlines()[-1])
     if said["violations"]:
         return caught("intake", said["found"][0])
@@ -197,7 +204,7 @@ def campaign(what: str, jobs: int, only: list[str]) -> None:
                     res = subprocess.run([PYTHON, str(ROOT / "experiments/loosen.py"), "one", "--src", str(src), "--out", str(path)],
                                          cwd=ROOT, capture_output=True, text=True, timeout=7200)
                     if res.returncode:
-                        path.write_text(json.dumps({"caught": True, "by": "died", "detail": res.stderr[-400:]}), encoding="utf-8")
+                        path.write_text(json.dumps({"caught": True, "by": "died", "detail": last_line(res.stderr)}), encoding="utf-8")
                 except subprocess.TimeoutExpired:
                     path.write_text(json.dumps({"caught": False, "by": "gave up after 2 h"}), encoding="utf-8")
             else:

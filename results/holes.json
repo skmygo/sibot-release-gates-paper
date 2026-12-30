@@ -10,7 +10,7 @@
   "rule": "R2-deploy",
   "found_by": "simulation",
   "what": "setting without a version to look for: worker dies between release and report, the same commit is released again",
-  "without_fault": 0,
+  "control": 0,
   "reproduced": true,
   "violations": [
    {
@@ -33,7 +33,7 @@
   "rule": "R3-merged",
   "found_by": "simulation",
   "what": "same kind of setting: the release command fails, the old version still answers 200, the item is reported as released",
-  "without_fault": 0,
+  "control": 0,
   "reproduced": true,
   "violations": [
    {
@@ -57,7 +57,7 @@
   "rule": "R3-merged",
   "found_by": "simulation",
   "what": "worker dies between rolling a bad change back and reporting it: the next check finds the site healthy, the item is reported as released",
-  "without_fault": 0,
+  "control": 0,
   "reproduced": true,
   "violations": [
    {
@@ -81,7 +81,7 @@
   "rule": "R2-deploy",
   "found_by": "simulation",
   "what": "the release command outlives its worker: the next worker looks too early and starts it again",
-  "without_fault": 0,
+  "control": 0,
   "reproduced": true,
   "violations": [
    {
@@ -120,7 +120,7 @@
   "rule": "R3-stall",
   "found_by": "simulation",
   "what": "the dispatcher releases itself, the new version does not start, and the one worker that was to roll it back dies: nobody is left",
-  "without_fault": 0,
+  "control": 0,
   "reproduced": true,
   "violations": [
    {
@@ -156,7 +156,7 @@
   "rule": "R2-deploy",
   "found_by": "Lean model",
   "what": "worker dies between release and report, and the next worker's one look at the version gets no answer: released again",
-  "without_fault": 0,
+  "control": 0,
   "reproduced": true,
   "violations": [
    {
@@ -165,6 +165,25 @@
     "item": 1,
     "sha": "e11c37cc",
     "run": 6
+   }
+  ]
+ },
+ {
+  "id": "H7",
+  "scenario": "status-two-plans",
+  "fault": null,
+  "rule": "R2-deploy",
+  "found_by": "simulation",
+  "what": "same kind of setting as H1, no fault: a bad change is rolled back while a second change waits for its release; the rollback releases both, then the second change releases the same commit again",
+  "control": 0,
+  "reproduced": true,
+  "violations": [
+   {
+    "rule": "R2-deploy",
+    "t": 906.8,
+    "item": 3,
+    "sha": "669f4ca2",
+    "run": 12
    }
   ]
  }

@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 57.46s",
+ "failed": [
+  "tests/test_fleet.py::test_lease_expiry_recovers_or_times_out[1200]"
+ ],
+ "exit": 1,
+ "wall_s": 58.7,
+ "again": {
+  "tail": "1 failed in 2.42s",
+  "failed": [
+   "tests/test_fleet.py::test_lease_expiry_recovers_or_times_out[1200]"
+  ],
+  "exit": 1,
+  "wall_s": 3.4
+ },
+ "caught": true
+}

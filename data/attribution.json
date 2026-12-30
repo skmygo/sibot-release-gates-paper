@@ -1,0 +1,234 @@
+{
+ "note": "Written after the replay by reading traces.  case: the stored run that breaks the rule before the fix and not after it (experiments/attribute.py checks this).  lean: true only if the mechanical definition of criteria/lean-criterion.md applies because of this defect.  missed: no_program | outside | scenario | judge | not_hit.",
+ "classes": {
+  "no_program": "The version predates the work loop that the simulator drives",
+  "outside": "The part of the program is not simulated",
+  "scenario": "No scenario contains the situation",
+  "judge": "The simulator ran into it, the check of the rules did not object",
+  "not_hit": "Possible in a random run, but it did not come up"
+ },
+ "defects": {
+  "D01": {
+   "case": {
+    "layer": "table",
+    "rule": "R1-state"
+   },
+   "lean": true,
+   "how": "The table has ten cells that take a change or ops item without a verification to shipping or done."
+  },
+  "D02": {
+   "case": {
+    "layer": "program",
+    "rule": "R1-state",
+    "shape": [
+     "verifier",
+     "push",
+     "PASS",
+     "done",
+     "unran",
+     "done",
+     "typed"
+    ]
+   },
+   "lean": false,
+   "how": "A PASS whose own report says a check was not run moves the item on."
+  },
+  "D03": {
+   "case": null,
+   "lean": false,
+   "missed": "scenario",
+   "why": "The question whether to merge is asked only for changes to protected files, foreign repositories or failed merges. No scenario has a user who types an objection there."
+  },
+  "D04": {
+   "case": {
+    "layer": "intake",
+    "rule": "R2-intake"
+   },
+   "lean": false,
+   "how": "Two deliveries of one message at the same time open two turns."
+  },
+  "D05": {
+   "case": {
+    "layer": "random",
+    "rule": "R2-answer",
+    "seed": 1256
+   },
+   "lean": false,
+   "how": "The same answer sent twice at once is accepted twice."
+  },
+  "D06": {
+   "case": null,
+   "lean": false,
+   "missed": "no_program",
+   "why": "This version predates the work loop that the simulator drives."
+  },
+  "D07": {
+   "case": null,
+   "lean": false,
+   "missed": "no_program",
+   "why": "This version predates the work loop that the simulator drives."
+  },
+  "D08": {
+   "case": null,
+   "lean": false,
+   "missed": "no_program",
+   "why": "This version predates the work loop that the simulator drives; the enumerated reports contain only well-formed text."
+  },
+  "D09": {
+   "case": null,
+   "lean": false,
+   "missed": "scenario",
+   "why": "It needs the last item that would have merged to end without a merge, and the server to die exactly there. No fixed scenario has this order and the random runs did not hit it."
+  },
+  "D10": {
+   "case": null,
+   "lean": false,
+   "missed": "judge",
+   "why": "The simulator runs into it without any fault, but the rule's check reads the item's own delivery setting, which said `merge' in this version, and so did not expect a release."
+  },
+  "D11": {
+   "case": {
+    "layer": "single",
+    "rule": "R2-deploy",
+    "scenario": "script-plan",
+    "fault": [
+     "rpc",
+     10,
+     "die"
+    ]
+   },
+   "lean": true,
+   "how": "Two release routines of one repository overlap and the same commit is released twice."
+  },
+  "D12": {
+   "case": null,
+   "lean": false,
+   "missed": "judge",
+   "why": "The simulator runs into it without any fault: only the last of two merges is rolled back and the site stays broken. The next round repairs it, and the rules say nothing about the time in between."
+  },
+  "D13": {
+   "case": {
+    "layer": "single",
+    "rule": "R3-merged",
+    "scenario": "script-plan-bad",
+    "fault": null
+   },
+   "lean": false,
+   "how": "After a joint release was rolled back, the first item says done although its change was reverted."
+  },
+  "D14": {
+   "case": {
+    "layer": "single",
+    "rule": "R3-merged",
+    "scenario": "push-bad",
+    "fault": null
+   },
+   "lean": false,
+   "how": "The old container answers the health check; the broken release is reported as done."
+  },
+  "D15": {
+   "case": {
+    "layer": "random",
+    "rule": "R3-good",
+    "seed": 1450
+   },
+   "lean": false,
+   "how": "The site already runs a newer version that contains the merge, and the merge is rolled back."
+  },
+  "D16": {
+   "case": null,
+   "lean": false,
+   "missed": "outside",
+   "why": "Telling a busy session from a stuck one reads the session's transcript, which is not simulated."
+  },
+  "D17": {
+   "case": null,
+   "lean": false,
+   "missed": "outside",
+   "why": "The stale mark is read from the session's transcript, which is not simulated."
+  },
+  "D18": {
+   "case": null,
+   "lean": false,
+   "missed": "judge",
+   "why": "The simulator runs into it without any fault: a finished report is thrown away and the work is done again. The item still finishes, and no rule counts work done twice."
+  },
+  "D19": {
+   "case": null,
+   "lean": false,
+   "missed": "scenario",
+   "why": "The simulated session reports the pull request as a link or a number at random, so the next round gets it right and the item finishes. A real session repeats its habit."
+  },
+  "D20": {
+   "case": {
+    "layer": "single",
+    "rule": "R3-stall",
+    "scenario": "push-one",
+    "fault": [
+     "write",
+     67,
+     "after"
+    ]
+   },
+   "lean": false,
+   "how": "The run stays queued for ever: it was offered to its machine once, not taken in time, and that machine is never offered it again."
+  },
+  "D21": {
+   "case": null,
+   "lean": false,
+   "missed": "scenario",
+   "why": "The simulated plans name only machines that exist."
+  },
+  "D22": {
+   "case": null,
+   "lean": false,
+   "missed": "scenario",
+   "why": "No simulated plan names a machine for an item that contradicts the request's own machine."
+  },
+  "D23": {
+   "case": null,
+   "lean": false,
+   "missed": "not_hit",
+   "why": "The order (an automatic retry of the verification, then a question, then the answer `verify again') can be drawn, but 2,000 random runs did not contain it and no single fault leads there."
+  },
+  "D24": {
+   "case": null,
+   "lean": false,
+   "missed": "outside",
+   "why": "It needs a database written by a newer version of the program. The simulator always starts from the version's own empty database."
+  },
+  "D25": {
+   "case": null,
+   "lean": false,
+   "missed": "outside",
+   "why": "The commands of completion checks are not executed; their results are scripted."
+  },
+  "D26": {
+   "case": null,
+   "lean": false,
+   "missed": "scenario",
+   "why": "The simulated sessions never answer `nothing to change'."
+  },
+  "D27": {
+   "case": {
+    "layer": "random",
+    "rule": "R3-merged",
+    "seed": 77
+   },
+   "lean": false,
+   "how": "The second round is handed in with the pull request that had been merged and rolled back; the merge step says `already merged' and the item says done."
+  },
+  "D28": {
+   "case": null,
+   "lean": false,
+   "missed": "not_hit",
+   "why": "A planning item has to use up its continuations while it waits for another item. The random runs did not contain this."
+  },
+  "D29": {
+   "case": null,
+   "lean": false,
+   "missed": "judge",
+   "why": "The simulator runs into it (seed 1444): a second run is started for an item whose report had just been stored. It did no harm that can be seen from outside, and the rules only look from outside. The Lean model refuses such traces in older versions, but the recorded traces of the version just before the fix did not contain one, so it does not count for Lean either."
+  }
+ }
+}

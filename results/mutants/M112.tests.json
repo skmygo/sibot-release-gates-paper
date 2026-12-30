@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 56.91s",
+ "failed": [
+  "tests/test_worker_script.py::test_merge_pr_already_merged_is_ok[view0-True-]"
+ ],
+ "exit": 1,
+ "wall_s": 58.0,
+ "again": {
+  "tail": "1 failed in 2.44s",
+  "failed": [
+   "tests/test_worker_script.py::test_merge_pr_already_merged_is_ok[view0-True-]"
+  ],
+  "exit": 1,
+  "wall_s": 3.7
+ },
+ "caught": true
+}

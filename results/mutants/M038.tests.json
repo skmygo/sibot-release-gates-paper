@@ -1,0 +1,19 @@
+{
+ "tail": "2 failed, 2056 passed in 60.12s (0:01:00)",
+ "failed": [
+  "tests/test_work_handoff.py::test_opening_items_again_and_again_ends",
+  "tests/test_work_handoff.py::test_planner_out_of_continuations_after_waiting_is_not_stuck"
+ ],
+ "exit": 1,
+ "wall_s": 61.1,
+ "again": {
+  "tail": "2 failed in 2.40s",
+  "failed": [
+   "tests/test_work_handoff.py::test_opening_items_again_and_again_ends",
+   "tests/test_work_handoff.py::test_planner_out_of_continuations_after_waiting_is_not_stuck"
+  ],
+  "exit": 1,
+  "wall_s": 3.0
+ },
+ "caught": true
+}

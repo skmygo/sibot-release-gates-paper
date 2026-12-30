@@ -1,0 +1,23 @@
+{
+ "tail": "4 failed, 2054 passed in 59.87s",
+ "failed": [
+  "tests/test_work_manager.py::test_lost_read_only_run_moves_to_another_machine[ask]",
+  "tests/test_work_manager.py::test_lost_read_only_run_moves_to_another_machine[verifier]",
+  "tests/test_work_manager.py::test_session_that_cannot_be_resumed_starts_over[elsewhere]",
+  "tests/test_work_scheduler.py::test_ineligible_machines_skipped[offline]"
+ ],
+ "exit": 1,
+ "wall_s": 60.9,
+ "again": {
+  "tail": "4 failed in 3.24s",
+  "failed": [
+   "tests/test_work_manager.py::test_lost_read_only_run_moves_to_another_machine[ask]",
+   "tests/test_work_manager.py::test_lost_read_only_run_moves_to_another_machine[verifier]",
+   "tests/test_work_manager.py::test_session_that_cannot_be_resumed_starts_over[elsewhere]",
+   "tests/test_work_scheduler.py::test_ineligible_machines_skipped[offline]"
+  ],
+  "exit": 1,
+  "wall_s": 4.3
+ },
+ "caught": true
+}
