@@ -16,8 +16,8 @@ Rule & Defects & Tests & Enumeration & Simulation & Either & Lean \\
 Table~\ref{tab:history} gives the counts and Appendix~\ref{app:history} the single defects.
 
 \paragraph{Tests.}  On none of the versions with a defect did the project's own suite fail.  This was expected (\S\ref{sec:limits}): a
-defect the suite notices is not committed.  The tests that came with each fix fail on the old code in all cases (one of them because it
-cannot be loaded there), so the defects are real and could have been tested for; nobody had thought of them.
+defect the suite notices is not committed.  The tests that came with each fix fail on the old code in all cases (in one the test file cannot even be
+loaded there, in another the failure crashes the test runner), so the defects are real and could have been tested for; nobody had thought of them.
 
 \paragraph{Enumeration and simulation.}  They caught \HistEither{} of \HistDefects{}: \HistEnum{} by enumeration, \HistSim{} by simulation.
 Of the five defects the user named in advance they caught only \HistGivenCaught{}, the message that was accepted twice.  Two of the simulation's
@@ -97,7 +97,7 @@ numbers in this paper that change from one repetition to the next.
 
 \section{Results: the newest version}\label{sec:newest}
 
-\paragraph{Rule 1 holds.}  The transition table allows \TabAllowed{} of its \TabCells{} cells; none of them takes a \emph{change} or \emph{ops}
+\paragraph{Rule 1 held in every case.}  The transition table allows \TabAllowed{} of its \TabCells{} cells; none of them takes a \emph{change} or \emph{ops}
 item without a verification to \emph{shipping} or \emph{done}.  All \ProgCases{} whole-program cases kept R1.  The storage layer taken alone is
 weaker: \GateBad{} of \GateCases{} report shapes that contradict themselves would be accepted there, and only the layer above
 refuses them.  This is a missing second line of defence, not a reachable violation.
@@ -140,7 +140,7 @@ from a single observation of the site, and ``no evidence that it happened'' is t
 
 \paragraph{The criterion.}  T3 fired: \SatNew{} of the abstract states seen in 2{,}000 runs at (3, 3) had not been seen at (2, 2),
 far above the 5\% limit, so we used Lean.  T1 and T2 did not fire: every kind of R2 violation we saw also
-has a run with at most two machines and one fault, and no R2 defect was missed because of scale or order.  The control weakens this reading: 2{,}000 fresh runs at the \emph{same} scale also gave \SatFresh{} new states.
+has a run with at most two machines and two faults, and no R2 defect was missed because of scale or order.  The control weakens this reading: 2{,}000 fresh runs at the \emph{same} scale also gave \SatFresh{} new states.
 Most of the number says that random runs were far from exhausting even the small scale, not that scale matters.  A better criterion would
 have compared against that control.  We kept the one we had committed.
 
@@ -168,10 +168,10 @@ were not used while the model was written.  In a first comparison, 2 of 1{,}106 
 release that left the site unhealthy may be repeated by the same routine), the other that the recorder reported an item as abandoned
 during a gap that the periodic pass closes; both were corrected before the counts of this paper.
 
-\paragraph{What it caught.}  Of the \HistDefects{} past defects, \HistLean{}: D01, whose transition table no longer compiles against the theorems, and D11, where two
-release routines of one repository overlap and the model refuses the trace.  Of the \MutSample{} loosened versions, \MutLean{}: two of them change the
+\paragraph{What it caught.}  Of the \HistDefects{} past defects it caught \HistLean{}: D01, whose transition table no longer compiles against the theorems, and D11, where two
+release routines of one repository overlap and the model refuses the trace.  Of the \MutSample{} loosened versions it caught \MutLean{}: two of them change the
 exported table, and in the others an item is left with nobody to continue it, a step the model does not have.  All of these were also caught without Lean;
-\MutLeanOnly{} were caught by Lean alone.
+Lean alone caught \MutLeanOnly{}.
 
 \paragraph{What it was good for.}  Proving \emph{release once} forced the four conditions into the open, and three of them are false in
 the studied system in some configuration: no version to check (H1, H7), a command that outlives its worker (H4), and a look that gets no
@@ -192,12 +192,12 @@ more runs it pays to ask of every rule: could the system be wrong about this and
 
 \paragraph{What we would do in practice.}  For a system of this size we would keep the tests as the gate for every change, export and enumerate the
 transition table on every change (it takes seconds), and run the simulator when the code of dispatching or releasing changes.  We would not maintain
-the Lean model as a gate: it stopped \MutLeanOnly{} loosened versions that nothing else stopped.  We would, however, write down the assumptions of
+the Lean model as a gate: it caught nothing that the cheaper methods had not caught.  We would, however, write down the assumptions of
 \emph{release once} again for the next system, because that list named a hole the simulator could not see.
 
 \section{Conclusion}
 
 Three rules of a self-modifying personal agent were checked with its own tests, with enumeration and simulation of the real code, and with a Lean model.
-Rule~1 holds in the newest version.  Rules~2 and~3 do not: we found \Holes{} open holes, although all of the project's tests pass.  Tests are the
+Rule~1 held in every case we enumerated in the newest version.  Rules~2 and~3 did not hold: we found \Holes{} open holes, although all of the project's tests pass.  Tests are the
 best defence against loosening a known condition; simulation finds what nobody had thought of, but only what its check can see; the proof was useful for the
 assumptions it demanded, not for the theorem it delivered.
