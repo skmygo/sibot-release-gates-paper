@@ -22,7 +22,7 @@ from versions import PYTHON, ROOT, export, has_manager, history, sha
 OUT = ROOT / "results/conform"
 CONFORM = ROOT / ".lake/build/bin/conform"
 RANDOM, SINGLES, FIRST = 500, 300, 10_000       # seeds that were not looked at while the model was written
-LIMIT_S = 900                                    # it takes about two minutes
+LIMIT_S = 1800                                   # it takes about two minutes, one modification ten
 
 
 def elan() -> dict[str, str]:
