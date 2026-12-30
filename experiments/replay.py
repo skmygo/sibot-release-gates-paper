@@ -1,0 +1,59 @@
+"""Enumeration and simulation on the versions before and after every historical fix.
+
+    python experiments/replay.py [--jobs 20] [--random 2000] [--only sha,sha]
+Writes results/versions/<sha>.json, one file per version; existing files are kept.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import time
+
+from versions import PYTHON, ROOT, export, has_manager, history, sha
+
+OUT = ROOT / "results/versions"
+
+
+def run(args: list[str]) -> str:
+    return subprocess.run([PYTHON, *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def check(version: str, jobs: int, n_random: int) -> None:
+    src = str(export(version))
+    out: dict = {"version": version, "manager": has_manager(version)}
+    started = time.monotonic()
+    tmp = ROOT / f".cache/{version}.json"
+    run(["experiments/rule1.py", "--src", src, "--jobs", str(jobs), "--out", str(tmp)])
+    out["rule1"] = json.loads(tmp.read_text(encoding="utf-8"))
+    out["rule1"]["table"].pop("edges", None)
+    if out["manager"]:
+        run(["experiments/explore.py", "--src", src, "--jobs", str(jobs), "--random", str(n_random), "--out", str(tmp)])
+        out["explore"] = json.loads(tmp.read_text(encoding="utf-8"))
+        out["intake"] = json.loads(run(["experiments/intake.py", "--src", src, "--seeds", "15"]).strip().splitlines()[-1])
+    out["wall_s"] = round(time.monotonic() - started, 1)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{version}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(version, out["wall_s"], out.get("explore", {}).get("by_rule"), flush=True)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--jobs", type=int, default=20)
+    ap.add_argument("--random", type=int, default=2000)
+    ap.add_argument("--only")
+    a = ap.parse_args()
+    if a.only:
+        todo = [sha(x) for x in a.only.split(",")]
+    else:
+        todo = [sha("df05677")]
+        for d in history()["included"]:
+            todo += [sha(d["fix"] + "~1"), sha(d["fix"])]
+    for version in dict.fromkeys(todo):
+        if not (OUT / f"{version}.json").exists():
+            check(version, a.jobs, a.random)
+
+
+if __name__ == "__main__":
+    main()
