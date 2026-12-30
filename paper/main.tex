@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,array,longtable,url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\tabcolsep}{5pt}
+\emergencystretch=1.5em
+\newcommand{\code}[1]{\texttt{#1}}
+\input{generated/numbers}
+
+\title{When a Personal Agent Rewrites Itself:\\What Tests, Simulation, and Lean Each Catch in Its Release Rules}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{abstract}
+
+\section{Introduction}
+
+Some personal agents now change their own program.  The user asks for a change in a chat; the agent opens a work item,
+hands it to a coding session on one of the user's machines, has a second session verify the result, merges it, releases
+it, and watches the site.  The code that does all this is itself among the things being changed.  A change that loosens
+the rule ``nothing is released without a verification'' passes through the very gate it loosens.
+
+The usual answer is the project's test suite.  But the same agent writes the tests, and tests written by a self-improving
+agent are known to drift away from what matters in deployment~\cite{guo2026self}.  Stronger methods exist: enumerating a
+rule table, simulating faults against the real code, and proving a model correct in a proof assistant.  Each costs
+effort, and it is not obvious that a one-person system needs any of them.
+
+This paper measures what each of them catches in one such system, which one person uses every day.  We fixed three rules
+the user cares about:
+
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item[\textbf{R1}] Nothing counts as done, and nothing is released, without a verification.
+\item[\textbf{R2}] The same change is not released twice, whatever is lost, restarted, handed over, or claimed at the same time.
+\item[\textbf{R3}] A merged change is released, or the user is told where it stopped.
+\end{enumerate}
+
+We then asked four questions.  Which defects of the past would each method have caught before they were fixed (\S\ref{sec:history})?
+When the rules are loosened on purpose, which modifications does each method stop (\S\ref{sec:loosened})?  What does each
+method still find in the newest version (\S\ref{sec:newest})?  And does a Lean proof add anything (\S\ref{sec:lean})?  The
+last question was open by design: we committed a written criterion for doing or dropping Lean before any result existed.
+
+\input{contributions}
+
+\section{The studied system}\label{sec:system}
+
+The system is a private personal assistant with \SysCommits{} commits.  A server (Python, SQLite) holds the conversation and
+the work items; worker programs on several machines ask it for work.  Figure~\ref{fig:flow} shows the path of a change.
+A work item has a kind: \emph{change} (edit a repository), \emph{ops} (touch a service), \emph{ask} (look, change nothing) or
+\emph{plan} (split into other items).  Each step is a \emph{run}, claimed by one worker, kept alive by heartbeats, declared
+lost after a silence, and taken up again by the same or another worker.  Merging, releasing, health checking and rolling
+back are fixed routines of the worker, not decisions of a language model.  Repositories differ in how they are released:
+for some, a hosting platform rebuilds when the branch moves (\emph{push}); for others the worker runs a command
+(\emph{script}), and their health check either names the running version or only answers with a status code.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,node distance=6mm and 7mm,
+  b/.style={draw,rounded corners=2pt,minimum height=7mm,inner xsep=5pt,align=center}]
+\node[b] (a) {request};
+\node[b,right=of a] (b) {work\\session};
+\node[b,right=of b] (c) {checks};
+\node[b,right=of c] (d) {verifier\\session};
+\node[b,right=of d] (e) {merge};
+\node[b,right=of e] (f) {release};
+\node[b,right=of f] (g) {health\\check};
+\node[b,right=of g] (h) {report};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g,g/h} \draw[->] (\x) -- (\y);
+\draw[->] (d.south) -- ++(0,-5mm) -| node[pos=0.25,below]{not passed} (b.south);
+\draw[->] (g.north) -- ++(0,5mm) -| node[pos=0.25,above]{unhealthy: roll back, then ask or try again} (e.north);
+\end{tikzpicture}
+\caption{The path of one change.  Every box is one or more runs on some worker; a worker or the server can stop between
+any two steps and inside any of them.}
+\label{fig:flow}
+\end{figure}
+
+The rules live in about \SysCoreLines{} lines of server code and \SysWorkerLines{} lines of worker code.  The project has \SysTests{}
+automatic tests, most of them written by the agent together with the change they accompany.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Rules that can be checked}
+
+The three rules were written down as observable conditions before any experiment ran (\code{docs/rules.md}).  They refer only
+to what can be seen from outside: which pull requests were merged, which commit the site runs, what the item says, and
+whether the user has an open message.  What the program believes about itself is never used as evidence.  R3 has a stricter
+companion, \emph{R3-good}: when the change is good, everybody cooperates and at most three faults happen, the item must
+finish.  We report it separately because it goes beyond the user's wording.
+
+\subsection{Enumeration}
+
+For R1 we enumerate at three depths.  The \emph{table} layer asks the program's transition function every combination of
+kind, state, event and verification flag.  The \emph{gate} layer drives the storage code with every shape of verifier
+report.  The \emph{program} layer runs a whole item for every report shape and every way a user can answer.  The table is
+exported by calling the program, never copied by hand.
+
+\subsection{Simulation}
+
+For R2 and R3 we run the real server code and the real release routines of the worker against a simulated clock, an
+in-memory database, a fake code host and a fake site.  Coding sessions are replaced by scripted reports.  Faults are placed
+at every database commit (server dies before or after), every request (lost, answer lost, worker dies, network cut) and every
+outside action (worker dies before, during, after; the action fails).  The \emph{systematic} part takes 14 fixed scenarios and
+injects each single fault once; the \emph{random} part draws scenario, one to four machines, up to four faults and the
+overlap of requests from a seed.  Every run can be repeated exactly.  This is deterministic simulation in the style of
+FoundationDB~\cite{zhou2021foundationdb}, with crash points enumerated as in ALICE and
+CrashMonkey~\cite{pillai2014alice,mohan2018crashmonkey}.  The worker's main loop, which exchanges heartbeats and reports with the
+server, is a re-implementation; everything in Table~\ref{tab:gap} is outside the simulation.
+
+\begin{table}[t]
+\centering\small
+\caption{What the simulation does not contain.}\label{tab:gap}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part & Consequence \\
+\midrule
+Reading a session's transcript to tell busy from stuck & defects there cannot be found \\
+Real working copies and merge conflicts' contents & only ``conflict or not'' is modelled \\
+Locks inside a release script & a second release may be blocked in reality \\
+Fixed release machine per repository & the simulation allows more overlap than the real setting \\
+A health probe that fails once & found through the Lean model, then checked apart (\S\ref{sec:lean}) \\
+SQLite durability, threads inside one request & assumed correct \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Historical defects}\label{sec:historymethod}
+
+The universe is every non-merge commit that touched the dispatching, worker, chat intake or notification code since the
+work-item system was introduced: \HistUniverse{} commits.  A defect is included if the commit's message, diff or test shows
+behaviour that was wrong in an earlier commit and that could break R1, R2 or R3 in some run.  This gave \HistDefects{} defects in
+\HistCommits{} commits; the other \HistExcluded{} commits are listed with one of five reasons.  The list was fixed before the
+replay.  Five of the defects were named by the user in advance.
+
+For each defect we check out the version before the fix and record: (1)~whether that version's own full test suite fails;
+(2)~whether the tests added with the fix fail on the old code, which only confirms the defect and does not count as a catch;
+(3)~whether enumeration or simulation breaks a rule \emph{because of this defect}.  For~(3) we require one concrete run that breaks the
+rule before the fix and does not after it, and we read its trace to confirm the mechanism.  The run is stored and
+repeated by a script.
+
+\subsection{Loosened versions}\label{sec:loosenedmethod}
+
+Seven operators remove or weaken a condition: delete a guard clause, drop one side of an \emph{and}, add one to an
+\emph{or}, shrink a set membership, drop an SQL condition, delete a statement, or add an entry to a transition table.
+Applied to the code that enforces the rules, they yield \MutSites{} possible modifications.  We drew \MutSample{} with a fixed seed,
+stratified by component, and committed the list before running any.  Each goes to the project's full test suite and to
+enumeration plus simulation with a fixed budget (up to 1,000 random and 5,000 single-fault runs, stopping at the first
+violation).  Because the newest version has open holes, violations of a known kind are ignored, which can only lower the
+simulation's score.
+
+\subsection{When to use Lean}\label{sec:criterion}
+
+The criterion, committed before the first experiment, says: write a Lean model if any of three things happens.  \textbf{T1}: a
+violation of R2 shows only with more than two machines or more than two faults.  \textbf{T2}: some R2 defect is missed by tests
+and simulation because of scale or order, not because of a missing observer.  \textbf{T3}: enlarging runs from (2 machines, 2 faults) to
+(3, 3) yields more than 5\% new abstract states, so the finite runs have not covered the behaviour.  Lean's catches are counted
+mechanically: the exported transition table no longer compiles against the theorems, or the model refuses a trace recorded from the
+modified program.  ``A reader thinks the model would have caught it'' does not count.
+
+\input{results}
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Release gates for systems that change themselves.}  The closest work is by Soni~\cite{soni2026gates}, who argues that
+safety claims of self-improving runtimes should be falsifiable, states acceptance conditions before each release, keeps standing invariants
+across releases, checks a bounded model exhaustively, breaks the model on purpose to show that the checker notices, and compares
+traces with the specification.  The idea of a pre-declared gate with standing invariants is his, not ours.  What we add is a
+measurement on a system in use: real past defects, randomly drawn loosenings of the real code rather than a broken model, the
+project's own tests as the baseline, and a criterion that could have told us not to use a proof assistant.
+Guo et al.~\cite{guo2026self} show that tests written by the agent under test are unreliable for accepting its next version and
+propose a sealed external audit; our rules, simulator and oracles play that part, with the caveat in \S\ref{sec:limits} that an AI
+wrote them too.  L3M~\cite{eisenach2026l3m} writes the whole runtime in Lean, so that its invariants are about the running
+code; we study the more common case of an existing Python program.  Zhu and Wang~\cite{zhu2026authorization} bound the
+authority of agents that replace and roll back themselves.  The Darwin G\"odel Machine~\cite{zhang2025darwin} accepts changes
+by benchmark scores.  Two surveys~\cite{lin2026safety,chen2026survey} cover the wider safety questions.
+
+\paragraph{Formal methods for agents.}  Lean4Agent~\cite{wang2026lean4agent} models agent workflows and trajectories in Lean;
+LeanGuard~\cite{sankar2026leanguard} checks tool calls against policies with a decision procedure proved correct;
+Agentproof~\cite{xavier2026agentproof} extracts workflow graphs and checks temporal policies statically;
+TraceFix~\cite{xia2026tracefix} repairs coordination protocols with TLA\textsuperscript{+} counterexamples; Khan~\cite{khan2026verified} proves detectors
+for concurrency anomalies in multi-agent systems.  These verify what agents do.  We look at the program that decides when an agent's work
+is accepted and released.
+
+\paragraph{Doing an outside action once.}  Several recent studies inject faults around an agent's tool calls.  Xu~\cite{xu2026idempotency}
+shows that idempotency alone does not give recovery and that disabling reconciliation leaves outcomes ambiguous.  Li~\cite{li2026exactly}
+compares where exactly-once behaviour can be enforced and finds that when a write commits late, reading back is not enough.
+Our holes H1, H4 and H6 (\S\ref{sec:newest}) are instances of the same problem one level up, with a whole release as the action.
+Atomix~\cite{mohammadi2026atomix}, ACRFence~\cite{zheng2026acrfence}, verified tool calls~\cite{mansoor2026verified} and
+AgentFaultBench~\cite{gupta2026faultbench} treat retries, restores and recovery of tool calls.
+
+\paragraph{Testing and verifying distributed systems.}  Yuan et al.~\cite{yuan2014simple} found that most critical failures need few
+nodes and few events, which is why small systematic runs are worthwhile.  MODIST~\cite{yang2009modist}, SAMC~\cite{leesatapornwongsa2014samc} and
+CHESS~\cite{musuvathi2008chess} explore interleavings of real code far more thoroughly than we do.  Amazon's experience with
+TLA\textsuperscript{+}~\cite{newcombe2014aws} and with lightweight methods for a storage node~\cite{bornholt2021s3} is the model for
+checking an implementation against a small executable specification.  IronFleet~\cite{hawblitzel2015ironfleet} and Verdi~\cite{wilcox2015verdi}
+verify the implementation itself, which we do not.  Fonseca et al.~\cite{fonseca2017empirical} found the bugs of verified systems at the
+unverified assumptions; the same happened here on a small scale, where the useful output of the proof was its list of assumptions.
+Comparing traces with a specification has been practised with TLA\textsuperscript{+} at MongoDB~\cite{davis2020extreme}, for the
+Confidential Consortium Framework~\cite{howard2024smart} and in general form~\cite{cirstea2024traces}, and models can also guide
+fuzzing~\cite{gulcan2024fuzzing}.  That artificial modifications are a usable, imperfect stand-in for real faults follows Just et
+al.~\cite{just2014mutants}, who also report that a part of the real faults has no matching modification.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \textbf{One system.}  All numbers come from one codebase used by one person.  They say what happened here, not how often it
+happens elsewhere.
+\item \textbf{The defects are biased against the tests.}  The historical defects were selected from fixes in the project's history.  A
+defect that the tests had caught at once would never have been committed, so ``the tests of the time caught none'' is close to true
+by construction.  The loosened versions do not have this bias, and there the comparison is fair.
+\item \textbf{The simulator's author knew part of the answers.}  Five defects and all commit titles were known when the simulator was
+written.  The rules and the budget were fixed before the replay, except for two changes listed in the repository.
+\item \textbf{Model and program differ.}  Table~\ref{tab:gap} lists what the simulation leaves out.  The Lean theorems are about a model;
+the recorded traces show that the program did nothing the model forbids in the runs we made, not that it never will.
+\item \textbf{Violations need reading.}  Which defect caused a violation was decided by reading traces.  The deciding run is stored for every claim.
+\item \textbf{No production data.}  We used the version history, the tests and the code.  How often the holes were met in daily use is unknown.
+\item \textbf{The code under study is private.}  The repository contains the experiments, the proofs and all raw results, but rerunning
+them needs access to the studied system.
+\end{itemize}
+
+\section{How AI was used}\label{sec:ai}
+
+An AI system (Claude, by Anthropic) did most of the work in this paper: it wrote the simulator, the enumeration, the Lean model and proofs,
+and this text; selected and classified the historical defects under a written criterion; and searched and read the literature.
+AI sessions also wrote much of the studied system and its tests.  A person set the question, the three rules, the five starting
+defects and the limits of the work.  Every number in the tables is produced by a script from the raw results, and the proofs are checked by Lean;
+the choice of what to measure and the reading of traces have not yet been reviewed by a person.  Works we could open only in part are not cited for
+claims beyond the part we read.
+
+\section{Availability}
+
+The repository holds the criterion, the rules, the defect list, the list of loosened versions (as positions and hashes, without the private
+source), the raw results, the Lean development and one command that repeats everything and rebuilds all tables.  The studied system itself is private.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\input{appendix}
+
+\end{document}

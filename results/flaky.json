@@ -1,0 +1,31 @@
+{
+ "seeds": 50,
+ "released_twice_when_every_look_is_answered": 0,
+ "released_twice_when_one_look_is_not": 50,
+ "examples": [
+  {
+   "seed": 0,
+   "rule": "R2-deploy",
+   "t": 277.0,
+   "item": 1,
+   "sha": "e11c37cc",
+   "run": 6
+  },
+  {
+   "seed": 1,
+   "rule": "R2-deploy",
+   "t": 1347.7,
+   "item": 1,
+   "sha": "65c3cdfd",
+   "run": 7
+  },
+  {
+   "seed": 2,
+   "rule": "R2-deploy",
+   "t": 287.8,
+   "item": 1,
+   "sha": "abf41b72",
+   "run": 6
+  }
+ ]
+}
