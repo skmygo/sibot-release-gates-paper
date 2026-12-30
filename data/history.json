@@ -1,0 +1,54 @@
+{
+ "universe": {
+  "range": "5e890a6^..df05677",
+  "paths": ["app/work", "app/fleet", "worker", "app/agent", "app/chat", "app/routes", "app/notify", "app/tools"],
+  "what": "every non-merge commit on main that touches the dispatcher, the workers, the message intake or the notifications, from the first version of the work-item tables to the version studied"
+ },
+ "criterion": "One entry per defect, not per commit. A defect is included when (1) its commit message, diff or added test describes behaviour that was wrong in an earlier commit of main, and (2) with that behaviour, some run could break R1, R2 or R3 as defined in docs/rules.md. Machines that never come back, input that a participant got wrong, and delays or repeated work with an upper bound are not violations.",
+ "excluded_classes": {
+  "F": "new function, move, refactoring, documentation, self-test",
+  "U": "wording, display, notification style",
+  "C": "chat engine, memory, daily picks, video: does not pass through the work-item loop",
+  "P": "permissions, secrets, inventory scope",
+  "O": "other correction of the loop: cost, delay, numbering or environment; cannot break the three rules"
+ },
+ "given": {"D03": "a", "D04": "b", "D09": "c", "D16": "d", "D19": "e"},
+ "included": [
+  {"id": "D01", "fix": "0b7c4e0", "rule": "R1-state", "layer": "server", "what": "The transition table let a change reach 'done' or 'shipping' without a verification; only a comment said it must not."},
+  {"id": "D02", "fix": "92b02cf", "rule": "R1-merge", "layer": "server", "what": "A verifier's PASS counted even when its own report contradicted it (outcome not done, a listed check failed or not run)."},
+  {"id": "D03", "fix": "858cc8f", "rule": "R1-merge", "layer": "server", "what": "A user who typed an objection without choosing an option was taken to have chosen the first option, which was 'merge and release'."},
+  {"id": "D04", "fix": "35694b5", "rule": "R2-intake", "layer": "intake", "what": "The same message arriving twice at once was accepted twice: look-up and claim were separated by an await."},
+  {"id": "D05", "fix": "b3c10ef", "rule": "R2-answer", "layer": "server", "what": "Two answers to the same open question arriving together were both accepted."},
+  {"id": "D06", "fix": "739211f", "rule": "R2-deploy", "layer": "worker", "what": "No heartbeat while the working copy was prepared: after 60 s the server gave the same run out a second time and two sessions worked on it."},
+  {"id": "D07", "fix": "7716532", "rule": "R3-merged", "layer": "worker", "what": "The rollback reverted whatever commit it was told, also one that was never on the released branch, and pushed the result."},
+  {"id": "D08", "fix": "0e5d8f5", "also": ["904bb85"], "rule": "R3-stall", "layer": "server", "what": "A report that passed validation could not be stored (lone surrogate), so the worker resent it for ever."},
+  {"id": "D09", "fix": "f4f64b1", "rule": "R3-merged", "layer": "server", "what": "A restart between committing the last item and handling the follow-up event lost the release: merged items stayed 'done', never released."},
+  {"id": "D10", "fix": "6ad1b09", "part": "release missing when the last item is read-only", "rule": "R3-merged", "layer": "server", "what": "When the last item of a split request was read-only, none of the merged items was released."},
+  {"id": "D11", "fix": "6ad1b09", "part": "two releases of one repository overlap", "rule": "R3-merged", "layer": "both", "what": "Two release operations of the same repository could run at once; the second removed the working copy of the first in mid-command."},
+  {"id": "D12", "fix": "7341260", "rule": "R3-merged", "layer": "both", "what": "A release that carried several merges rolled back only the last one, and a rollback that did not bring the site back was reported as handled."},
+  {"id": "D13", "fix": "d583b29", "rule": "R3-merged", "layer": "server", "what": "After a joint release was rolled back, the other items whose merges had been reverted stayed 'done'."},
+  {"id": "D14", "fix": "0b7dc60", "rule": "R3-merged", "layer": "configuration", "what": "The health check after a release accepted the old container's answer, so a broken new version was never noticed."},
+  {"id": "D15", "fix": "b615d00", "rule": "R3-good", "layer": "both", "what": "A good merge was rolled back when the site was already running a newer version that contained it."},
+  {"id": "D16", "fix": "99e09ff", "rule": "R3-good", "layer": "worker", "what": "A session waiting for a long test looked idle and was stopped as stuck."},
+  {"id": "D17", "fix": "096e1c7", "rule": "R3-good", "layer": "worker", "what": "A stale 'blocked' mark on a session that was working again got the run stopped."},
+  {"id": "D18", "fix": "53d6ec6", "rule": "R3-good", "layer": "both", "what": "A finished, valid report was thrown away when the session that wrote it looked blocked or was already gone."},
+  {"id": "D19", "fix": "bff1c0a", "rule": "R3-good", "layer": "server", "what": "A pull request given as a bare number was silently dropped; the item failed only when it was about to be merged."},
+  {"id": "D20", "fix": "94663ed", "rule": "R3-stall", "layer": "server", "what": "A run offered to a machine that was full was never offered to it again, although only that machine was allowed to do it."},
+  {"id": "D21", "fix": "58e5e24", "rule": "R3-stall", "layer": "server", "what": "A plan could pin an item to a machine that does not exist; the item then waited for ever."},
+  {"id": "D22", "fix": "bb3fc73", "rule": "R3-stall", "layer": "server", "what": "Items split from a pinned request inherited the pin even where it contradicted the item's own machine, and could never be handed out."},
+  {"id": "D23", "fix": "cc2d2a9", "part": "answer 'retry' collides with the automatic retry", "rule": "R3-stall", "layer": "server", "what": "The user's answer 'verify again' got the same deduplication key as an earlier automatic retry, so nothing was started."},
+  {"id": "D24", "fix": "9be3578", "rule": "R3-stall", "layer": "server", "what": "After the dispatcher itself was rolled back, columns added by the newer version made every pass of the loop fail."},
+  {"id": "D25", "fix": "5371834", "part": "over-long check commands were cut", "rule": "R3-good", "layer": "server", "what": "A completion check longer than 1000 characters was stored cut off and could then never pass."},
+  {"id": "D26", "fix": "e72ec39", "part": "'nothing to change' hides undelivered work", "rule": "R3-merged", "layer": "server", "what": "A repair round that answered 'nothing to change' closed the item although the earlier round's merge had been rolled back or never released."},
+  {"id": "D27", "fix": "53cb139", "part": "merged pull request handed in again", "rule": "R3-merged", "layer": "server", "what": "Handing in a pull request that had been merged and then reverted, or that got new commits after its merge, was reported as released."},
+  {"id": "D28", "fix": "53cb139", "part": "planner out of continuations", "rule": "R3-stall", "layer": "server", "what": "A planning item that had used up its continuations while waiting for another item stopped with nobody working on it and no question asked."},
+  {"id": "D29", "fix": "53cb139", "part": "report just handed in taken for an orphan", "rule": "R2-deploy", "layer": "server", "what": "The periodic pass could take a run whose report had been stored but not yet processed for an orphan and start it again."}
+ ],
+ "excluded": {
+  "F": "5e890a6 aacf1b9 680093b 4b677e7 be68e77 27005f8 de91f14 59af4cc 513e010 c9cbb35 8dbaf08 a4c7769 80a32ce ec2544f ab32550 6982bfd 714194b d7bee26 c4be3a6 dc536a5 c539ebe 562333a 1dbc2a2 ec6066b aa0a297 54455c9 382c45f 6bdeb2b 08c4822 56a7464 cb63c1e 7a1cf9c e34359f 352a0c8 1a7309f 6a44033 a5c69e4 e03e352 7a5c7a6 d537298 28c6f4a 89fcab8 9b7f6a7 ab075be 5eab63a 739d523 c0b85f0 b9d4d6f 095b956 79b709c 22f7b2a 4d7a802",
+  "U": "f92278a 3f5d5f3 6770adf 1c952c3 35eaa40 56fc9e2 a21300f 117a903 861212e 834f24b aa25590 4fcd8e7 5a74556 ebcc923 2310d8b c9b4597 a0b51af cdb2a3a",
+  "C": "5fba326 9cf3ce7 63265bf 7eac821 5b419b9 a65aac4 64d8596 d48ccd7 c547587 5d9d1f5 6c562e3 99f5014 8d13a35 2a6686d 75ad59f c377026 11bb560 943536e 5138c5f 24a3a45",
+  "P": "ee4cac2 47f1de7 0ec9bc2 88696b0 976a66c 3d1efdc bfcc224 6a8604b e9656da",
+  "O": "59ab20d 902b461 4b07e0d 79dba26 675b82f 087d4a3 b84f61e fff154e f78dcdc 35422a7 46f3253 a44067f b819a71"
+ }
+}
