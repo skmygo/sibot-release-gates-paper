@@ -131,10 +131,16 @@ class SUT:
             import yaml
 
             repos = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("repos") or {}
-        plain = {"health_url": "http://prod/health"}
-        push = dict((repos.get("si_bot") or {}).get("deploy") or {"how": "push", **plain})
-        script = dict((repos.get("video-studio") or {}).get("deploy") or {"how": "script", **plain})
-        status_only = dict((repos.get("voice-lab") or {}).get("deploy") or {"how": "script", **plain})
+        def first(how: str, *, names_version: bool | None = None) -> dict[str, Any]:
+            """The first repository released this way; `names_version`: its health answer says which version is running."""
+            for repo in repos.values():
+                cfg = (repo or {}).get("deploy") or {}
+                named = bool((cfg.get("expect") or {}).get("json_path"))
+                if cfg.get("how") == how and names_version in (None, named):
+                    return dict(cfg)
+            return {"how": how, "health_url": "http://prod/health"}
+
+        push, script, status_only = first("push"), first("script", names_version=True), first("script", names_version=False)
         for cfg in (push, script, status_only):
             cfg["health_url"] = "http://prod/health"
             cfg.pop("machine", None)

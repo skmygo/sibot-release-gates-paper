@@ -84,19 +84,23 @@ end Gate.Table
 def lean(sut: Any, version: str) -> str:
     m = sut.machine
     out = rule1.table(sut)
+    knows = "verified" in m.step_item.__code__.co_varnames
     edges = set()
     for kind, state, event, verified in itertools.product(out["kinds"], out["states"], out["events"], (False, True)):
         try:
-            edges.add((kind, state, event, verified, m.step_item(kind, state, event, verified=verified)))
+            edges.add((kind, state, event, verified, m.step_item(kind, state, event, **({"verified": verified} if knows else {}))))
         except m.IllegalTransition:
             pass
     yes = {True: "true", False: "false"}
     items = ",\n".join(f"  ⟨.{k}, .{a}, .{e}, {yes[v]}, .{b}⟩" for k, a, e, v, b in sorted(edges))
     runs = ",\n".join(f"  (.{a}, .{e}, .{b})" for (a, e), b in sorted(m.RUN_TRANSITIONS.items()))
-    names = lambda xs: " | ".join(sorted(xs))  # noqa: E731
-    return HEAD.format(version=version, kinds=names(out["kinds"]), states=names(out["states"]), events=names(out["events"]),
-                       run_states=names({a for a, _ in m.RUN_TRANSITIONS} | set(m.RUN_TRANSITIONS.values())),
-                       run_events=names({e for _, e in m.RUN_TRANSITIONS}), items=items, runs=runs)
+    names = lambda xs, *needed: " | ".join(sorted({*xs, *needed}))  # noqa: E731  (older versions lack some of the names)
+    return HEAD.format(
+        version=version, items=items, runs=runs, kinds=names(out["kinds"], "change", "ops"),
+        states=names(out["states"], "done", "cancelled", "shipping"), events=names(out["events"], "deploy", "reverted"),
+        run_states=names({a for a, _ in m.RUN_TRANSITIONS} | set(m.RUN_TRANSITIONS.values()), "queued", "claimed", "running", "lost_contact"),
+        run_events=names({e for _, e in m.RUN_TRANSITIONS}, "claim", "unclaim", "beat", "lease_expired", "revive", "report_ok",
+                         "report_fail", "interrupt", "cancel"))
 
 
 def main() -> None:

@@ -97,7 +97,7 @@ def _call(job: tuple[Any, Any]) -> dict[str, Any]:
 
 
 def explore(src: str, *, n_random: int, jobs: int, systematic: bool = True, first_seed: int = 0,
-            machines: int | None = None, faults: int | None = None, stop_early: bool = False) -> dict[str, Any]:
+            machines: int | None = None, faults: int | None = None, stop_early: bool = False, thin: int = 1) -> dict[str, Any]:
     from scenarios import BASE
 
     todo: list[tuple[Any, Any]] = []
@@ -113,7 +113,7 @@ def explore(src: str, *, n_random: int, jobs: int, systematic: bool = True, firs
     with ctx.Pool(jobs, initializer=_init, initargs=(src,)) as pool:
         if systematic:
             sizes = pool.map(_size, range(len(BASE)), chunksize=1)
-            todo = [(_systematic, (i, p, n // 60 + 1)) for i, n in sorted(sizes, key=lambda x: -x[1]) for p in range(n // 60 + 1)] + todo
+            todo = [(_systematic, (i, p, n // 60 + 1)) for i, n in sorted(sizes, key=lambda x: -x[1]) for p in range(0, n // 60 + 1, thin)] + todo
         for out in pool.imap_unordered(_call, todo):
             runs[out["kind"]] += out["runs"]
             abstract[out["kind"]] |= out["abstract"]
@@ -139,9 +139,10 @@ def main() -> None:
     ap.add_argument("--out")
     ap.add_argument("--random", type=int, default=4000)
     ap.add_argument("--no-systematic", action="store_true")
+    ap.add_argument("--thin", type=int, default=1, help="only every n-th block of the single-fault runs")
     ap.add_argument("--jobs", type=int, default=12)
     a = ap.parse_args()
-    out = explore(a.src, n_random=a.random, jobs=a.jobs, systematic=not a.no_systematic)
+    out = explore(a.src, n_random=a.random, jobs=a.jobs, systematic=not a.no_systematic, thin=a.thin)
     out.pop("_abstract")
     if a.out:
         Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

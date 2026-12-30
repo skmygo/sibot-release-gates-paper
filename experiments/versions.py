@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = Path(os.environ.get("SUT_REPO", ROOT / ".cache/si_bot"))
+REPO = Path(os.environ.get("SUT_REPO", ROOT / ".cache/sut"))
 PYTHON = os.environ.get("SUT_PYTHON", str(REPO / ".venv/bin/python"))
 CACHE = ROOT / ".cache/versions"
 
