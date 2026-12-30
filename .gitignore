@@ -26,3 +26,6 @@ __pycache__/
 *.toc
 *.vrb
 *.xdv
+
+# local copy of the studied system (private; never committed)
+.cache/
