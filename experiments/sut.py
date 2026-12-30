@@ -86,16 +86,22 @@ async def _nothing(*_: Any, **__: Any) -> None:
 
 
 class SUT:
-    def __init__(self, src: Path) -> None:
+    def __init__(self, src: Path, core_only: bool = False) -> None:
+        """core_only: just the tables, the transition table and the store (versions before the manager existed)."""
         self.src = Path(src).resolve()
         logging.disable(logging.CRITICAL)
         sys.path.insert(0, str(self.src))
         self.db_mod = importlib.import_module("app.storage.db")
         self.events = importlib.import_module("app.notify.events")
-        self.inbox = importlib.import_module("app.notify.inbox")
-        self.manager = importlib.import_module("app.work.manager")
         self.model = importlib.import_module("app.work.model")
         self.machine = importlib.import_module("app.work.machine")
+        self.store = importlib.import_module("app.work.store")
+        self._template: sqlite3.Connection | None = None
+        self.db_mod.Database._run = _run
+        if core_only:
+            return
+        self.inbox = importlib.import_module("app.notify.inbox")
+        self.manager = importlib.import_module("app.work.manager")
         self.policy = importlib.import_module("app.work.policy")
         self.service = importlib.import_module("app.fleet.service")
         for name in ("app.work.upkeep", "app.work.care"):      # self-started maintenance: out of scope, and it would call PyPI
@@ -109,7 +115,6 @@ class SUT:
         for name, mod in list(sys.modules.items()):             # rows are stamped with now_iso(): follow the simulated clock
             if name.startswith("app.") and getattr(mod, "now_iso", None) is not None:
                 mod.now_iso = _iso_now
-        self.db_mod.Database._run = _run
         spec = importlib.util.spec_from_file_location("sut_worker", self.src / "worker" / "sibot_worker.py")
         assert spec is not None and spec.loader is not None
         self.worker = importlib.util.module_from_spec(spec)
@@ -117,7 +122,6 @@ class SUT:
         spec.loader.exec_module(self.worker)
         self.has_logins = "logins" in inspect.signature(self.manager.build).parameters
         self.deploy_config = self._deploy_config()
-        self._template: sqlite3.Connection | None = None
 
     def _deploy_config(self) -> dict[str, dict[str, Any]]:
         """How repositories are released, taken from this version's own configuration file when it has one."""

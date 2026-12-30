@@ -157,6 +157,7 @@ class Sim:
         self.closed_by_user: set[int] = set()
         self.owner_runs: dict[int, int] = {}                    # item -> last owner run that handed something in
         self.states: dict[int, str] = {}
+        self.seen_states: set[str] = set()
         self.tags: dict[str, str] = {}
         self.broken: set[int] = set()                            # items whose first (bad / flawed) attempt is spent
         self.moved = 0.0
@@ -769,6 +770,7 @@ class Sim:
             if old == r["state"]:
                 continue
             self.states[r["id"]] = r["state"]
+            self.seen_states.add(r["state"])
             self.moved = self.clock.t
             self.note("item", item=r["id"], old=old, new=r["state"])
             if r["state"] in ("done", "shipping") and r["kind"] in ("change", "ops") and old not in ("done", "shipping") \
