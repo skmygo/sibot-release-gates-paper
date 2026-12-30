@@ -22,6 +22,7 @@ TICK_S, SWEEP_S, POLL_S, BEAT_S, RETRY_S = 30.0, 30.0, 10.0, 10.0, 15.0
 SERVER_RESTART_S, WORKER_RESTART_S, CONFIRM_S = 20.0, 20.0, 25.0
 HORIZON_S = 12 * 3600.0           # a run that is still moving after this long is reported as such
 IDLE_S = 3 * 3600.0               # nothing in the database moved for this long: it will not move again
+MAX_STEPS, MAX_RUNS = 12000, 80   # a work item that keeps spinning is judged where it is
 NEGATIVE = ("hold", "drop", "cancel", "close", "no", "stop", "keep")
 
 
@@ -855,11 +856,13 @@ class Sim:
         steps = 0
         while self.heap:
             t, _, fn = heapq.heappop(self.heap)
-            if t > HORIZON_S or steps > 60000:
+            if t > HORIZON_S or steps > MAX_STEPS:
                 break
             self.clock.t = max(self.clock.t, t)
             fn()
             steps += 1
+            if steps % 200 == 0 and rows("SELECT 1 FROM runs GROUP BY item_id HAVING COUNT(*) > ?", (MAX_RUNS,)):
+                break
             if steps % 8 == 0 and (self.settled() or self.clock.t - max(self.moved, self.last_fault) > IDLE_S):
                 break
         self.verdict()
