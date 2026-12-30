@@ -19,6 +19,7 @@ import sut as sut_mod  # noqa: E402
 from sim import Sim  # noqa: E402
 from sut import HOOK, loads, rows  # noqa: E402
 
+ALONE_S = 60.0         # two rounds of the program's own periodic pass, which adopts items that nobody is working on
 OPEN = {"queued": "queued", "claimed": "held", "running": "held", "lost_contact": "away"}
 
 
@@ -30,6 +31,7 @@ class Traced(Sim):
         self.unread: dict[int, bool] = {}
         self.ops: dict[int, int] = {}                        # machine -> run whose release routine is under way
         self.looked: set[int] = set()
+        self.alone: dict[int, float] = {}                    # item -> since when nobody is responsible for it
         self.reverts = 0
         self.home = 0
         super().__init__(*a, **kw)
@@ -85,15 +87,28 @@ class Traced(Sim):
         left = {row["item_id"] for row in runs.values() if row["state"] not in OPEN and row["handled_at"] is None}
         for i, item in items.items():
             if i in live:
+                self.alone.pop(i, None)
                 continue
             state = item["state"]
             want = "done" if state in ("done", "cancelled") else "busy" if i in left else "ask" if i in asks else \
                 "wait" if state in ("planned", "queued") else "abandon"
+            if want == "abandon":                            # the model hears of it when somebody takes over, or when nobody did
+                if self.clock.t - self.alone.setdefault(i, self.clock.t) < ALONE_S:
+                    continue
+            else:
+                self.alone.pop(i, None)
             now = {"wait": "waiting", "ask": "asking", "done": "final"}.get(want, want)
             if want == "busy" or (self.stage[i] == now and not self.unread.get(i)):
                 continue
             self.emit(*(("abandon", i) if want == "abandon" else ("settle", i, want)))
             self.stage[i], self.unread[i] = now, False
+
+    def run(self) -> dict[str, Any]:
+        out = super().run()
+        for i, since in self.alone.items():
+            if self.clock.t - since >= ALONE_S and self.stage[i] != "abandon":
+                self.emit("abandon", i)
+        return out
 
     # ------------------------------------------------------------------ the workers and the outside world
     def commit_of(self, payload: dict[str, Any]) -> int:
@@ -186,25 +201,33 @@ def install(sut: Any) -> None:
 __all__ = ["Traced", "install", "loads"]
 
 
-def record(sut: Any, seeds: range, stop: float | None = None) -> str:
-    """One no-fault trace per fixed scenario, then random ones."""
+def record(sut: Any, seeds: range, singles: int = 0) -> str:
+    """Every fixed scenario without a fault, a fixed sample of the single-fault runs, then random runs."""
     import random
 
     from scenarios import BASE, draw
-    from sim import Random
+    from sim import EXT_FAULTS, RPC_FAULTS, WRITE_FAULTS, Planned, Random
 
     install(sut)
-    out = []
+    out, plans = [], []
+
+    def one(name: str, sim: Traced) -> dict[str, Any]:
+        got = sim.run()
+        out.append(sim.text(name))
+        return got
+
     for sc in BASE:
-        sim = Traced(sut, sc)
-        sim.run()
-        out.append(sim.text(sc.name))
+        size = one(sc.name, Traced(sut, sc))
+        plans += [(sc, ("write", k), w) for k in range(1, size["writes"] + 1) for w in WRITE_FAULTS]
+        plans += [(sc, ("rpc", k), w) for k in range(1, size["rpcs"] + 1) for w in RPC_FAULTS]
+        plans += [(sc, ("ext", k), w) for k in range(1, size["exts"] + 1) for w in EXT_FAULTS]
+    random.Random("traces").shuffle(plans)
+    for sc, where, kind in plans[:singles]:
+        one(f"{sc.name}:{where[0]}:{where[1]}:{kind}", Traced(sut, sc, faults=Planned({where: kind})))
     for seed in seeds:
         rng = random.Random(f"faults:{seed}")
         limit = rng.randint(0, 4)
-        sim = Traced(sut, draw(seed), seed, Random(rng, limit, rng.choice((0.004, 0.01, 0.03))), mix=rng.choice((0.0, 0.05, 0.3)))
-        sim.run()
-        out.append(sim.text(f"seed-{seed}"))
+        one(f"seed-{seed}", Traced(sut, draw(seed), seed, Random(rng, limit, rng.choice((0.004, 0.01, 0.03))), mix=rng.choice((0.0, 0.05, 0.3))))
     HOOK.after = None
     return "".join(out)
 
@@ -216,9 +239,10 @@ def main() -> None:
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--random", type=int, default=200)
+    ap.add_argument("--singles", type=int, default=0)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
-    Path(a.out).write_text(record(load(a.src), range(a.seed, a.seed + a.random)), encoding="utf-8")
+    Path(a.out).write_text(record(load(a.src), range(a.seed, a.seed + a.random), a.singles), encoding="utf-8")
 
 
 if __name__ == "__main__":

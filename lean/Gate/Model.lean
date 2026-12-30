@@ -48,7 +48,8 @@ inductive Next
   | run (r : Nat) | wait | ask | done
   deriving DecidableEq, Repr
 
-/-- A release routine inside a worker process.  `go`: it has read "not there" and may release. -/
+/-- A release routine inside a worker process.  `go`: it has read "not there" and may release; after a release that left
+the site unhealthy it may release again. -/
 structure Op where
   run : Nat
   commit : Nat
@@ -152,7 +153,7 @@ def step (c : Cfg) (s : State) : Event → Option State
         some { s with op := upd s.op m (some ⟨r, k, !(c.checks && there)⟩) } else none
   | .release m r h ok => match s.op m with
       | some o => if !c.platform ∧ o.run = r ∧ o.go ∧ o.commit ≤ h ∧ h ≤ s.head then
-          some { s.switch h ok with op := upd s.op m (some { o with go := false }) } else none
+          some { s.switch h ok with op := upd s.op m (some { o with go := !ok }) } else none
       | none => none
   | .failed m r => match s.op m with
       | some o => if o.run = r ∧ o.go then some { s with op := upd s.op m (some { o with go := false }) } else none

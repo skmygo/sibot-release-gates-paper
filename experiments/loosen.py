@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 OUT = "results/mutants"
 RANDOM_SEEDS = 1000
+SINGLES = 5000         # of the about 14,000 single-fault runs, the same fixed sample for every modification
 RUN_LIMIT_S = 120
 
 
@@ -166,7 +167,7 @@ def one(src: str) -> dict[str, Any]:
         plans += [(sc, ("rpc", k), w) for k in range(1, size["rpcs"] + 1) for w in RPC_FAULTS]
         plans += [(sc, ("ext", k), w) for k in range(1, size["exts"] + 1) for w in EXT_FAULTS]
     random.Random("systematic").shuffle(plans)
-    for sc, where, kind in plans:
+    for sc, where, kind in plans[:SINGLES]:
         if hit := attempt(Sim(sut, sc, faults=Planned({where: kind})), sc, [*where, kind]):
             return caught("systematic", hit)
     out["spent"]["systematic"] = round(time.monotonic() - mark, 1)
