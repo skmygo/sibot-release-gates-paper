@@ -1,0 +1,39 @@
+{
+ "small": {
+  "runs": 2000,
+  "states": 4180,
+  "by_rule": {
+   "R3-merged": 10,
+   "R2-deploy": 8,
+   "R3-stall": 4,
+   "R3-good": 1
+  }
+ },
+ "same_scale_fresh_seeds": {
+  "runs": 2000,
+  "states": 3924,
+  "by_rule": {
+   "R3-merged": 10,
+   "R2-deploy": 12,
+   "R3-stall": 1
+  },
+  "new": 1661,
+  "new_share": 0.4233
+ },
+ "large": {
+  "runs": 2000,
+  "states": 4594,
+  "by_rule": {
+   "R2-deploy": 11,
+   "R3-merged": 11,
+   "R3-stall": 4,
+   "R3-good": 1
+  },
+  "new": 2199,
+  "new_share": 0.4787,
+  "new_against_both_small": 1722,
+  "new_share_against_both_small": 0.3748
+ },
+ "threshold": 0.05,
+ "t3": true
+}
