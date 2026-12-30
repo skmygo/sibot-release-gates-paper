@@ -138,15 +138,19 @@ def gate(sut: Any) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------------------------------- the program
-def program(src: str, jobs: int) -> dict[str, Any]:
-    import multiprocessing as mp
-
-    shapes = [("verifier", how, v, o, c, e, a) for how in ("push", "script")
+def shapes() -> list[tuple[Any, ...]]:
+    verifier = [("verifier", how, v, o, c, e, a) for how in ("push", "script")
               for v, o, c, e in itertools.product((*VERDICTS, "OK"), OUTCOMES, CHECKS, ("done", "gone")) for a in ("typed", 0, 1, 2)]
     asks = [("ask", how, deliver, o, pr, e, a) for how in ("push", "script")
             for deliver, o, pr, e in itertools.product((None, "pr", "merge", "deploy"), OUTCOMES, (False, True), ("done", "gone", "blocked"))
             for a in ("typed", 0, 1, 2)]
-    todo = shapes + asks
+    return verifier + asks
+
+
+def program(src: str, jobs: int) -> dict[str, Any]:
+    import multiprocessing as mp
+
+    todo = shapes()
     size = 40
     with mp.get_context("spawn").Pool(jobs, initializer=_init, initargs=(src,)) as pool:
         parts = pool.map(_program, [todo[i:i + size] for i in range(0, len(todo), size)], chunksize=1)
@@ -155,7 +159,7 @@ def program(src: str, jobs: int) -> dict[str, Any]:
     reached = [f for p in parts for f in p[2]]
     return {"cases": len(todo) - skipped, "same_as_another_case": skipped, "violations": len(found),
             "by_why": dict(Counter(f"{f['rule']}: {f['why']}" for f in found)), "found": found[:40],
-            "read_only_cases": len(asks), "read_only_reached_release": len(reached), "read_only_examples": reached[:5]}
+            "read_only_cases": sum(t[0] == "ask" for t in todo), "read_only_reached_release": len(reached), "read_only_examples": reached[:5]}
 
 
 _SUT: Any = None

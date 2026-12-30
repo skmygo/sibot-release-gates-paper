@@ -48,6 +48,8 @@ def suite(src: Path, files: list[str] | None = None, workers: int = 4) -> dict:
 def one(fix: str) -> dict:
     before, after = export(fix + "~1"), export(fix)
     own = suite(before)
+    if own["failed"]:                                        # once more, alone: a test that is only slow under load is no failure
+        own["again"] = suite(before, own["failed"], workers=1)
     changed = [f for f in git("diff", "--name-only", "--diff-filter=AM", f"{fix}~1", fix, "--", "tests").split()]
     with tempfile.TemporaryDirectory(dir=ROOT / ".cache") as tmp:
         mixed = Path(tmp) / "mixed"
