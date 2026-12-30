@@ -88,7 +88,7 @@ def main() -> None:
     places = sample(generate(src))
     for m in places:
         sim = json.loads((ROOT / OUT / f"{m['id']}.sim.json").read_text(encoding="utf-8"))
-        if sim["caught"] and sim["wall_s"] < 60 and seen.setdefault(sim["by"], 0) < PER_KIND:
+        if sim["caught"] and sim["by"] != "died" and sim["wall_s"] < 60 and seen.setdefault(sim["by"], 0) < PER_KIND:
             seen[sim["by"]] += 1
             picked.append((m, sim))
     listed = {m["id"]: m for m in json.loads((ROOT / "data/mutants.json").read_text(encoding="utf-8"))["mutants"]}

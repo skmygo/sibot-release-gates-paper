@@ -31,6 +31,7 @@ OUT = "results/mutants"
 RANDOM_SEEDS = 1000
 SINGLES = 5000         # of the about 14,000 single-fault runs, the same fixed sample for every modification
 RUN_LIMIT_S = 120
+INTAKE_LIMIT_S = 300       # it takes about 5 s
 
 
 def tags(sc: Any) -> set[str]:
@@ -132,7 +133,11 @@ def one(src: str) -> dict[str, Any]:
     out["spent"]["no fault"] = round(time.monotonic() - mark, 1)
 
     mark = time.monotonic()
-    res = subprocess.run([sys.executable, str(ROOT / "experiments/intake.py"), "--src", src, "--seeds", "8"], capture_output=True, text=True, timeout=600)
+    try:
+        res = subprocess.run([sys.executable, str(ROOT / "experiments/intake.py"), "--src", src, "--seeds", "8"], capture_output=True, text=True,
+                             timeout=INTAKE_LIMIT_S)
+    except subprocess.TimeoutExpired:
+        return caught("intake", {"rule": "hang"})
     if res.returncode:
         return caught("intake", {"rule": "crash", "detail": last_line(res.stderr)})
     said = json.loads(res.stdout.strip().splitlines()[-1])
@@ -200,11 +205,13 @@ def campaign(what: str, jobs: int, only: list[str]) -> None:
             if "file" in m:
                 apply(m, src)
             if what == "sim":
+                begun = time.monotonic()
                 try:
                     res = subprocess.run([PYTHON, str(ROOT / "experiments/loosen.py"), "one", "--src", str(src), "--out", str(path)],
                                          cwd=ROOT, capture_output=True, text=True, timeout=7200)
                     if res.returncode:
-                        path.write_text(json.dumps({"caught": True, "by": "died", "detail": last_line(res.stderr)}), encoding="utf-8")
+                        path.write_text(json.dumps({"caught": True, "by": "died", "detail": last_line(res.stderr),
+                                                    "wall_s": round(time.monotonic() - begun, 1)}), encoding="utf-8")
                 except subprocess.TimeoutExpired:
                     path.write_text(json.dumps({"caught": False, "by": "gave up after 2 h"}), encoding="utf-8")
             else:

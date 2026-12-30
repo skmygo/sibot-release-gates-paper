@@ -1,0 +1,62 @@
+{
+ "subject": "M059",
+ "table": {
+  "ok": true,
+  "why": ""
+ },
+ "traces": {
+  "traces": 814,
+  "steps": 40676,
+  "rejected": 12,
+  "where": [
+   [
+    "seed-10042",
+    "abandon 3"
+   ],
+   [
+    "seed-10053",
+    "abandon 5"
+   ],
+   [
+    "seed-10064",
+    "abandon 3"
+   ],
+   [
+    "seed-10069",
+    "abandon 3"
+   ],
+   [
+    "seed-10154",
+    "abandon 1"
+   ],
+   [
+    "seed-10201",
+    "abandon 1"
+   ],
+   [
+    "seed-10243",
+    "abandon 2"
+   ],
+   [
+    "seed-10308",
+    "abandon 4"
+   ],
+   [
+    "seed-10309",
+    "abandon 1"
+   ],
+   [
+    "seed-10329",
+    "abandon 2"
+   ],
+   [
+    "seed-10423",
+    "abandon 4"
+   ],
+   [
+    "seed-10460",
+    "abandon 2"
+   ]
+  ]
+ }
+}

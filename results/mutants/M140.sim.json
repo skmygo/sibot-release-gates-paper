@@ -1,0 +1,24 @@
+{
+ "caught": true,
+ "runs": 14,
+ "spent": {
+  "table+gate": 5.1,
+  "no fault": 1.0,
+  "intake": 4.3
+ },
+ "by": "intake",
+ "detail": {
+  "rule": "R2-intake",
+  "seed": 0,
+  "where": "new",
+  "overlap": true,
+  "conversations": 2,
+  "messages": 1,
+  "turns": 1,
+  "codes": [
+   200,
+   200
+  ]
+ },
+ "wall_s": 10.4
+}

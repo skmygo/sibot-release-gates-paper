@@ -157,7 +157,7 @@ def main() -> None:
         "SimSingle": sim["runs"]["systematic"], "SimRandom": sim["runs"]["random"], "NewTwice": known.get("R2-deploy", 0), "NewMerged": known.get("R3-merged", 0),
         "NewStall": known.get("R3-stall", 0), "NewGood": known.get("R3-good", 0), "Holes": len(holes), "HolesReproduced": sum(x["reproduced"] for x in holes),
         "MutSites": loose["places"], "MutSample": m["n"], "MutTests": m["tests"], "MutSim": m["sim"], "MutBoth": m["both"], "MutOnlyTests": m["only_tests"],
-        "MutOnlySim": m["only_sim"], "MutNeither": m["neither"], "MutEither": m["n"] - m["neither"], "MutLean": m["lean"], "MutLeanOnly": m["lean_only"],
+        "MutOnlySim": m["only_sim"], "MutNeither": m["neither"], "MutEither": m["n"] - m["neither"], "MutLean": m["lean"], "MutLeanOnly": m["lean_only"], "MutUnsim": loose["why"].get("unsimulated", 0),
         "SatRuns": sat["large"]["runs"], "ConfTraces": lean["traces"]["traces"], "ConfSteps": lean["traces"]["steps"],
         "FlakySeeds": flaky["seeds"], "FlakyTwice": flaky["released_twice_when_one_look_is_not"], "FlakyCalm": flaky["released_twice_when_every_look_is_answered"],
     }

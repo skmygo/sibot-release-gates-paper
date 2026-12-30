@@ -22,6 +22,7 @@ from versions import PYTHON, ROOT, export, has_manager, history, sha
 OUT = ROOT / "results/conform"
 CONFORM = ROOT / ".lake/build/bin/conform"
 RANDOM, SINGLES, FIRST = 500, 300, 10_000       # seeds that were not looked at while the model was written
+LIMIT_S = 900                                    # it takes about two minutes
 
 
 def elan() -> dict[str, str]:
@@ -42,8 +43,11 @@ def check(name: str, src: Path) -> None:
             lean = subprocess.run(["lake", "env", "lean", str(table)], cwd=ROOT, capture_output=True, text=True, env=elan())
             out["table"] = {"ok": lean.returncode == 0, "why": lean.stdout.replace(str(table), "Table.lean")[:300]}
         if has_manager("df05677") and (src / "app/work/manager.py").exists():
-            got = subprocess.run([PYTHON, "experiments/traces.py", "--src", str(src), "--out", str(traces), "--random", str(RANDOM),
-                                  "--singles", str(SINGLES), "--seed", str(FIRST)], cwd=ROOT, capture_output=True, text=True)
+            args = [PYTHON, "experiments/traces.py", "--src", str(src), "--out", str(traces), "--random", str(RANDOM), "--singles", str(SINGLES), "--seed", str(FIRST)]
+            try:
+                got = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=LIMIT_S)
+            except subprocess.TimeoutExpired:                # a modification can make the work loop spin
+                got = subprocess.CompletedProcess(args, 1, "", "did not finish")
             if got.returncode:
                 out["traces"] = {"failed": got.stderr.strip().splitlines()[-1][:300]}
             else:

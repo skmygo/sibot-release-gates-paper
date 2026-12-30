@@ -1,0 +1,23 @@
+{
+ "tail": "4 failed, 2054 passed in 55.92s",
+ "failed": [
+  "tests/test_chat_routes.py::test_chat_validation_returns_400_json[empty]",
+  "tests/test_chat_routes.py::test_chat_validation_returns_400_json[missing]",
+  "tests/test_chat_routes.py::test_chat_validation_returns_400_json[whitespace]",
+  "tests/test_uploads.py::test_chat_attachment_rules"
+ ],
+ "exit": 1,
+ "wall_s": 56.9,
+ "again": {
+  "tail": "4 failed in 3.76s",
+  "failed": [
+   "tests/test_chat_routes.py::test_chat_validation_returns_400_json[empty]",
+   "tests/test_chat_routes.py::test_chat_validation_returns_400_json[missing]",
+   "tests/test_chat_routes.py::test_chat_validation_returns_400_json[whitespace]",
+   "tests/test_uploads.py::test_chat_attachment_rules"
+  ],
+  "exit": 1,
+  "wall_s": 4.9
+ },
+ "caught": true
+}

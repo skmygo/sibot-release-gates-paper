@@ -1,0 +1,25 @@
+{
+ "tail": "5 failed, 2053 passed in 65.92s (0:01:05)",
+ "failed": [
+  "tests/test_uploads.py::test_chat_attachment_rules",
+  "tests/test_uploads.py::test_chat_with_attachments",
+  "tests/test_uploads.py::test_delete_conversation_removes_its_uploads",
+  "tests/test_uploads.py::test_delete_only_unsent",
+  "tests/test_uploads.py::test_download_of_vanished_file_is_404[True]"
+ ],
+ "exit": 1,
+ "wall_s": 67.0,
+ "again": {
+  "tail": "5 failed in 3.85s",
+  "failed": [
+   "tests/test_uploads.py::test_chat_attachment_rules",
+   "tests/test_uploads.py::test_chat_with_attachments",
+   "tests/test_uploads.py::test_delete_conversation_removes_its_uploads",
+   "tests/test_uploads.py::test_delete_only_unsent",
+   "tests/test_uploads.py::test_download_of_vanished_file_is_404[True]"
+  ],
+  "exit": 1,
+  "wall_s": 5.0
+ },
+ "caught": true
+}

@@ -9,11 +9,15 @@
 \usepackage[hidelinks]{hyperref}
 \setlength{\tabcolsep}{5pt}
 \emergencystretch=1.5em
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
 \newcommand{\code}[1]{\texttt{#1}}
+% \input is not expandable any more and must not stand before a rule in a table
+\makeatletter\newcommand{\tablerows}[1]{\@@input #1 }\makeatother
 \input{generated/numbers}
 \input{generated/times}
 
-\title{When a Personal Agent Rewrites Itself:\\What Tests, Simulation, and Lean Each Catch in Its Release Rules}
+\title{When a Personal Agent Rewrites Itself:\\What Tests, Simulation, and Lean\\Each Catch in Its Release Rules}
 \author{}
 \date{}
 
@@ -92,7 +96,8 @@ automatic tests, most of them written by the agent together with the change they
 
 The three rules were written down as observable conditions before any experiment ran (\code{docs/rules.md}).  They refer only
 to what can be seen from outside: which pull requests were merged, which commit the site runs, what the item says, and
-whether the user has an open message.  What the program believes about itself is never used as evidence.  R3 has a stricter
+whether the user has an open message.  What the program believes about itself is not used as evidence, with one
+exception that turned out to matter (\S\ref{sec:history}): whether a release was promised is read from the item.  R3 has a stricter
 companion, \emph{R3-good}: when the change is good, everybody cooperates and at most three faults happen, the item must
 finish.  We report it separately because it goes beyond the user's wording.
 
@@ -118,7 +123,7 @@ server, is a re-implementation; everything in Table~\ref{tab:gap} is outside the
 \begin{table}[t]
 \centering\small
 \caption{What the simulation does not contain.}\label{tab:gap}
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}p{0.46\linewidth} p{0.48\linewidth}@{}}
 \toprule
 Part & Consequence \\
 \midrule
@@ -151,8 +156,8 @@ repeated by a script.
 Seven operators remove or weaken a condition: delete a guard clause, drop one side of an \emph{and}, add one to an
 \emph{or}, shrink a set membership, drop an SQL condition, delete a statement, or add an entry to a transition table.
 Applied to the code that enforces the rules, they yield \MutSites{} possible modifications.  We drew \MutSample{} with a fixed seed,
-stratified by component, and committed the list before running any.  Each goes to the project's full test suite and to
-enumeration plus simulation with a fixed budget (up to 1,000 random and 5,000 single-fault runs, stopping at the first
+stratified by component, and committed the list before running any.  Each goes to the project's full test suite (a suite
+that does not end within 15 minutes counts as stopping the version) and to enumeration plus simulation with a fixed budget (up to 1,000 random and 5,000 single-fault runs, stopping at the first
 violation).  Because the newest version has open holes, violations of a known kind are ignored, which can only lower the
 simulation's score.
 

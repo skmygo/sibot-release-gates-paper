@@ -1,0 +1,142 @@
+{
+ "D01": {
+  "case": {
+   "layer": "table",
+   "rule": "R1-state"
+  },
+  "before": [
+   "R1-state"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D02": {
+  "case": {
+   "layer": "program",
+   "rule": "R1-state",
+   "shape": [
+    "verifier",
+    "push",
+    "PASS",
+    "done",
+    "unran",
+    "done",
+    "typed"
+   ]
+  },
+  "before": [
+   "R1-merge",
+   "R1-state"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D04": {
+  "case": {
+   "layer": "intake",
+   "rule": "R2-intake"
+  },
+  "before": [
+   "R2-intake"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D05": {
+  "case": {
+   "layer": "random",
+   "rule": "R2-answer",
+   "seed": 1256
+  },
+  "before": [
+   "R2-answer"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D11": {
+  "case": {
+   "layer": "single",
+   "rule": "R2-deploy",
+   "scenario": "script-plan",
+   "fault": [
+    "rpc",
+    10,
+    "die"
+   ]
+  },
+  "before": [
+   "R2-deploy"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D13": {
+  "case": {
+   "layer": "single",
+   "rule": "R3-merged",
+   "scenario": "script-plan-bad",
+   "fault": null
+  },
+  "before": [
+   "R3-merged"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D14": {
+  "case": {
+   "layer": "single",
+   "rule": "R3-merged",
+   "scenario": "push-bad",
+   "fault": null
+  },
+  "before": [
+   "R3-merged"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D15": {
+  "case": {
+   "layer": "random",
+   "rule": "R3-good",
+   "seed": 1450
+  },
+  "before": [
+   "R3-good"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D20": {
+  "case": {
+   "layer": "single",
+   "rule": "R3-stall",
+   "scenario": "push-one",
+   "fault": [
+    "write",
+    67,
+    "after"
+   ]
+  },
+  "before": [
+   "R3-good",
+   "R3-stall"
+  ],
+  "after": [],
+  "shows": true
+ },
+ "D27": {
+  "case": {
+   "layer": "random",
+   "rule": "R3-merged",
+   "seed": 77
+  },
+  "before": [
+   "R3-merged"
+  ],
+  "after": [],
+  "shows": true
+ }
+}
