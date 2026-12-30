@@ -14,6 +14,23 @@
   "HistEither": 10,
   "HistMissed": 19,
   "HistLean": 2,
+  "HistLeanAdded": 3,
+  "HistLeanAddedOnly": 1,
+  "OldFlagged": 14,
+  "OldFlaggedAdded": 23,
+  "OldVersions": 38,
+  "OldFixedOverlap": 67,
+  "OldFixedSecond": 56,
+  "OldFixedAbandon": 0,
+  "OldAddedOverlap": 194,
+  "OldAddedSecond": 66,
+  "OldAddedAbandon": 4,
+  "OrphanBefore": 3,
+  "OrphanAfter": 0,
+  "LostReleaseFixedBefore": 5,
+  "LostReleaseFixedAfter": 0,
+  "LostReleaseAddedBefore": 3,
+  "LostReleaseAddedAfter": 2,
   "HistGivenCaught": 1,
   "HistMissNoProgram": 3,
   "HistMissOutside": 4,
@@ -51,7 +68,18 @@
   "MutLean": 4,
   "MutLeanOnly": 0,
   "MutUnsim": 12,
+  "MutAddedRuns": 390910,
+  "MutAddedRefused": 0,
+  "SameTraces": 16064,
+  "SameSteps": 669417,
   "SatRuns": 2000,
+  "FixedScenarios": 14,
+  "LooseSeeds": 1000,
+  "LooseSingles": 5000,
+  "SuiteMinutes": 15,
+  "ConfSeeds": 500,
+  "ConfSingles": 300,
+  "ModelLines": 185,
   "ConfTraces": 814,
   "ConfSteps": 41208,
   "FlakySeeds": 50,
@@ -69,6 +97,9 @@
     "enum": true,
     "sim": false,
     "lean": true,
+    "lean_added": true,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -81,6 +112,9 @@
     "enum": true,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -93,6 +127,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": "scenario",
     "added_test_fails": true
    },
@@ -105,6 +142,9 @@
     "enum": false,
     "sim": true,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -117,6 +157,9 @@
     "enum": false,
     "sim": true,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -129,6 +172,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": false,
     "missed": "no_program",
     "added_test_fails": true
    },
@@ -141,6 +187,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": false,
     "missed": "no_program",
     "added_test_fails": true
    },
@@ -153,6 +202,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": false,
     "missed": "no_program",
     "added_test_fails": true
    },
@@ -165,6 +217,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": "scenario",
     "added_test_fails": true
    },
@@ -177,6 +232,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": "judge",
     "added_test_fails": true
    },
@@ -189,6 +247,9 @@
     "enum": false,
     "sim": true,
     "lean": true,
+    "lean_added": true,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -201,6 +262,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": "judge",
     "added_test_fails": true
    },
@@ -213,6 +277,9 @@
     "enum": false,
     "sim": true,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -225,6 +292,9 @@
     "enum": false,
     "sim": true,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -237,6 +307,9 @@
     "enum": false,
     "sim": true,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -249,6 +322,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": "outside",
     "added_test_fails": true
    },
@@ -261,6 +337,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": false,
     "missed": "outside",
     "added_test_fails": true
    },
@@ -273,6 +352,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": "judge",
     "added_test_fails": true
    },
@@ -285,6 +367,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": false,
     "missed": "scenario",
     "added_test_fails": true
    },
@@ -297,6 +382,9 @@
     "enum": false,
     "sim": true,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -309,6 +397,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": "scenario",
     "added_test_fails": true
    },
@@ -321,6 +412,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": "scenario",
     "added_test_fails": true
    },
@@ -333,6 +427,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": "not_hit",
     "added_test_fails": true
    },
@@ -345,6 +442,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": true,
+    "flagged": true,
     "missed": "outside",
     "added_test_fails": true
    },
@@ -357,6 +457,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": "outside",
     "added_test_fails": true
    },
@@ -369,6 +472,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": false,
     "missed": "scenario",
     "added_test_fails": true
    },
@@ -381,6 +487,9 @@
     "enum": false,
     "sim": true,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": null,
     "added_test_fails": true
    },
@@ -393,6 +502,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": false,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": "not_hit",
     "added_test_fails": true
    },
@@ -405,6 +517,9 @@
     "enum": false,
     "sim": false,
     "lean": false,
+    "lean_added": true,
+    "flagged_fixed": false,
+    "flagged": true,
     "missed": "judge",
     "added_test_fails": true
    }
@@ -415,13 +530,49 @@
    "enum": 2,
    "sim": 8,
    "either": 10,
-   "lean": 2
+   "lean": 2,
+   "lean_added": 3
   },
   "commits": 27,
   "excluded": 112,
   "given": 5,
   "given_caught": 1,
   "added_tests_fail": 29,
+  "lean": {
+   "flagged_fixed": 14,
+   "flagged": 23,
+   "added_only": 1,
+   "refused": {
+    "fixed": {
+     "overlap": 67,
+     "second": 56,
+     "abandon": 0
+    },
+    "every": {
+     "overlap": 194,
+     "second": 66,
+     "abandon": 4
+    }
+   },
+   "versions": 38,
+   "added": [
+    "D29"
+   ],
+   "D29": [
+    3,
+    0
+   ],
+   "D09": [
+    [
+     5,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
   "missed": {
    "scenario": 6,
    "no_program": 3,
@@ -1845,6 +1996,11 @@
    "lean_only": 0
   },
   "places": 980,
+  "added": {
+   "versions": 65,
+   "runs": 390910,
+   "refused_versions": 0
+  },
   "by": {
    "null": 0,
    "died": 1,

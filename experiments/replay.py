@@ -1,7 +1,7 @@
 """Enumeration and simulation on the versions before and after every historical fix.
 
     python experiments/replay.py [--jobs 20] [--random 2000] [--only sha,sha]
-Writes results/versions/<sha>.json, one file per version; existing files are kept.
+Writes results/versions/<sha>.json, one file per version, and what the Lean model says about the same runs (watch.py); existing files are kept.
 
 A version from which a defect was removed later gets every single-fault run.  A version that only serves as the repaired
 side of a pair gets every third block of them.  The program layer of rule 1 only looks for rule 1, so it only runs on the
@@ -34,7 +34,8 @@ def check(version: str, jobs: int, n_random: int, thin: int, program: bool) -> N
     out["rule1"] = json.loads(tmp.read_text(encoding="utf-8"))
     out["rule1"]["table"].pop("edges", None)
     if out["manager"]:
-        run(["experiments/explore.py", "--src", src, "--jobs", str(jobs), "--random", str(n_random), "--thin", str(thin), "--out", str(tmp)])
+        run(["experiments/explore.py", "--src", src, "--jobs", str(jobs), "--random", str(n_random), "--thin", str(thin), "--out", str(tmp),
+             "--watch", "all" if thin == 1 else "random"])
         out["explore"] = json.loads(tmp.read_text(encoding="utf-8"))
         out["intake"] = json.loads(run(["experiments/intake.py", "--src", src, "--seeds", "15"]).strip().splitlines()[-1])
     out["wall_s"] = round(time.monotonic() - started, 1)

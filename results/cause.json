@@ -1,0 +1,716 @@
+{
+ "oldest first": [
+  "59ab20d",
+  "0b7c4e0",
+  "ee4cac2",
+  "0e5d8f5",
+  "4b07e0d",
+  "7716532",
+  "739211f",
+  "0ec9bc2",
+  "cc2d2a9",
+  "92b02cf",
+  "087d4a3",
+  "b3c10ef",
+  "11f26f8",
+  "9be3578",
+  "cdb2a3a",
+  "bb3fc73",
+  "24a3a45",
+  "58e5e24",
+  "5b419b9",
+  "35694b5",
+  "1d7f41e",
+  "0b7dc60",
+  "ee14529",
+  "99e09ff",
+  "b615d00",
+  "8dad04a",
+  "6ad1b09",
+  "f4f64b1",
+  "7341260",
+  "d583b29",
+  "4fcd8e7",
+  "858cc8f",
+  "9a0cebc",
+  "53d6ec6",
+  "2310d8b",
+  "94663ed",
+  "0bc671d",
+  "5371834",
+  "d537298",
+  "e72ec39",
+  "53cb139",
+  "ab075be",
+  "096e1c7",
+  "739d523",
+  "bff1c0a"
+ ],
+ "versions": {
+  "cc2d2a9": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 11,
+     "the machine is in another release routine": 11
+    }
+   }
+  },
+  "92b02cf": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 11,
+     "the machine is in another release routine": 11
+    }
+   }
+  },
+  "4fcd8e7": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 5,
+     "refused": 5,
+     "the item has an open run already": 5
+    }
+   }
+  },
+  "858cc8f": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    }
+   }
+  },
+  "5b419b9": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   }
+  },
+  "35694b5": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   }
+  },
+  "087d4a3": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 11,
+     "the machine is in another release routine": 11
+    }
+   }
+  },
+  "b3c10ef": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 10,
+     "the machine is in another release routine": 10
+    }
+   }
+  },
+  "6ad1b09": {
+   "fixed": {
+    "settle run": {
+     "accepted with the line of D29": 5,
+     "refused": 5,
+     "the item has an open run already": 5
+    }
+   },
+   "same": {
+    "abandon": {
+     "accepted with the line of D29": 0,
+     "nobody had the item for a minute, then the periodic pass took it up": 1,
+     "refused": 1
+    },
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   }
+  },
+  "f4f64b1": {
+   "fixed": {},
+   "same": {
+    "abandon": {
+     "accepted with the line of D29": 0,
+     "nobody had the item for a minute, then the periodic pass took it up": 1,
+     "refused": 1
+    },
+    "settle run": {
+     "accepted with the line of D29": 2,
+     "refused": 2,
+     "the item has an open run already": 2
+    }
+   }
+  },
+  "8dad04a": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 5,
+     "refused": 5,
+     "the item has an open run already": 5
+    },
+    "watch": {
+     "accepted with the line of D29": 0,
+     "refused": 1,
+     "the machine is in another release routine": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 6,
+     "refused": 6,
+     "the item has an open run already": 6
+    },
+    "watch": {
+     "accepted with the line of D29": 1,
+     "refused": 8,
+     "the machine is in another release routine": 8
+    }
+   }
+  },
+  "7341260": {
+   "fixed": {},
+   "same": {
+    "abandon": {
+     "accepted with the line of D29": 0,
+     "nobody had the item for a minute, then the periodic pass took it up": 1,
+     "refused": 1
+    },
+    "settle run": {
+     "accepted with the line of D29": 2,
+     "refused": 2,
+     "the item has an open run already": 2
+    }
+   }
+  },
+  "d583b29": {
+   "fixed": {},
+   "same": {
+    "abandon": {
+     "accepted with the line of D29": 0,
+     "nobody had the item for a minute, then the periodic pass took it up": 1,
+     "refused": 1
+    },
+    "settle run": {
+     "accepted with the line of D29": 2,
+     "refused": 2,
+     "the item has an open run already": 2
+    }
+   }
+  },
+  "1d7f41e": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   }
+  },
+  "0b7dc60": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    },
+    "watch": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 2,
+     "refused": 2,
+     "the item has an open run already": 2
+    },
+    "watch": {
+     "accepted with the line of D29": 0,
+     "refused": 6,
+     "the machine is in another release routine": 6
+    }
+   }
+  },
+  "99e09ff": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    },
+    "watch": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 2,
+     "refused": 2,
+     "the item has an open run already": 2
+    },
+    "watch": {
+     "accepted with the line of D29": 0,
+     "refused": 6,
+     "the machine is in another release routine": 6
+    }
+   }
+  },
+  "b615d00": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 6,
+     "refused": 6,
+     "the item has an open run already": 6
+    },
+    "watch": {
+     "accepted with the line of D29": 0,
+     "refused": 1,
+     "the machine is in another release routine": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 5,
+     "refused": 5,
+     "the item has an open run already": 5
+    },
+    "watch": {
+     "accepted with the line of D29": 1,
+     "refused": 8,
+     "the machine is in another release routine": 8
+    }
+   }
+  },
+  "ee14529": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    },
+    "watch": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 2,
+     "refused": 2,
+     "the item has an open run already": 2
+    },
+    "watch": {
+     "accepted with the line of D29": 0,
+     "refused": 6,
+     "the machine is in another release routine": 6
+    }
+   }
+  },
+  "9a0cebc": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    }
+   }
+  },
+  "53d6ec6": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    }
+   }
+  },
+  "2310d8b": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    }
+   }
+  },
+  "94663ed": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    }
+   }
+  },
+  "24a3a45": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   }
+  },
+  "58e5e24": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   }
+  },
+  "cdb2a3a": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 2,
+     "the machine is in another release routine": 2
+    },
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 9,
+     "the machine is in another release routine": 9
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   }
+  },
+  "bb3fc73": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 7,
+     "the machine is in another release routine": 7
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   }
+  },
+  "0ec9bc2": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 11,
+     "the machine is in another release routine": 11
+    }
+   }
+  },
+  "11f26f8": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 10,
+     "the machine is in another release routine": 10
+    }
+   }
+  },
+  "9be3578": {
+   "fixed": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 3,
+     "the machine is in another release routine": 3
+    },
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   },
+   "same": {
+    "look": {
+     "accepted with the line of D29": 0,
+     "refused": 10,
+     "the machine is in another release routine": 10
+    }
+   }
+  },
+  "0bc671d": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 4,
+     "refused": 4,
+     "the item has an open run already": 4
+    }
+   }
+  },
+  "5371834": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 1,
+     "refused": 1,
+     "the item has an open run already": 1
+    }
+   }
+  },
+  "e72ec39": {
+   "fixed": {},
+   "same": {
+    "settle run": {
+     "accepted with the line of D29": 3,
+     "refused": 3,
+     "the item has an open run already": 3
+    }
+   }
+  }
+ }
+}

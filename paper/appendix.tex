@@ -2,7 +2,7 @@
 \section{All historical defects}\label{app:history}
 
 Tests: the full suite of the version before the fix.  Enum.: enumeration of rule 1.  Sim.: simulation.  Lean: the mechanical
-definition of \S\ref{sec:criterion}.  A bullet means caught.  A star marks the five defects named by the user in advance.
+definition of \S\ref{sec:criterion}.  A bullet means caught, a circle caught only in the runs added later (\S\ref{sec:lean}).  A star marks the five defects named by the user in advance.
 
 {\small
 \begin{longtable}{@{}l l p{0.505\linewidth} c c c c@{}}
@@ -14,6 +14,25 @@ ID & Rule & Defect & Tests & Enum. & Sim. & Lean \\
 \endfoot
 \tablerows{generated/history_all}
 \end{longtable}}
+
+\section{Runs of old versions that the Lean model refuses}\label{app:refusals}
+
+Table~\ref{tab:refusals} lists every defect whose version before the fix is refused at all, with the number of refused runs before and after the fix.  \emph{Sample}: the \ConfTraces{}
+recorded runs of the fixed sample.  \emph{Seeds}: the \SimRandom{} random runs that the simulation judged.  A second open run is always D29 and a second release routine always D11; the last
+column says why the row does or does not count for its defect.  Refusals among the single-fault runs of the simulation are in \code{results/same\_runs}.
+
+\begin{table}[h]
+\centering\small
+\caption{Refused runs before $\to$ after the fix.}\label{tab:refusals}
+\begin{tabular}{@{}l r r r r p{0.33\linewidth}@{}}
+\toprule
+ & \multicolumn{2}{c}{Second release routine} & \multicolumn{2}{c}{Second open run} & \\
+Defect & Sample & Seeds & Sample & Seeds & Counted for Lean? \\
+\midrule
+\tablerows{generated/history_lean}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Loosened versions by operator}\label{app:operators}
 

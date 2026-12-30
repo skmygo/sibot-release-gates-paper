@@ -1,0 +1,45 @@
+{
+ "subject": "8dad04a",
+ "traces": 16938,
+ "single": 14938,
+ "random": 2000,
+ "steps": 737529,
+ "rejected": 21,
+ "refused": {
+  "look": [
+   "seed-176",
+   "seed-227",
+   "seed-409",
+   "seed-991",
+   "seed-1048",
+   "seed-1071",
+   "seed-1198"
+  ],
+  "settle run": [
+   "seed-41",
+   "seed-74",
+   "seed-196",
+   "seed-733",
+   "seed-871",
+   "seed-1622"
+  ],
+  "watch": [
+   "seed-10",
+   "seed-238",
+   "seed-630",
+   "seed-838",
+   "seed-1102",
+   "seed-1661",
+   "seed-1753",
+   "seed-1986"
+  ]
+ },
+ "two_open_runs": [
+  "seed-41",
+  "seed-74",
+  "seed-196",
+  "seed-733",
+  "seed-871",
+  "seed-1622"
+ ]
+}

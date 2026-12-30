@@ -113,7 +113,7 @@ exported by calling the program, never copied by hand.
 For R2 and R3 we run the real server code and the real release routines of the worker against a simulated clock, an
 in-memory database, a fake code host and a fake site.  Coding sessions are replaced by scripted reports.  Faults are placed
 at every database commit (server dies before or after), every request (lost, answer lost, worker dies, network cut) and every
-outside action (worker dies before, during, after; the action fails).  The \emph{systematic} part takes 14 fixed scenarios and
+outside action (worker dies before, during, after; the action fails).  The \emph{systematic} part takes \FixedScenarios{} fixed scenarios and
 injects each single fault once; the \emph{random} part draws scenario, one to four machines, up to four faults and the
 overlap of requests from a seed.  Every run can be repeated exactly.  This is deterministic simulation in the style of
 FoundationDB~\cite{zhou2021foundationdb}, with crash points enumerated as in ALICE and
@@ -157,7 +157,7 @@ Seven operators remove or weaken a condition: delete a guard clause, drop one si
 \emph{or}, shrink a set membership, drop an SQL condition, delete a statement, or add an entry to a transition table.
 Applied to the code that enforces the rules, they yield \MutSites{} possible modifications.  We drew \MutSample{} with a fixed seed,
 stratified by component, and committed the list before running any.  Each goes to the project's full test suite (a suite
-that does not end within 15 minutes counts as stopping the version) and to enumeration plus simulation with a fixed budget (up to 1,000 random and 5,000 single-fault runs, stopping at the first
+that does not end within \SuiteMinutes{} minutes counts as stopping the version) and to enumeration plus simulation with a fixed budget (up to \LooseSeeds{} random and \LooseSingles{} single-fault runs, stopping at the first
 violation).  Because the newest version has open holes, violations of a known kind are ignored, which can only lower the
 simulation's score.
 
@@ -169,6 +169,19 @@ and simulation because of scale or order, not because of a missing observer.  \t
 (3, 3) yields more than 5\% new abstract states, so the finite runs have not covered the behaviour.  Lean's catches are counted
 mechanically: the exported transition table no longer compiles against the theorems, or the model refuses a trace recorded from the
 modified program.  ``A reader thinks the model would have caught it'' does not count.
+
+\paragraph{Attribution.}  For a loosened version this definition is enough, because the model refuses nothing in the unmodified version.  For a past
+defect it is not.  An old version also contains every defect that was repaired later, and a refusal may be due to one of those.  As for the
+simulation, a refusal therefore counts only if it is there because of \emph{this} defect: the table compiles again after the fix, or runs of that kind are
+refused before the fix and none after it.  Which kinds belong to which defect is written down in \code{data/attribution.json}; a script
+repeats every refused run, with and without a single repaired line, to test the assignment (\S\ref{sec:lean}).  All refusals, counted or not, are in
+Table~\ref{tab:refusals}.
+
+\paragraph{Numbers of runs.}  The recorded runs were planned as a fixed sample of \ConfTraces{} per version: the \FixedScenarios{} scenarios without a fault, \ConfSingles{}
+single-fault runs and \ConfSeeds{} random runs with seeds of their own.  The simulation judged far more runs of the version before a fix, for the newest version \SimSingle{}
+systematic and \SimRandom{} random ones.  So the two do not compete on equal terms.  After the results were known we added a second comparison, in which the model sees exactly the runs that the
+simulation judged: all of them for every version before a fix, the random ones for a version that is only the repaired side of a pair, and all of them for every loosened
+version that neither tests nor simulation had stopped.  We report it separately and mark it as added; the criterion and the first sample stay as they were.
 
 \input{results}
 
@@ -227,6 +240,8 @@ written.  The rules and the budget were fixed before the replay, except for the 
 \item \textbf{Model and program differ.}  Table~\ref{tab:gap} lists what the simulation leaves out.  The Lean theorems are about a model;
 the recorded traces show that the program did nothing the model forbids in the runs we made, not that it never will.
 \item \textbf{Violations need reading.}  Which defect caused a violation was decided by reading traces.  The deciding run is stored for every claim.
+\item \textbf{One comparison was added late.}  The first sample of runs for the Lean model was much smaller than the simulation's.  The comparison on equal runs was made after we knew that
+the small one had missed D29.
 \item \textbf{No production data.}  We used the version history, the tests and the code.  How often the holes were met in daily use is unknown.
 \item \textbf{The code under study is private.}  The repository contains the experiments, the proofs and all raw results, but rerunning
 them needs access to the studied system.

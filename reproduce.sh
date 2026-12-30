@@ -63,9 +63,10 @@ all)
   step "open holes"; "$SUT_PYTHON" experiments/holes.py --src "$SRC" --out results/holes.json
   "$SUT_PYTHON" experiments/flaky.py --src "$SRC" --seeds 50 --out results/flaky.json
   step "every historical defect: the project's tests"; python3 experiments/own_tests.py --jobs $((JOBS / 5 + 1))
-  step "loosened versions: enumeration and simulation"; "$SUT_PYTHON" experiments/loosen.py sim --jobs "$JOBS"
   step "loosened versions: the project's tests"; "$SUT_PYTHON" experiments/loosen.py tests --jobs $((JOBS / 5 + 1))
+  step "loosened versions: enumeration and simulation"; "$SUT_PYTHON" experiments/loosen.py sim --jobs "$JOBS"
   step "Lean against every version and every loosened version"; python3 experiments/conform.py --jobs "$JOBS"
+  step "why Lean refuses runs of old versions"; "$SUT_PYTHON" experiments/cause.py --jobs $((JOBS / 2))
   step "historical defects: the run that shows each one"; python3 experiments/attribute.py --jobs "$JOBS"
   python3 experiments/size.py
   step "compare with the committed results"; python3 experiments/compare.py .cache/committed results

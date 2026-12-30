@@ -1,0 +1,35 @@
+{
+ "subject": "99e09ff",
+ "traces": 16398,
+ "single": 14398,
+ "random": 2000,
+ "steps": 706353,
+ "rejected": 15,
+ "refused": {
+  "look": [
+   "seed-194",
+   "seed-227",
+   "seed-409",
+   "seed-991",
+   "seed-1048",
+   "seed-1071",
+   "seed-1198"
+  ],
+  "settle run": [
+   "seed-763",
+   "seed-871"
+  ],
+  "watch": [
+   "seed-10",
+   "seed-238",
+   "seed-630",
+   "seed-838",
+   "seed-1102",
+   "seed-1986"
+  ]
+ },
+ "two_open_runs": [
+  "seed-763",
+  "seed-871"
+ ]
+}

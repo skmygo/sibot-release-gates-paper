@@ -2,9 +2,10 @@
 
     python experiments/loosen.py sim   [--jobs 20] [--only M001,...]
     python experiments/loosen.py tests [--jobs 5]
-    python experiments/loosen.py one --src DIR --out FILE        (internal: one version, one process)
+    python experiments/loosen.py one --src DIR --out FILE [--watch NAME]       (internal: one version, one process)
 Writes results/mutants/<id>.sim.json and results/mutants/<id>.tests.json.  M000 is the unmodified version: it must
-come out clean, otherwise the known-hole filter below is not wide enough.
+come out clean, otherwise the known-hole filter below is not wide enough.  Run `tests` first: a version that the tests did not stop is
+simulated with --watch, and if the simulation does not stop it either, the Lean model has seen the same runs (watch.py).
 
 The unmodified version already breaks R2 and R3 in a few situations (docs/holes.md).  A modification counts as caught
 only by a violation outside these situations, so some real catches are not counted; none is counted wrongly.
@@ -61,13 +62,18 @@ class Hang(Exception):
     pass
 
 
-def one(src: str) -> dict[str, Any]:
+def one(src: str, watch: str = "") -> dict[str, Any]:
     """Cheapest checks first; stops at the first violation that is not a known one."""
     import rule1
     from explore import random_sim
     from scenarios import BASE
     from sim import EXT_FAULTS, RPC_FAULTS, WRITE_FAULTS, Planned, Sim, load
     from versions import ROOT
+
+    if watch:
+        from watch import Watched as Sim  # noqa: F811
+        from watch import install, judge, write
+    kept: dict[str, list[Any]] = {"random": [], "single": []}
 
     begun = time.monotonic()
     out: dict[str, Any] = {"caught": False, "runs": 0, "spent": {}}
@@ -79,12 +85,23 @@ def one(src: str) -> dict[str, Any]:
     def alarm(*_: Any) -> None:
         raise Hang
 
+    def keep(which: str, name: str, sim: Any) -> None:
+        """Shows the model a hundred runs at a time."""
+        if watch and name:
+            kept[which].append(sim.written(name))
+        if len(kept[which]) >= (100 if name else 1):
+            seen[which].append(judge(kept[which]))
+            kept[which].clear()
+
+    seen: dict[str, list[Any]] = {"random": [], "single": []}
     signal.signal(signal.SIGALRM, alarm)
     mark = time.monotonic()
     try:
         sut = load(src)
     except Exception as exc:  # noqa: BLE001
         return caught("load", repr(exc)[:300])
+    if watch:
+        install(sut)
 
     base = json.loads((ROOT / "results/versions/df05677.json").read_text(encoding="utf-8"))["rule1"]
     bad = rule1.table(sut)["unverified_into_gated"]
@@ -128,8 +145,10 @@ def one(src: str) -> dict[str, Any]:
 
     mark = time.monotonic()
     for sc in BASE:
-        if hit := attempt(Sim(sut, sc), sc, "no fault"):
+        sim = Sim(sut, sc)
+        if hit := attempt(sim, sc, "no fault"):
             return caught("no fault", hit)
+        keep("single", sc.name, sim)
     out["spent"]["no fault"] = round(time.monotonic() - mark, 1)
 
     mark = time.monotonic()
@@ -166,9 +185,10 @@ def one(src: str) -> dict[str, Any]:
 
     mark = time.monotonic()
     for seed in range(RANDOM_SEEDS):
-        sim = random_sim(sut, seed)
+        sim = random_sim(sut, seed, make=Sim)
         if hit := attempt(sim, sim.sc, {"seed": seed}):
             return caught("random", hit)
+        keep("random", f"seed-{seed}", sim)
     out["spent"]["random"] = round(time.monotonic() - mark, 1)
 
     mark = time.monotonic()
@@ -180,9 +200,15 @@ def one(src: str) -> dict[str, Any]:
         plans += [(sc, ("ext", k), w) for k in range(1, size["exts"] + 1) for w in EXT_FAULTS]
     random.Random("systematic").shuffle(plans)
     for sc, where, kind in plans[:SINGLES]:
-        if hit := attempt(Sim(sut, sc, faults=Planned({where: kind})), sc, [*where, kind]):
+        sim = Sim(sut, sc, faults=Planned({where: kind}))
+        if hit := attempt(sim, sc, [*where, kind]):
             return caught("systematic", hit)
+        keep("single", f"{sc.name}:{where[0]}:{where[1]}:{kind}", sim)
     out["spent"]["systematic"] = round(time.monotonic() - mark, 1)
+    if watch:
+        for which in kept:
+            keep(which, "", None)
+        write(watch, seen["single"], seen["random"])
     return {**out, "wall_s": round(time.monotonic() - begun, 1)}
 
 
@@ -205,9 +231,11 @@ def campaign(what: str, jobs: int, only: list[str]) -> None:
             if "file" in m:
                 apply(m, src)
             if what == "sim":
+                tests = path.with_name(f"{m['id']}.tests.json")
+                watch = ["--watch", m["id"]] if "file" in m and tests.exists() and not json.loads(tests.read_text(encoding="utf-8"))["caught"] else []
                 begun = time.monotonic()
                 try:
-                    res = subprocess.run([PYTHON, str(ROOT / "experiments/loosen.py"), "one", "--src", str(src), "--out", str(path)],
+                    res = subprocess.run([PYTHON, str(ROOT / "experiments/loosen.py"), "one", "--src", str(src), "--out", str(path), *watch],
                                          cwd=ROOT, capture_output=True, text=True, timeout=7200)
                     if res.returncode:
                         path.write_text(json.dumps({"caught": True, "by": "died", "detail": last_line(res.stderr),
@@ -234,9 +262,10 @@ def main() -> None:
     ap.add_argument("--only", default="")
     ap.add_argument("--src")
     ap.add_argument("--out")
+    ap.add_argument("--watch", default="")
     a = ap.parse_args()
     if a.what == "one":
-        Path(a.out).write_text(json.dumps(one(a.src), ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
+        Path(a.out).write_text(json.dumps(one(a.src, a.watch), ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
     else:
         campaign(a.what, a.jobs, [x for x in a.only.split(",") if x])
 

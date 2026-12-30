@@ -81,6 +81,16 @@ def main() -> None:
     got = subprocess.run([sys.executable, "experiments/attribute.py", "--jobs", str(max(a.jobs // 2, 1))], cwd=ROOT, capture_output=True, text=True)
     say("historical defects", got.returncode == 0, f"{len(got.stdout.splitlines())} stored runs before and after the fix")
 
+    with tempfile.TemporaryDirectory(dir=ROOT / ".cache") as tmp:            # D29: the model refuses runs that the rules let pass
+        before, after = "e72ec39", "53cb139"
+        out = Path(tmp) / "cause.json"
+        subprocess.run([PYTHON, "experiments/cause.py", "--only", before, "--out", str(out)], cwd=ROOT, check=True, capture_output=True)
+        same = json.loads(out.read_text(encoding="utf-8"))["versions"] == {before: json.loads((ROOT / "results/cause.json").read_text(encoding="utf-8"))["versions"][before]}
+        names = json.loads((ROOT / f"results/same_runs/{before}.json").read_text(encoding="utf-8"))["refused"]["settle run"]
+        got = subprocess.run([PYTHON, "experiments/cause.py", "--src", str(export(after)), "--names", json.dumps(names)], cwd=ROOT, check=True, capture_output=True, text=True)
+        left = [n for n, said in json.loads(got.stdout.strip().splitlines()[-1]).items() if said]
+        say("Lean on the runs that show D29", same and bool(names) and not left, f"{len(names)} refused before the fix, {len(left)} after it")
+
     from loosen import OUT
     from mutants import apply, generate, sample
 

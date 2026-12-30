@@ -1,5 +1,5 @@
 {
- "note": "Written after the replay by reading traces.  case: the stored run that breaks the rule before the fix and not after it (experiments/attribute.py checks this).  lean: true only if the mechanical definition of criteria/lean-criterion.md applies because of this defect.  missed: no_program | outside | scenario | judge | not_hit.",
+ "note": "Written after the replay by reading traces.  case: the stored run that breaks the rule before the fix and not after it (experiments/attribute.py checks this).  lean: true only if the mechanical definition of criteria/lean-criterion.md applies because of this defect; experiments/report.py refuses a `true` unless the table did not compile or a run of the listed kinds was refused before the fix and none after it.  lean_added: the same for the runs of experiments/watch.py, which were added after the first results were known.  lean_note: why refusals that are not simply still there after the fix do not count.  missed: no_program | outside | scenario | judge | not_hit.",
  "classes": {
   "no_program": "The version predates the work loop that the simulator drives",
   "outside": "The part of the program is not simulated",
@@ -78,13 +78,15 @@
    "case": null,
    "lean": false,
    "missed": "scenario",
-   "why": "It needs the last item that would have merged to end without a merge, and the server to die exactly there. No fixed scenario has this order and the random runs did not hit it."
+   "why": "It needs the last item that would have merged to end without a merge, and the server to die exactly there. No fixed scenario has this order and the random runs did not hit it.",
+   "lean_note": "the refused runs show D29"
   },
   "D10": {
    "case": null,
    "lean": false,
    "missed": "judge",
-   "why": "The simulator runs into it without any fault, but the rule's check reads the item's own delivery setting, which said `merge' in this version, and so did not expect a release."
+   "why": "The simulator runs into it without any fault, but the rule's check reads the item's own delivery setting, which said `merge' in this version, and so did not expect a release.",
+   "lean_note": "same commit as D11, which explains it"
   },
   "D11": {
    "case": {
@@ -98,7 +100,11 @@
     ]
    },
    "lean": true,
-   "how": "Two release routines of one repository overlap and the same commit is released twice."
+   "how": "Two release routines of one repository overlap and the same commit is released twice.",
+   "lean_kinds": [
+    "look",
+    "watch"
+   ]
   },
   "D12": {
    "case": null,
@@ -216,19 +222,25 @@
     "seed": 77
    },
    "lean": false,
-   "how": "The second round is handed in with the pull request that had been merged and rolled back; the merge step says `already merged' and the item says done."
+   "how": "The second round is handed in with the pull request that had been merged and rolled back; the merge step says `already merged' and the item says done.",
+   "lean_note": "same commit as D29, which explains it"
   },
   "D28": {
    "case": null,
    "lean": false,
    "missed": "not_hit",
-   "why": "A planning item has to use up its continuations while it waits for another item. The random runs did not contain this."
+   "why": "A planning item has to use up its continuations while it waits for another item. The random runs did not contain this.",
+   "lean_note": "same commit as D29, which explains it"
   },
   "D29": {
    "case": null,
    "lean": false,
    "missed": "judge",
-   "why": "The simulator runs into it (seed 1444): a second run is started for an item whose report had just been stored. It did no harm that can be seen from outside, and the rules only look from outside. The Lean model refuses such traces in older versions, but the recorded traces of the version just before the fix did not contain one, so it does not count for Lean either."
+   "why": "The simulator runs into it: a second run is started for an item whose report had just been stored. It did no harm that can be seen from outside, and the rules only look from outside. The Lean model refuses such runs, because an item may have only one open run; the fixed sample of recorded runs did not contain one for this version, the runs that the simulation judged do (results/same_runs, results/cause.json).",
+   "lean_added": true,
+   "lean_kinds": [
+    "settle run"
+   ]
   }
  }
 }
