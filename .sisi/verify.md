@@ -43,7 +43,7 @@ Lean 的版本、TeX 引擎、被研究系統的 Python 套件，都由下面的
 git ls-remote "$SUT_SOURCE" HEAD | cut -c1-7
 ```
 
-印出 7 個字就有權限。沒有設定檔要填，憑證只有這一個：能讀那個私有 repo 的 GitHub 登入，用 `gh auth login` 加 `gh auth setup-git` 設定。
+印出 7 個字就有權限。這個 repo 沒有設定檔要填，憑證只有這一個：能讀那個私有 repo 的 GitHub 登入，用 `gh auth login` 加 `gh auth setup-git` 設定。
 沒有權限時會說 `could not read Username`：做「一」、「二」的 A 和「三」，B、C 在回報寫沒跑。
 
 ### 3. 重做表格與 PDF（不需要憑證）
@@ -97,27 +97,35 @@ lake env lean lean/Axioms.lean > .cache/axioms.txt; python3 experiments/axioms.p
 每次都是同一個做法：留一份已提交的結果、移走要重跑的、重跑、比對、還原。
 
 ```bash
-rm -rf "${PWD:?}/.cache/verify/committed"; cp -r results "$V/committed"
+C=$(mktemp -d "$V/committed.XXXX"); cp -r results/. "$C"
 rm -f results/conform/df05677.json results/mutants/M0{11,13,36}.sim.json
 python3 experiments/conform.py --jobs 6 --only df05677 &
 "$SUT_PYTHON" experiments/loosen.py sim --jobs 4 --only M011,M013,M036 &
 "$SUT_PYTHON" experiments/holes.py --src .cache/versions/df05677 --out results/holes.json &
 "$SUT_PYTHON" experiments/flaky.py --src .cache/versions/df05677 --seeds 50 --out results/flaky.json > "$V/flaky.txt" &
-wait; python3 experiments/compare.py "$V/committed" results; echo "exit $?"
+wait; python3 experiments/compare.py "$C" results; echo "exit $?"
 git restore results
 ```
 
 約 2 分鐘。對的樣子：H1～H7 都是 `True` 而且 `control: 0`，最後是 `625 result files, 0 differ`、`exit 0`（檔案沒重跑出來也會算不同）。
 
-只改到其中一支時，挑那一行就好：
+只改到其中一支時，挑那一行就好。`holes.py`、`flaky.py` 幾秒，三個 `loosen.py sim` 約 20 秒，`conform.py` 約 2 分鐘。
+換別的編號時：`loosen.py sim` 挑 `results/mutants/*.sim.json` 裡 `caught` 是 `true` 的，沒被抓到的要跑滿，一個約 20 分鐘（已提交結果裡的時間）；
+`conform.py` 的 `M` 開頭一個約 10 分鐘（程式註解寫的）。
 
-| 程式 | 時間 | 注意 |
-|---|---|---|
-| `holes.py`、`flaky.py` | 幾秒 | |
-| `loosen.py sim` 上面三個 | 約 20 秒 | 挑 `results/mutants/*.sim.json` 裡 `caught` 是 `true` 的；沒被抓到的要跑滿，一個約 20 分鐘 |
-| `conform.py --only df05677` | 約 2 分鐘 | `M` 開頭的比較久，一個約 10 分鐘 |
-| `loosen.py tests --only M001` | 約 1 分鐘 | 先刪 `results/mutants/M001.tests.json` |
-| `own_tests.py --only 53cb139` | 約 3 分鐘 | `--only` 填修正的 commit，不是 D29 這種編號；先從 `results/own_tests.json` 拿掉那個 key |
+改到 `own_tests.py` 或 `loosen.py tests`（跑被研究系統自己的測試）才做這一段，約 3 分鐘：
+
+```bash
+C=$(mktemp -d "$V/committed.XXXX"); cp -r results/. "$C"
+rm -f results/mutants/M001.tests.json
+python3 -c 'import json; p = "results/own_tests.json"; d = json.load(open(p)); del d["53cb139"]; json.dump(d, open(p, "w"))'
+python3 experiments/own_tests.py --jobs 2 --only 53cb139 &
+"$SUT_PYTHON" experiments/loosen.py tests --jobs 2 --only M001 &
+wait; python3 experiments/compare.py "$C" results; echo "exit $?"
+git restore results
+```
+
+對的樣子一樣是 `625 result files, 0 differ`、`exit 0`。`own_tests.py` 的 `--only` 填修正的 commit，不是 D29 這種編號。
 
 ### D. 做不到的：全部重跑
 
@@ -129,12 +137,11 @@ git restore results
 ### 1. 論文 PDF
 
 ```bash
-rm -rf "${PWD:?}/.cache/verify/pages"; mkdir -p "$V/pages"
-pdftoppm -r 80 -png "$V/rebuilt.pdf" "$V/pages/p"; ls "$V/pages" | wc -l
+P=$(mktemp -d "$V/pages.XXXX"); pdftoppm -r 80 -png "$V/rebuilt.pdf" "$P/p"; ls "$P" | wc -l; echo "$P"
 ! pdftotext "$V/rebuilt.pdf" - | grep -nE '\?\?|\[\?\]' && echo "references: ok"
 ```
 
-打開 `.cache/verify/pages/` 的 PNG。對的樣子：
+打開印出來那個資料夾的 PNG。對的樣子：
 
 - 目前 19 頁，`references: ok`（沒有對不到的引用）。
 - 第 1 頁：標題 “When a Personal Agent Rewrites Itself: What Tests, Simulation, and Lean Each Catch in Its Release Rules”，下面是摘要。
@@ -161,7 +168,7 @@ done
 - `summary.zh`：「4 歷史錯誤：29 個」「5 故意改鬆：140 個」兩張表有數字，沒有留下 `{{…}}`。
 - `holes`：H1～H7 一列一個。
 
-`S` 是空的就先裝：`uvx playwright install --only-shell chromium`。
+`S` 是空的就先裝：`uvx playwright install --only-shell chromium`（約 130 MB；實測第一次下載失敗，再跑一次就好）。
 不要換成系統的 `google-chrome --headless`：實測的機器上它會卡住、拍不出圖。
 
 ## 收尾
