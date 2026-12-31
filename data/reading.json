@@ -1,0 +1,281 @@
+{
+ "about": "How much of each cited work was read, and one sentence of it that the text of the paper rests on.  The works were read by the AI system as text extracted from the PDF files (pdftotext); \"copy\" is the version that was read, \"fetched\" the day it was downloaded.  The note of each entry in paper/refs.bib has to agree with \"read\"; experiments/report.py checks it.",
+ "works": {
+  "wang2026lean4agent": {
+   "read": "full",
+   "copy": "arXiv:2606.06523v3",
+   "pages": 46,
+   "fetched": "2026-12-30",
+   "quote": "an extensible three-layer Lean4 library for formally modeling and verifying agent workflows and trajectories"
+  },
+  "soni2026gates": {
+   "read": "full",
+   "copy": "arXiv:2607.13070v2",
+   "pages": 23,
+   "fetched": "2026-12-30",
+   "quote": "The falsifiable acceptance suite for a capability is written before the capability."
+  },
+  "guo2026self": {
+   "read": "full",
+   "copy": "arXiv:2607.24300v2",
+   "pages": 15,
+   "fetched": "2026-12-30",
+   "quote": "Self-test saturation alone provides insufficient evidence for accepting an update"
+  },
+  "eisenach2026l3m": {
+   "read": "full",
+   "copy": "arXiv:2610.19591v1",
+   "pages": 31,
+   "fetched": "2026-12-30",
+   "quote": "the sequencer does not make host services exactly-once"
+  },
+  "sankar2026leanguard": {
+   "read": "full",
+   "copy": "arXiv:2611.02332v1",
+   "pages": 21,
+   "fetched": "2026-12-30",
+   "quote": "We add a decision procedure proved correct against an independent temporal semantics"
+  },
+  "davis2020extreme": {
+   "read": "full",
+   "copy": "arXiv:2006.00915v1",
+   "pages": 13,
+   "fetched": "2026-12-30",
+   "quote": "We found MBTC to be impractical for testing that the Server conformed to a highly abstract specification"
+  },
+  "cirstea2024traces": {
+   "read": "full",
+   "copy": "arXiv:2404.16075v2",
+   "pages": 27,
+   "fetched": "2026-12-30",
+   "quote": "we present a framework for relating traces of distributed programs to high-level specifications written in TLA+"
+  },
+  "howard2024smart": {
+   "read": "full",
+   "copy": "arXiv:2406.17455v2",
+   "pages": 18,
+   "fetched": "2026-12-30",
+   "quote": "We bridged this gap by applying trace validation to validate implementation traces against the formal specs"
+  },
+  "gulcan2024fuzzing": {
+   "read": "full",
+   "copy": "arXiv:2410.02307v3",
+   "pages": 28,
+   "fetched": "2026-12-30",
+   "quote": "use of an abstract formal model of the system that is used to define coverage"
+  },
+  "zhang2025darwin": {
+   "read": "part",
+   "copy": "arXiv:2505.22954v3, marked as published at ICLR 2026",
+   "pages": 72,
+   "fetched": "2026-12-30",
+   "parts": "the main text; appendices A to E and H to J, among them the case study of a gamed check and the safety discussion; not appendices F and G, which list the code of discovered agents",
+   "quote": "Only agents that compile successfully and retain the ability to edit a given codebase are added to the DGM archive"
+  },
+  "mohammadi2026atomix": {
+   "read": "full",
+   "copy": "arXiv:2602.14849v2",
+   "pages": 25,
+   "fetched": "2026-12-30",
+   "quote": "We do not claim semantic validation, distributed deployment, or full crash-safe exactly-once"
+  },
+  "xavier2026agentproof": {
+   "read": "full",
+   "copy": "arXiv:2603.20356v1",
+   "pages": 26,
+   "fetched": "2026-12-30",
+   "quote": "automatically extracts a unified abstract graph model from four major agent frameworks"
+  },
+  "zheng2026acrfence": {
+   "read": "full",
+   "copy": "arXiv:2603.20625v1",
+   "pages": 4,
+   "fetched": "2026-12-30",
+   "quote": "does not yet include an implementation of ACRFence itself"
+  },
+  "xia2026tracefix": {
+   "read": "full",
+   "copy": "arXiv:2605.07935v1",
+   "pages": 16,
+   "fetched": "2026-12-30",
+   "quote": "iteratively repairs the protocol using counterexamples from the TLA+ model checker (TLC) until verification succeeds"
+  },
+  "khan2026verified": {
+   "read": "full",
+   "copy": "arXiv:2606.17182v1",
+   "pages": 32,
+   "fetched": "2026-12-30",
+   "quote": "proves the detectors sound and complete against the specifications and each runtime its avoidance set"
+  },
+  "lin2026safety": {
+   "read": "part",
+   "copy": "arXiv:2606.23075v1",
+   "pages": 60,
+   "fetched": "2026-12-30",
+   "parts": "sections 1, 2, 6, 9 and 10, and parts of sections 5 and 8; not sections 3, 4 and 7",
+   "quote": "It arises only when the gating mechanism is itself part of the system that the gate is meant to control"
+  },
+  "mansoor2026verified": {
+   "read": "full",
+   "copy": "arXiv:2608.02645v1",
+   "pages": 12,
+   "fetched": "2026-12-30",
+   "quote": "verify-before-retry wrapper that queries postcondition state before retrying, preventing duplicate actions"
+  },
+  "li2026exactly": {
+   "read": "full",
+   "copy": "arXiv:2609.29095v1",
+   "pages": 23,
+   "fetched": "2026-12-30",
+   "quote": "We prove that no verification-only policy is exactly-once under late commits without a bound on in-flight time"
+  },
+  "chen2026survey": {
+   "read": "part",
+   "copy": "arXiv:2610.00093v1",
+   "pages": 80,
+   "fetched": "2026-12-30",
+   "parts": "sections 1, 2, 7, 9 and 10 and appendices A and B, nearly all of section 8, and passages of sections 3 to 6 found by search; not the rest of sections 3 to 6 nor appendices C to E",
+   "quote": "A preventive gate can reject a proposed transition before it is committed"
+  },
+  "zhu2026authorization": {
+   "read": "full",
+   "copy": "arXiv:2610.00347v1",
+   "pages": 41,
+   "fetched": "2026-12-30",
+   "quote": "we prove population-safe succession, fork conservation, revocation closure, atomic handoff, rollback non-reminting"
+  },
+  "gupta2026faultbench": {
+   "read": "full",
+   "copy": "arXiv:2611.20711v1",
+   "pages": 63,
+   "fetched": "2026-12-30",
+   "quote": "Agents call GitLab through an executor that checks permissions and retry rules and injects faults"
+  },
+  "xu2026idempotency": {
+   "read": "full",
+   "copy": "arXiv:2611.23353v2",
+   "pages": 12,
+   "fetched": "2026-12-30",
+   "quote": "Disabling reconciliation left 100/100 known post-effect crash outcomes ambiguous despite no observed duplicates"
+  },
+  "pillai2014alice": {
+   "read": "full",
+   "copy": "the paper from the USENIX site",
+   "pages": 17,
+   "fetched": "2026-12-30",
+   "quote": "constructs one crash state for each prefix"
+  },
+  "newcombe2014aws": {
+   "read": "full",
+   "copy": "the report dated 29 September 2014",
+   "pages": 12,
+   "fetched": "2026-12-30",
+   "quote": "we are not aware of any such tools that can handle distributed systems as large and complex as those we are building"
+  },
+  "musuvathi2008chess": {
+   "read": "full",
+   "copy": "the paper from the USENIX site",
+   "pages": 14,
+   "fetched": "2026-12-30",
+   "quote": "takes control of thread scheduling and uses efficient search techniques to drive the program through possible thread interleavings"
+  },
+  "mohan2018crashmonkey": {
+   "read": "full",
+   "copy": "the paper from the USENIX site",
+   "pages": 19,
+   "fetched": "2026-12-30",
+   "quote": "a crash is simulated only after each persistence point in the workload"
+  },
+  "zhou2021foundationdb": {
+   "read": "full",
+   "copy": "the paper from the project's site",
+   "pages": 14,
+   "fetched": "2026-12-30",
+   "quote": "the real database software is run, together with randomized synthetic workloads and fault injection, in a deterministic discrete-event simulation"
+  },
+  "fonseca2017empirical": {
+   "read": "full",
+   "copy": "the revised version of 19 April 2017 from an author's page",
+   "pages": 16,
+   "fetched": "2026-12-30",
+   "quote": "none of these bugs were found in the distributed protocols of verified systems"
+  },
+  "hawblitzel2015ironfleet": {
+   "read": "full",
+   "copy": "the paper from the publisher's research site",
+   "pages": 17,
+   "fetched": "2026-12-30",
+   "quote": "The verification applies not just to their protocols but to actual imperative implementations that achieve good performance"
+  },
+  "just2014mutants": {
+   "read": "full",
+   "copy": "the paper from an author's page",
+   "pages": 12,
+   "fetched": "2026-12-30",
+   "quote": "17% of real faults, mostly involving algorithmic changes or code deletion, are not coupled to any mutants"
+  },
+  "yang2009modist": {
+   "read": "full",
+   "copy": "the paper from the USENIX site",
+   "pages": 16,
+   "fetched": "2026-12-30",
+   "quote": "It systematically explores a distributed system's executions by enumerating the actions, failures, and timers"
+  },
+  "bornholt2021s3": {
+   "read": "full",
+   "copy": "the paper from an author's page",
+   "pages": 15,
+   "fetched": "2026-12-30",
+   "quote": "executable reference models as specifications to be checked against the implementation"
+  },
+  "leesatapornwongsa2014samc": {
+   "read": "full",
+   "copy": "the paper from the USENIX site",
+   "pages": 17,
+   "fetched": "2026-12-30",
+   "quote": "SAMC focuses only on global exploration"
+  },
+  "wilcox2015verdi": {
+   "read": "full",
+   "copy": "the paper from an author's page",
+   "pages": 12,
+   "fetched": "2026-12-30",
+   "quote": "this avoids a formality gap between the model and the implementation"
+  },
+  "yuan2014simple": {
+   "read": "full",
+   "copy": "the paper from the USENIX site",
+   "pages": 18,
+   "fetched": "2026-12-30",
+   "quote": "Finding 3 implies that it is not necessary to have a large cluster to test for and reproduce failures"
+  },
+  "wang2026regenharness": {
+   "read": "full",
+   "copy": "arXiv:2609.27612v1",
+   "pages": 18,
+   "fetched": "2026-12-31",
+   "quote": "The acceptance predicate A requires preserved safety and evidence contracts, no regression on designated checks, improvement on a predeclared target metric, and release authorization"
+  },
+  "wang2026tampering": {
+   "read": "full",
+   "copy": "arXiv:2609.00069v1",
+   "pages": 9,
+   "fetched": "2026-12-31",
+   "quote": "We refer to such misaligned harness changes as harness tampering"
+  },
+  "banerjee2026severa": {
+   "read": "full",
+   "copy": "arXiv:2603.25111v4",
+   "pages": 54,
+   "fetched": "2026-12-31",
+   "quote": "refined programs are re-verified before admission"
+  },
+  "tong2026aidguard": {
+   "read": "full",
+   "copy": "arXiv:2608.21159v2",
+   "pages": 17,
+   "fetched": "2026-12-31",
+   "quote": "no reservation had two owners and no effect occurred twice"
+  }
+ }
+}

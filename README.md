@@ -31,6 +31,7 @@ TeX 引擎會自己下載固定版本並核對雜湊。`JOBS` 控制平行度，
 | `data/attribution.json` | 每個歷史錯誤抓到或沒抓到的依據，抓到的附一個可重跑的例子 |
 | `data/mutants.json` | 改鬆的抽樣清單（位置與雜湊，不含原始碼） |
 | `data/survivors.json` | 測試與模擬都沒擋下的改鬆，逐一分類 |
+| `data/reading.json` | 每篇引用文獻讀到什麼程度（全文、部分）、讀的版本，以及論文說法所根據的原文一句 |
 | `experiments/` | 列舉、模擬、重播、改鬆、軌跡匯出、Lean 拒絕的原因、報表 |
 | `lean/` | 模型、證明、反例、由程式匯出的轉移表、軌跡對照程式 |
 | `results/` | 原始結果；論文的表格由 `experiments/report.py` 從這裡產生 |

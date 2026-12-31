@@ -3,6 +3,7 @@
     python experiments/report.py [--check]
 Writes paper/generated/*.tex, docs/summary.zh.md and results/summary.json; --check only compares with the files that are there.
 Reads files of this repository only, so it runs without the studied system.
+Also stops if a cited work does not say how much of it was read (paper/refs.bib, data/reading.json).
 """
 
 from __future__ import annotations
@@ -28,6 +29,8 @@ RULES = ("R1", "R2", "R3")
 PARTS = {"rules": "Transition table, storage gate", "loop": "Work loop", "fleet": "Dispatching to workers",
          "worker": "Worker routines", "intake": "Message intake"}
 NEWEST = "df05677"
+READ = {"RefsFull": "Read in full", "RefsPart": "Read in part", "RefsAbstract": "Abstract only"}
+LEVEL = {"RefsFull": "full", "RefsPart": "part", "RefsAbstract": "abstract"}
 
 
 def read(path: str) -> Any:
@@ -209,6 +212,27 @@ def loosened() -> tuple[dict[str, Any], str, str, str]:
     return facts, small, per_op, missed
 
 
+def reading() -> dict[str, int]:
+    """How much of each cited work was read.  The note of every entry in paper/refs.bib has to say it and agree with data/reading.json; every entry has to be cited."""
+    entries = dict(re.findall(r"(?s)@\w+\{([^,\s]+),(.*?)\n\}", (ROOT / "paper/refs.bib").read_text(encoding="utf-8")))
+    cited = {k.strip() for p in (ROOT / "paper").glob("*.tex") for group in re.findall(r"\\cite\w*\{([^}]*)\}", p.read_text(encoding="utf-8")) for k in group.split(",")}
+    if cited != set(entries):
+        sys.exit(f"cited and listed works differ: {sorted(cited ^ set(entries))}")
+    record = read("data/reading.json")["works"]
+    if set(record) != set(entries):
+        sys.exit(f"data/reading.json and paper/refs.bib list different works: {sorted(set(record) ^ set(entries))}")
+    counts = dict.fromkeys(READ, 0)
+    for key, body in entries.items():
+        note = re.search(r"(?s)\bnote\s*=\s*\{(.*?)\},?\n", body + "\n")
+        said = [k for k, phrase in READ.items() if note and phrase in note[1]]
+        if len(said) != 1:
+            sys.exit(f"paper/refs.bib: the note of {key} has to say exactly one of {list(READ.values())}")
+        if LEVEL[said[0]] != record[key]["read"]:
+            sys.exit(f"{key}: paper/refs.bib says {READ[said[0]]!r}, data/reading.json says {record[key]['read']!r}")
+        counts[said[0]] += 1
+    return counts
+
+
 def typed() -> list[str]:
     """Numbers typed into the text of the paper.  Results belong into generated/numbers.tex; the 5% are part of the criterion."""
     out = []
@@ -264,6 +288,8 @@ def main() -> None:
     text = {k: num(v) for k, v in n.items()}
     text |= {"MutTestsPct": pct(m["tests"], m["n"]), "MutSimPct": pct(m["sim"], m["n"]), "MutEitherPct": pct(m["n"] - m["neither"], m["n"]),
              "SatNew": f"{100 * sat['large']['new_share']:.1f}\\%", "SatFresh": f"{100 * sat['same_scale_fresh_seeds']['new_share']:.1f}\\%"}
+    read_how = reading()                                     # not a result of an experiment, so not in results/summary.json
+    text |= {k: num(v) for k, v in {"RefsCited": sum(read_how.values()), **read_how}.items()}
     spent = loose.pop("median_s")                            # measured times differ from run to run, so they have files of their own
     times = {"TestsMedian": num(spent["tests"]), "SimCaughtMedian": num(spent["sim_caught"]), "SimCleanMedian": num(spent["sim_clean"])}
     files = {
