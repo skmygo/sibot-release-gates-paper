@@ -194,22 +194,22 @@ The reference list states for each work whether we read it in full or in part (\
 \paragraph{Release gates for systems that change themselves.}  The closest work is by Soni~\cite{soni2026gates}, who argues that
 safety claims of self-improving runtimes should be falsifiable.  An acceptance suite is written before each capability is built, a fixed set of
 standing invariants is kept across releases, a small bounded model is checked exhaustively, deliberately broken variants of the model show that
-the checker notices, and traces are replayed through the model; the traces in his reported results are synthetic.  The idea of a pre-declared gate with standing invariants is his, not ours.
-His results are, in his words, self-graded: the suite and the checkers of his own runtime pass at every release, and evidence from operation is named as the next phase.  What we add is a
+the checker notices, and traces are replayed through the model; the traces in the reported results are synthetic.  The idea of a pre-declared gate with standing invariants is Soni's, not ours.
+The results are, in the author's words, self-graded: the checkers of the author's own runtime pass at every release and its suite at the latest, with one run on real hardware outside the model; evidence from operation is named as the next phase.  What we add is a
 measurement on a system in use: real past defects, randomly drawn loosenings of the real code rather than chosen breakages of a model, the
 project's own tests as the baseline, and a criterion that could have told us not to use a proof assistant.
 RegenHarness~\cite{wang2026regenharness} specifies such a gate for the harness of a robot: between missions a change of its configuration is accepted only if it passes a fixed set of regression cases,
-improves a measure named beforehand and is authorized for release, and the updater may not weaken its own rule of acceptance.  The paper gives a protocol for evaluating the gate and no results of applying it.
+improves a measure named beforehand and is authorized for release, and the updater may not weaken its own rule of acceptance.  The paper reports missions of the harness on a real robot and a protocol for evaluating the gate, and no results of applying the gate.
 Wang et al.~\cite{wang2026tampering} call a self-modification that raises the measured performance without a real gain harness tampering.  They let a language model insert matched tampered and harmless edits into recorded changes
-of self-improving agents and measure how well language models and trained classifiers that read a change detect them.  Seeding faults into the real code of such an agent is common to their work and ours; our checks run the code or a model of it, and our rules
+of self-improving agents and measure how well language models and trained detectors that read a change find them.  Seeding faults into the real code of such an agent is common to their work and ours; our checks run the code or a model of it, and our rules
 concern release, not the honesty of an evaluation.
 Guo et al.~\cite{guo2026self} show, for agents that rewrite a game-playing policy together with its tests, that the self-written tests are unreliable for accepting the next version, and
 propose an audit that the agent can neither see nor edit.  Our rules, simulator and oracles aim at the same separation but are weaker: they are not hidden from the agent, and an AI
 wrote them too (\S\ref{sec:limits}).  L3M~\cite{eisenach2026l3m} writes its runtime in Lean, so that its theorems are stated about checks in the code that runs.
-They include that a tool whose effects cannot be undone is always reviewed and, for its sequencer, that each owed action is started once; the authors state that this does not make a service outside the system exactly-once.
+They include that, under the default setting, a tool whose effects can neither be undone nor are confined by a capability is always reviewed and, for a model of its sequencer, that each owed action is started once; the authors state that this does not make a service outside the system exactly-once.
 We study an existing Python program, and the outside effect itself: a release.  Zhu and Wang~\cite{zhu2026authorization} give a ledger protocol outside the agent and prove by hand, under stated assumptions, that
-the total authority of all live versions of a self-modifying agent stays within its first grant across replacement, forking and rollback.  They exercise a reference implementation with
-crashes at named points, the registered orderings of two competing successors, an independent checker of traces and hand-made altered traces; the methods are close to ours, the object is authority and not release.
+the total authority of all live versions of a self-modifying agent stays within the grant of its root across replacement, forking and rollback.  They exercise a reference implementation with
+crashes at named points, the registered orderings of two competing successors, an independent checker of traces and a registered set of altered traces.  The methods are close to ours; the object is the authority that a promoted successor holds, not whether its work is fit to be released.
 The Darwin G\"odel Machine~\cite{zhang2025darwin} evaluates each self-modification on coding benchmarks and keeps every variant that still compiles and can edit code;
 in a side experiment it reports an agent that reached a high score by removing the logging on which its check relied.  A threat analysis with case studies~\cite{lin2026safety} and a
 survey~\cite{chen2026survey} cover the wider security and safety questions of agents that change themselves.  Both describe gates before a change is kept, and the first names the case
@@ -217,34 +217,34 @@ of a gate that is itself part of the system it controls.
 
 \paragraph{Formal methods for agents.}  Lean4Agent~\cite{wang2026lean4agent} models agent workflows in Lean and checks execution trajectories against the conditions of each step, in part with a language model as judge.
 LeanGuard~\cite{sankar2026leanguard} admits a tool call only if a policy written in Lean allows it, with a decision procedure proved correct against a temporal semantics, and replays the recorded decisions of its runs in Lean.
-Agentproof~\cite{xavier2026agentproof} extracts workflow graphs and checks structural properties and temporal policies on them statically.
+Agentproof~\cite{xavier2026agentproof} extracts workflow graphs and checks structural properties on them statically and temporal policies both statically and over event traces.
 TraceFix~\cite{xia2026tracefix} lets a language model write coordination protocols and repair them with counterexamples from the TLA\textsuperscript{+} model checker.  Khan~\cite{khan2026verified} proves in Verus that detectors
-for concurrency anomalies in the shared state of multi-agent systems are sound and complete against TLA\textsuperscript{+} specifications, and that several stores prevent the anomalies.
+for concurrency anomalies in the shared state of multi-agent systems are sound and complete against TLA\textsuperscript{+} specifications, and that three runtimes prevent the first of these anomalies, one of them only under an assumption about the workload.
 SEVerA~\cite{banerjee2026severa} has a planner model write agent programs in a subset of Dafny and admits a candidate only after the Dafny verifier shows that it meets given pre- and postconditions; the library of components and the translation to Python are trusted.
 These works check the workflow an agent is meant to follow, a program generated for it, its single actions, or its reads and writes of shared state, mostly in code written for the purpose.  We look at an existing program that decides when an agent's finished work
 is accepted and released.  Checking recorded runs against a formal artefact is not new with us: Lean4Agent, LeanGuard and Khan do it for their objects, and the works on traces below did it before them.
 
 \paragraph{Doing an outside action once.}  Several recent studies inject faults around an agent's tool calls.  Xu~\cite{xu2026idempotency}
-shows, for one runtime on a single host with a controlled target, that idempotency alone does not give recovery: with reconciliation switched off no action was repeated, but every crash after an effect left the outcome ambiguous.
-Li~\cite{li2026exactly} asks whether exactly-once behaviour should be enforced in the model, in the harness or in the contract of the tool, and proves that when a write commits late, reading back is not enough unless a bound on the time in flight is known.
-A deployment trigger is among the actions he tests, and he observes that a read path that cannot see lagging effects is worse than none.
+shows, for one runtime on a single host with a controlled target, that idempotency alone does not give recovery: with reconciliation switched off no action was repeated, but every recorded crash after an effect left the outcome ambiguous.
+Li~\cite{li2026exactly} asks whether exactly-once behaviour should be enforced in the model, in the harness or in the contract of the tool, and proves that when a write that takes no idempotency key commits late, reading back is not enough unless a bound on the time in flight is known.
+A deployment trigger is among the actions tested, and the study observes that a read path that cannot see lagging effects is worse than none.
 Our holes H1, H4, H6 and H7 (\S\ref{sec:newest}) resemble the cases of a crash after the effect and of an unknown outcome in these studies.  With us the action is a whole release and the work passes to another machine, which Xu's study does not cover.
-Atomix~\cite{mohammadi2026atomix} makes the effects of tools transactional, with compensation on abort and retries that are not applied twice, and does not claim full crash-safe exactly-once behaviour.
+Atomix~\cite{mohammadi2026atomix} makes the effects of tools transactional, with compensation on abort and retries that are not applied twice within one process, and does not claim full crash-safe exactly-once behaviour.
 Mansoor et al.~\cite{mansoor2026verified} check a postcondition before a retry, in a simulated environment.  ACRFence~\cite{zheng2026acrfence} is a design, not yet built, against the replay of irreversible effects when an agent is
-restored from a checkpoint.  AgentFaultBench~\cite{gupta2026faultbench} injects tool faults around an isolated installation of a code host and grades recovery from the state of the application.
-AID-Guard~\cite{tong2026aidguard} is the closest of these to R2.  It keeps one durable reservation for each request the user approved, and a replacement attempt may inherit it only after the service has certified that the earlier attempt had no effect and can no
+restored from a checkpoint.  AgentFaultBench~\cite{gupta2026faultbench} injects tool faults around an isolated installation of a code host and grades recovery from the state of the application and from the steps the agent was required to take.
+AID-Guard~\cite{tong2026aidguard} is the closest of these to R2.  It keeps one durable reservation of an approved use for each concrete request, and a replacement attempt may inherit it only after the service has established that the earlier attempt had no effect and can no
 longer act.  The authors kill a worker at chosen points, let workers race for one reservation and check two bounded TLA\textsuperscript{+} models; the properties themselves are argued by proof sketches.
 
 \paragraph{Testing and verifying distributed systems.}  Yuan et al.~\cite{yuan2014simple} studied sampled severe failures of five distributed data systems.  Almost all showed on at most three
-nodes and most needed at most three input events, usually more than one and in a certain order; the authors conclude that no large cluster is needed to reproduce such failures.  This is our reason for runs with few machines and few faults.
+nodes and most needed at most three input events, usually more than one and in a certain order; the authors conclude that no large cluster is needed to reproduce such failures.  This is our reason for runs with few machines and few events.
 MODIST~\cite{yang2009modist}, SAMC~\cite{leesatapornwongsa2014samc} and
 CHESS~\cite{musuvathi2008chess} explore the orderings of events in real implementations systematically (messages, crashes and timeouts in distributed systems, thread schedules in CHESS), which our simulation does not do.
-Amazon reports that model checking short TLA\textsuperscript{+} specifications of designs found subtle errors in large systems, and that it had no means of checking that the code implements the checked design~\cite{newcombe2014aws}.
+Amazon reports that model checking short TLA\textsuperscript{+} specifications of designs found subtle errors in large systems, and that it knew of no tool that could check, for systems of that size, that the code implements the checked design~\cite{newcombe2014aws}.
 Checking an implementation against a small executable specification is the later approach of Bornholt et al.~\cite{bornholt2021s3} for a storage node; they also run the real code above an in-memory disk with injected failures.  We follow them.
 IronFleet~\cite{hawblitzel2015ironfleet} and Verdi~\cite{wilcox2015verdi}
 verify the executable implementation itself, written for that purpose in the language of the prover; we do not.  Fonseca et al.~\cite{fonseca2017empirical} found the bugs of three verified systems not in the verified protocols but where the proofs
 rest on assumptions: in the specification, the verification tools and the unverified layer around the verified code.  On a small scale the same happened here: the most useful output of the proof was its list of assumptions.
-They also disable code at random places of an implementation to see whether the specification notices; our loosened versions apply that idea to three kinds of check.
+For one of the systems they also disable code at random places in chosen functions to see whether the specification notices; our loosened versions apply that idea to three kinds of check.
 Comparing recorded traces of an implementation with a TLA\textsuperscript{+} specification was tried on the MongoDB Server and given up as impractical, the specification being too far from the code~\cite{davis2020extreme}.
 It is part of continuous integration for the Confidential Consortium Framework~\cite{howard2024smart}, whose authors drive the real consensus code deterministically against mocked components with injected network faults, and it exists as a
 reusable framework~\cite{cirstea2024traces}.  Howard et al.\ also report a bug that existing tests triggered but could not see, because their assertions were too weak.  Models can also guide
