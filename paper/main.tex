@@ -32,7 +32,7 @@ Hsiao Kuan Lee\\
 {\normalsize Independent Researcher}\\
 {\normalsize \href{mailto:kuan9924501@gmail.com}{kuan9924501@gmail.com}}\\
 {\normalsize ORCID: \url{https://orcid.org/0009-0005-5880-3222}}}
-\date{1 January 2027}
+\date{1 January 2027, revised after review}
 
 \begin{document}
 \maketitle
@@ -194,11 +194,11 @@ and simulation because of scale or order, not because of a missing observer.  \t
 mechanically: the exported transition table no longer compiles against the theorems, or the model refuses a trace recorded from the
 modified program.  ``A reader thinks the model would have caught it'' does not count.
 
-\paragraph{A correction made after review.}  T3 has no control.  It counts every state that is new at (3, 3), although a second set of runs at (2, 2) shows new states too.  The first version of this
+\paragraph{A correction made after review.}  T3 has no control.  It counts every state that is new at (3,~3), although a second set of runs at (2,~2) shows new states too.  The first version of this
 paper said so and left it at that; a review rightly asked for the corrected criterion and its outcome.  What follows was therefore \emph{written after the fact} and is not part of the criterion committed beforehand,
 whose text and verdict stay as they were.  We wrote it down and committed it before making the new runs, but we already knew the single batch of \S\ref{sec:lean}.
 
-A batch consists of three sets of $n$ runs, each with seeds of its own: a reference and a control at (2, 2) and an enlarged set at (3, 3).  The \emph{excess} is the share of the abstract states of the enlarged set that the
+A batch consists of three sets of $n$ runs, each with seeds of its own: a reference and a control at (2,~2) and an enlarged set at (3,~3).  The \emph{excess} is the share of the abstract states of the enlarged set that the
 reference lacks, minus the same share for the control; it is what the larger scale adds to mere resampling.  We draw \SatBatches{} batches whose seeds occur nowhere else in this paper.  For a given $n$, the corrected T3
 \emph{fires} if the \SatConfidence{} confidence interval of the mean excess ($t$ distribution over the batches) lies entirely above 5 percentage points, \emph{does not fire} if it lies entirely below, and is \emph{undecided}
 otherwise.  The 5 is the number of the first criterion; we did not look for a better one, because we would have chosen it with a result in view.  The test is made for five values of $n$ from \SatRunsMin{} to \SatRunsMax{},
