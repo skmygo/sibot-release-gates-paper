@@ -1,17 +1,17 @@
 {
- "tail": "1 failed, 2057 passed in 60.64s (0:01:00)",
+ "tail": "1 failed, 2057 passed in 54.53s",
  "failed": [
   "tests/test_work_manager.py::test_verifier_gap_escalates_then_goes_back_to_the_work"
  ],
  "exit": 1,
- "wall_s": 62.0,
+ "wall_s": 55.8,
  "again": {
-  "tail": "1 failed in 3.85s",
+  "tail": "1 failed in 2.95s",
   "failed": [
    "tests/test_work_manager.py::test_verifier_gap_escalates_then_goes_back_to_the_work"
   ],
   "exit": 1,
-  "wall_s": 5.0
+  "wall_s": 4.2
  },
  "caught": true
 }

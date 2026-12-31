@@ -1,5 +1,5 @@
 {
- "tail": "9 failed, 2049 passed in 57.68s",
+ "tail": "9 failed, 2049 passed in 58.08s",
  "failed": [
   "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-before-owner-changed-again]",
   "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-of-older-attempt]",
@@ -12,9 +12,9 @@
   "tests/test_work_store.py::test_change_cannot_skip_verification[verifying-without-verifier-run]"
  ],
  "exit": 1,
- "wall_s": 58.9,
+ "wall_s": 59.4,
  "again": {
-  "tail": "9 failed in 1.74s",
+  "tail": "9 failed in 2.91s",
   "failed": [
    "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-before-owner-changed-again]",
    "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-of-older-attempt]",
@@ -27,7 +27,7 @@
    "tests/test_work_store.py::test_change_cannot_skip_verification[verifying-without-verifier-run]"
   ],
   "exit": 1,
-  "wall_s": 2.9
+  "wall_s": 4.4
  },
  "caught": true
 }

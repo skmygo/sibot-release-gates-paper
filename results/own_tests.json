@@ -6,14 +6,14 @@
    "failed": [
     "tests/test_worker_bg.py::test_blocked_mark_only_counts_when_nothing_moves[stale-done]"
    ],
-   "tail": "1 failed, 78 passed in 22.47s",
-   "wall_s": 23.4
+   "tail": "1 failed, 78 passed in 21.61s",
+   "wall_s": 22.8
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "2054 passed in 127.94s (0:02:07)",
-   "wall_s": 128.9
+   "tail": "2054 passed in 164.32s (0:02:44)",
+   "wall_s": 165.6
   }
  },
  "0b7c4e0": {
@@ -39,14 +39,14 @@
     "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[restart-False]",
     "tests/test_work_store.py::test_verified_change_can_finish[you-override]"
    ],
-   "tail": "16 failed, 11 passed, 1 error in 3.19s",
-   "wall_s": 4.2
+   "tail": "16 failed, 11 passed, 1 error in 2.82s",
+   "wall_s": 4.8
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1650 passed in 49.94s",
-   "wall_s": 50.9
+   "tail": "1650 passed in 47.05s",
+   "wall_s": 48.6
   }
  },
  "0b7dc60": {
@@ -58,14 +58,14 @@
     "tests/test_worker_script.py::test_deploy_guard_waits_for_the_merged_build[False]",
     "tests/test_worker_script.py::test_deploy_guard_waits_for_the_merged_build[True]"
    ],
-   "tail": "3 failed, 124 passed in 11.79s",
-   "wall_s": 12.9
+   "tail": "3 failed, 124 passed in 11.13s",
+   "wall_s": 12.5
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1644 passed in 37.49s",
-   "wall_s": 38.7
+   "tail": "1644 passed in 39.16s",
+   "wall_s": 41.3
   }
  },
  "0e5d8f5": {
@@ -73,14 +73,14 @@
   "fix_tests": {
    "exit": 3,
    "failed": [],
-   "tail": "26 passed in 2.05s",
-   "wall_s": 3.0
+   "tail": "26 passed in 2.46s",
+   "wall_s": 3.8
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1717 passed in 44.07s",
-   "wall_s": 45.1
+   "tail": "1717 passed in 45.78s",
+   "wall_s": 47.5
   }
  },
  "35694b5": {
@@ -90,14 +90,14 @@
    "failed": [
     "tests/test_turns.py::test_concurrent_same_client_id_joins_first_turn[new]"
    ],
-   "tail": "1 failed, 14 passed in 4.85s",
-   "wall_s": 5.6
+   "tail": "1 failed, 14 passed in 7.35s",
+   "wall_s": 9.4
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1634 passed in 34.83s",
-   "wall_s": 35.7
+   "tail": "1634 passed in 40.44s",
+   "wall_s": 42.3
   }
  },
  "5371834": {
@@ -107,14 +107,14 @@
    "failed": [
     "tests/test_work_handoff.py"
    ],
-   "tail": "1 error in 1.63s",
-   "wall_s": 2.8
+   "tail": "1 error in 2.48s",
+   "wall_s": 3.9
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1958 passed in 46.83s",
-   "wall_s": 47.8
+   "tail": "1958 passed in 45.36s",
+   "wall_s": 46.8
   }
  },
  "53cb139": {
@@ -139,14 +139,22 @@
     "tests/test_work_scheduler.py",
     "tests/test_work_stall.py::test_choosing_to_change_the_code_is_not_a_recheck"
    ],
-   "tail": "15 failed, 89 passed, 1 error in 10.13s",
-   "wall_s": 11.5
+   "tail": "15 failed, 89 passed, 1 error in 6.18s",
+   "wall_s": 7.3
   },
   "own": {
-   "exit": 0,
-   "failed": [],
-   "tail": "1972 passed in 129.45s (0:02:09)",
-   "wall_s": 130.9
+   "again": {
+    "exit": 0,
+    "failed": [],
+    "tail": "1 passed in 1.57s",
+    "wall_s": 2.8
+   },
+   "exit": 1,
+   "failed": [
+    "tests/test_test_isolation.py::test_replaying_the_incident_stops_nothing_real[False]"
+   ],
+   "tail": "1 failed, 1971 passed in 117.47s (0:01:57)",
+   "wall_s": 118.9
   }
  },
  "53d6ec6": {
@@ -157,14 +165,14 @@
     "tests/test_fleet.py::test_report_ended_maps_to_run_state[body8-failed-blocked]",
     "tests/test_worker_bg.py::test_turn_end_judged_as_asking_is_done"
    ],
-   "tail": "2 failed, 62 passed in 10.54s",
-   "wall_s": 11.8
+   "tail": "2 failed, 62 passed in 11.40s",
+   "wall_s": 12.8
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1866 passed in 49.39s",
-   "wall_s": 50.6
+   "tail": "1866 passed in 45.44s",
+   "wall_s": 46.8
   }
  },
  "58e5e24": {
@@ -174,14 +182,14 @@
    "failed": [
     "tests/test_work_manager.py::test_plan_child_naming_an_unknown_machine_is_not_pinned"
    ],
-   "tail": "1 failed, 32 passed in 6.60s",
-   "wall_s": 8.3
+   "tail": "1 failed, 32 passed in 4.34s",
+   "wall_s": 5.9
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1577 passed in 33.81s",
-   "wall_s": 34.8
+   "tail": "1577 passed in 33.71s",
+   "wall_s": 35.1
   }
  },
  "6ad1b09": {
@@ -201,14 +209,14 @@
     "tests/test_worker_bg.py::test_stop_command_wip_commits_worktree_only[commit-pause-False]",
     "tests/test_worker_script.py::test_two_deploys_of_one_repo_never_overlap"
    ],
-   "tail": "11 failed, 207 passed in 22.69s",
-   "wall_s": 23.7
+   "tail": "11 failed, 207 passed in 22.03s",
+   "wall_s": 23.9
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1735 passed in 40.98s",
-   "wall_s": 42.2
+   "tail": "1735 passed in 42.65s",
+   "wall_s": 44.3
   }
  },
  "7341260": {
@@ -220,14 +228,14 @@
     "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[True]",
     "tests/test_worker_script.py::test_combined_deploy_reverts_every_merge"
    ],
-   "tail": "3 failed, 88 passed in 18.37s",
-   "wall_s": 19.4
+   "tail": "3 failed, 88 passed in 17.58s",
+   "wall_s": 18.9
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1742 passed in 39.95s",
-   "wall_s": 40.9
+   "tail": "1742 passed in 45.01s",
+   "wall_s": 46.5
   }
  },
  "739211f": {
@@ -240,14 +248,22 @@
     "tests/test_worker_bg.py::test_slow_setup_keeps_beating_and_honours_stop[continue]",
     "tests/test_worker_bg.py::test_slow_setup_keeps_beating_and_honours_stop[superseded]"
    ],
-   "tail": "4 failed, 13 passed in 8.51s",
-   "wall_s": 9.5
+   "tail": "4 failed, 13 passed in 9.25s",
+   "wall_s": 10.8
   },
   "own": {
-   "exit": 0,
-   "failed": [],
-   "tail": "1645 passed in 31.13s",
-   "wall_s": 31.9
+   "again": {
+    "exit": 0,
+    "failed": [],
+    "tail": "1 passed in 2.99s",
+    "wall_s": 4.3
+   },
+   "exit": 1,
+   "failed": [
+    "tests/test_dispatch_batch.py::test_batch_results_wait_for_the_rest_then_speak_once"
+   ],
+   "tail": "1 failed, 1644 passed in 35.55s",
+   "wall_s": 37.2
   }
  },
  "7716532": {
@@ -258,14 +274,14 @@
     "tests/test_worker_script.py::test_deploy_guard_refuses_commit_not_on_branch[cherry_picked_onto_main]",
     "tests/test_worker_script.py::test_deploy_guard_refuses_commit_not_on_branch[not_a_sha]"
    ],
-   "tail": "2 failed, 20 passed in 9.60s",
-   "wall_s": 10.9
+   "tail": "2 failed, 20 passed in 10.36s",
+   "wall_s": 11.8
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1642 passed in 30.90s",
-   "wall_s": 32.0
+   "tail": "1642 passed in 35.42s",
+   "wall_s": 37.3
   }
  },
  "858cc8f": {
@@ -276,14 +292,22 @@
     "tests/test_ledger.py::test_inbox_typed_answer_needs_text_and_an_ask_on_the_card",
     "tests/test_work_manager.py::test_typed_answer_on_ship_never_merges"
    ],
-   "tail": "2 failed, 48 passed in 4.71s",
-   "wall_s": 5.8
+   "tail": "2 failed, 48 passed in 5.30s",
+   "wall_s": 7.4
   },
   "own": {
-   "exit": 0,
-   "failed": [],
-   "tail": "1825 passed in 45.18s",
-   "wall_s": 46.4
+   "again": {
+    "exit": 0,
+    "failed": [],
+    "tail": "1 passed in 5.07s",
+    "wall_s": 6.9
+   },
+   "exit": 1,
+   "failed": [
+    "tests/test_worker_bg.py::test_two_slots_run_concurrently"
+   ],
+   "tail": "1 failed, 1824 passed in 47.85s",
+   "wall_s": 50.0
   }
  },
  "92b02cf": {
@@ -295,14 +319,14 @@
     "tests/test_work_manager.py::test_contradictory_pass_is_a_gap[report1]",
     "tests/test_work_manager.py::test_contradictory_pass_is_a_gap[report2]"
    ],
-   "tail": "3 failed, 25 passed in 3.62s",
-   "wall_s": 4.5
+   "tail": "3 failed, 25 passed in 4.82s",
+   "wall_s": 6.1
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1722 passed in 38.36s",
-   "wall_s": 39.3
+   "tail": "1722 passed in 41.17s",
+   "wall_s": 42.6
   }
  },
  "94663ed": {
@@ -312,14 +336,14 @@
    "failed": [
     "tests/test_work_scheduler.py::test_offer_to_full_pinned_machine_is_claimed_later"
    ],
-   "tail": "1 failed, 21 passed in 2.68s",
-   "wall_s": 3.4
+   "tail": "1 failed, 21 passed in 4.28s",
+   "wall_s": 5.8
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1871 passed in 48.26s",
-   "wall_s": 49.5
+   "tail": "1871 passed in 47.77s",
+   "wall_s": 49.7
   }
  },
  "99e09ff": {
@@ -329,14 +353,14 @@
    "failed": [
     "tests/test_worker_bg.py::test_open_foreground_tool_marks_busy_until_it_returns"
    ],
-   "tail": "1 failed, 54 passed in 26.57s",
-   "wall_s": 27.6
+   "tail": "1 failed, 54 passed in 26.79s",
+   "wall_s": 28.5
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1649 passed in 36.44s",
-   "wall_s": 37.7
+   "tail": "1649 passed in 38.26s",
+   "wall_s": 39.9
   }
  },
  "9be3578": {
@@ -347,14 +371,14 @@
     "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[runs]",
     "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[work_items]"
    ],
-   "tail": "2 failed, 14 passed in 7.83s",
-   "wall_s": 9.6
+   "tail": "2 failed, 14 passed in 4.85s",
+   "wall_s": 7.0
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1758 passed in 60.51s (0:01:00)",
-   "wall_s": 62.4
+   "tail": "1758 passed in 34.89s",
+   "wall_s": 36.3
   }
  },
  "b3c10ef": {
@@ -364,14 +388,22 @@
    "failed": [
     "tests/test_work_manager.py::test_concurrent_answers_only_one_counts"
    ],
-   "tail": "1 failed, 30 passed in 2.94s",
-   "wall_s": 3.6
+   "tail": "1 failed, 30 passed in 3.89s",
+   "wall_s": 5.8
   },
   "own": {
-   "exit": 0,
-   "failed": [],
-   "tail": "1727 passed in 36.24s",
-   "wall_s": 37.3
+   "again": {
+    "exit": 0,
+    "failed": [],
+    "tail": "1 passed in 2.42s",
+    "wall_s": 3.8
+   },
+   "exit": 1,
+   "failed": [
+    "tests/test_test_isolation.py::test_replaying_the_incident_stops_nothing_real[False]"
+   ],
+   "tail": "1 failed, 1726 passed in 40.83s",
+   "wall_s": 42.2
   }
  },
  "b615d00": {
@@ -381,14 +413,14 @@
    "failed": [
     "tests/test_worker_script.py::test_deploy_guard_passes_a_newer_build_that_contains_the_merge[newer]"
    ],
-   "tail": "1 failed, 34 passed in 12.74s",
-   "wall_s": 14.0
+   "tail": "1 failed, 34 passed in 12.92s",
+   "wall_s": 14.3
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1651 passed in 37.89s",
-   "wall_s": 38.9
+   "tail": "1651 passed in 40.19s",
+   "wall_s": 42.3
   }
  },
  "bb3fc73": {
@@ -398,14 +430,14 @@
    "failed": [
     "tests/test_work_manager.py::test_plan_children_go_to_the_machine_the_planner_named"
    ],
-   "tail": "1 failed, 31 passed in 3.61s",
-   "wall_s": 4.7
+   "tail": "1 failed, 31 passed in 4.27s",
+   "wall_s": 5.5
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1569 passed in 37.97s",
-   "wall_s": 39.2
+   "tail": "1569 passed in 32.92s",
+   "wall_s": 34.5
   }
  },
  "bff1c0a": {
@@ -416,14 +448,14 @@
     "tests/test_work_manager.py::test_pr_reported_as_a_number_is_merged[7_0]",
     "tests/test_work_manager.py::test_pr_reported_as_a_number_is_merged[7_1]"
    ],
-   "tail": "2 failed, 80 passed in 5.22s",
-   "wall_s": 5.9
+   "tail": "2 failed, 80 passed in 5.84s",
+   "wall_s": 7.4
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "2110 passed in 58.49s",
-   "wall_s": 59.7
+   "tail": "2110 passed in 57.99s",
+   "wall_s": 59.5
   }
  },
  "cc2d2a9": {
@@ -434,14 +466,14 @@
     "tests/test_work_manager.py::test_answer_resumes_where_it_blocked[gap]",
     "tests/test_work_manager.py::test_verifier_gap_escalates_then_asks_what_is_missing"
    ],
-   "tail": "2 failed, 23 passed in 3.05s",
-   "wall_s": 4.0
+   "tail": "2 failed, 23 passed in 4.32s",
+   "wall_s": 5.7
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1722 passed in 39.38s",
-   "wall_s": 40.4
+   "tail": "1722 passed in 35.19s",
+   "wall_s": 36.7
   }
  },
  "d583b29": {
@@ -452,14 +484,14 @@
     "tests/test_work_machine.py::test_terminal_states_have_no_exit",
     "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[True]"
    ],
-   "tail": "2 failed, 112 passed in 5.09s",
-   "wall_s": 6.2
+   "tail": "2 failed, 112 passed in 4.45s",
+   "wall_s": 6.0
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1745 passed in 48.63s",
-   "wall_s": 49.8
+   "tail": "1745 passed in 47.15s",
+   "wall_s": 49.4
   }
  },
  "e72ec39": {
@@ -479,14 +511,14 @@
     "tests/test_work_stall.py",
     "tests/test_worker_script.py::test_changed_files_list_both_ends_of_a_rename"
    ],
-   "tail": "4 failed, 250 passed, 7 errors in 132.01s (0:02:12)",
-   "wall_s": 133.2
+   "tail": "4 failed, 250 passed, 7 errors in 129.59s (0:02:09)",
+   "wall_s": 130.8
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "2026 passed in 187.42s (0:03:07)",
-   "wall_s": 189.8
+   "tail": "2026 passed in 116.95s (0:01:56)",
+   "wall_s": 118.2
   }
  },
  "f4f64b1": {
@@ -496,14 +528,14 @@
    "failed": [
     "tests/test_work_manager.py::test_lost_deploy_due_is_repaired_by_tick_once"
    ],
-   "tail": "1 failed, 42 passed in 4.52s",
-   "wall_s": 5.7
+   "tail": "1 failed, 42 passed in 4.65s",
+   "wall_s": 6.1
   },
   "own": {
    "exit": 0,
    "failed": [],
-   "tail": "1741 passed in 42.19s",
-   "wall_s": 43.3
+   "tail": "1741 passed in 43.52s",
+   "wall_s": 45.2
   }
  }
 }

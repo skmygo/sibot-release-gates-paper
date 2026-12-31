@@ -2,12 +2,12 @@
  "caught": false,
  "runs": 6014,
  "spent": {
-  "table+gate": 3.4,
-  "no fault": 1.1,
-  "intake": 5.0,
-  "program": 276.4,
-  "random": 218.9,
-  "systematic": 591.2
+  "table+gate": 5.3,
+  "no fault": 0.9,
+  "intake": 5.8,
+  "program": 270.7,
+  "random": 213.0,
+  "systematic": 628.7
  },
- "wall_s": 1096.1
+ "wall_s": 1124.5
 }

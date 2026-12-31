@@ -1,5 +1,5 @@
 {
- "tail": "159 failed, 1899 passed in 56.49s",
+ "tail": "159 failed, 1899 passed in 54.66s",
  "failed": [
   "tests/test_care.py::test_failed_fix_is_closed_quietly",
   "tests/test_care.py::test_follow_ups_are_bounded[too_many]",
@@ -162,6 +162,6 @@
   "tests/test_work_tools.py::test_work_answer_closes_ask"
  ],
  "exit": 1,
- "wall_s": 57.5,
+ "wall_s": 56.1,
  "caught": true
 }

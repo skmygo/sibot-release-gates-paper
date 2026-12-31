@@ -1,5 +1,5 @@
 {
- "tail": "10 failed, 2048 passed in 55.68s",
+ "tail": "10 failed, 2048 passed in 57.67s",
  "failed": [
   "tests/test_work_machine.py::test_revive_only_after_lost_contact[LOST]",
   "tests/test_work_machine.py::test_revive_only_after_lost_contact[None]",
@@ -13,9 +13,9 @@
   "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[restart-False]"
  ],
  "exit": 1,
- "wall_s": 56.8,
+ "wall_s": 59.1,
  "again": {
-  "tail": "10 failed in 1.72s",
+  "tail": "10 failed in 1.91s",
   "failed": [
    "tests/test_work_machine.py::test_revive_only_after_lost_contact[LOST]",
    "tests/test_work_machine.py::test_revive_only_after_lost_contact[None]",
@@ -29,7 +29,7 @@
    "tests/test_work_store.py::test_revive_only_runs_cut_off_by_lost_contact[restart-False]"
   ],
   "exit": 1,
-  "wall_s": 2.8
+  "wall_s": 3.2
  },
  "caught": true
 }

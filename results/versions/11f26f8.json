@@ -145,8 +145,8 @@
    "systematic": 11560,
    "random": 2000
   },
-  "wall_s": 100.8,
-  "cpu_s": 1715.3,
+  "wall_s": 105.0,
+  "cpu_s": 2186.2,
   "by_rule": {
    "R3-merged": 1214,
    "R3-stall": 898,
@@ -41210,5 +41210,5 @@
   "found": [],
   "violations": 0
  },
- "wall_s": 104.2
+ "wall_s": 109.1
 }

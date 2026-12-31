@@ -150,7 +150,7 @@
    "read_only_cases": 960,
    "read_only_reached_release": 0,
    "read_only_examples": [],
-   "wall_s": 18.1
+   "wall_s": 16.7
   }
  },
  "explore": {
@@ -158,8 +158,8 @@
    "systematic": 14064,
    "random": 2000
   },
-  "wall_s": 101.5,
-  "cpu_s": 1791.0,
+  "wall_s": 121.9,
+  "cpu_s": 2577.3,
   "by_rule": {
    "R3-merged": 59,
    "R3-stall": 9,
@@ -1572,5 +1572,5 @@
   "found": [],
   "violations": 0
  },
- "wall_s": 127.9
+ "wall_s": 147.4
 }

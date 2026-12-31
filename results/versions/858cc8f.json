@@ -154,7 +154,7 @@
      }
     }
    ],
-   "wall_s": 4.3
+   "wall_s": 3.0
   },
   "program": {
    "cases": 2416,
@@ -165,7 +165,7 @@
    "read_only_cases": 960,
    "read_only_reached_release": 0,
    "read_only_examples": [],
-   "wall_s": 141.9
+   "wall_s": 94.0
   }
  },
  "explore": {
@@ -173,8 +173,8 @@
    "systematic": 5241,
    "random": 2000
   },
-  "wall_s": 80.6,
-  "cpu_s": 1330.6,
+  "wall_s": 60.6,
+  "cpu_s": 1369.0,
   "by_rule": {
    "R3-merged": 287,
    "R3-stall": 555,
@@ -16368,5 +16368,5 @@
   "found": [],
   "violations": 0
  },
- "wall_s": 232.4
+ "wall_s": 165.7
 }

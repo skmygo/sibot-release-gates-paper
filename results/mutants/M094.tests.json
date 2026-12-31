@@ -1,21 +1,21 @@
 {
- "tail": "3 failed, 2055 passed in 58.25s",
+ "tail": "3 failed, 2055 passed in 56.36s",
  "failed": [
   "tests/test_fleet.py::test_lease_expiry_recovers_or_times_out[1200]",
   "tests/test_fleet.py::test_revive_cancels_unclaimed_continuation",
   "tests/test_work_manager.py::test_machine_that_comes_back_still_gets_to_report"
  ],
  "exit": 1,
- "wall_s": 59.4,
+ "wall_s": 57.8,
  "again": {
-  "tail": "3 failed in 3.87s",
+  "tail": "3 failed in 2.97s",
   "failed": [
    "tests/test_fleet.py::test_lease_expiry_recovers_or_times_out[1200]",
    "tests/test_fleet.py::test_revive_cancels_unclaimed_continuation",
    "tests/test_work_manager.py::test_machine_that_comes_back_still_gets_to_report"
   ],
   "exit": 1,
-  "wall_s": 5.0
+  "wall_s": 4.5
  },
  "caught": true
 }

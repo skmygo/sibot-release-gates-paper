@@ -1,5 +1,5 @@
 {
- "tail": "22 failed, 2036 passed in 61.62s (0:01:01)",
+ "tail": "22 failed, 2036 passed in 56.53s",
  "failed": [
   "tests/test_claude_login.py::test_relogin_round_trip_over_http",
   "tests/test_fleet.py::test_fleet_auth[cf_ray]",
@@ -25,6 +25,6 @@
   "tests/test_work_routes.py::test_reads_skip_columns_a_later_version_added[work_items]"
  ],
  "exit": 1,
- "wall_s": 62.9,
+ "wall_s": 58.0,
  "caught": true
 }

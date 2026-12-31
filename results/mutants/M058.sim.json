@@ -2,7 +2,7 @@
  "caught": true,
  "runs": 1,
  "spent": {
-  "table+gate": 5.5,
+  "table+gate": 5.8,
   "no fault": 0.2
  },
  "by": "no fault",
@@ -16,5 +16,5 @@
   "item": 1,
   "state": "queued"
  },
- "wall_s": 5.8
+ "wall_s": 6.0
 }

@@ -2,12 +2,12 @@
  "caught": true,
  "runs": 4506,
  "spent": {
-  "table+gate": 5.6,
-  "no fault": 1.1,
-  "intake": 4.8,
-  "program": 240.5,
-  "random": 191.0,
-  "systematic": 368.8
+  "table+gate": 5.9,
+  "no fault": 1.4,
+  "intake": 5.6,
+  "program": 259.5,
+  "random": 250.7,
+  "systematic": 496.9
  },
  "by": "systematic",
  "detail": {
@@ -24,5 +24,5 @@
   "item": 1,
   "state": "shipping"
  },
- "wall_s": 811.7
+ "wall_s": 1019.9
 }

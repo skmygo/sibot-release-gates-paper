@@ -1,5 +1,5 @@
 {
- "tail": "48 failed, 2010 passed in 57.22s",
+ "tail": "48 failed, 2010 passed in 52.88s",
  "failed": [
   "tests/test_care.py::test_follow_ups_are_bounded[too_many]",
   "tests/test_care.py::test_gives_up_only_the_slots_he_needs",
@@ -51,6 +51,6 @@
   "tests/test_work_stall.py::test_worker_replaces_a_wrong_condition_without_asking[report]"
  ],
  "exit": 1,
- "wall_s": 58.4,
+ "wall_s": 54.2,
  "caught": true
 }

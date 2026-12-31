@@ -2,8 +2,8 @@
  "caught": true,
  "runs": 10,
  "spent": {
-  "table+gate": 5.5,
-  "no fault": 1.0
+  "table+gate": 5.8,
+  "no fault": 1.2
  },
  "by": "no fault",
  "detail": {
@@ -18,5 +18,5 @@
   "told": false,
   "reverted": true
  },
- "wall_s": 6.5
+ "wall_s": 7.0
 }

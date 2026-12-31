@@ -1,5 +1,5 @@
 {
- "tail": "62 failed, 1996 passed in 65.57s (0:01:05)",
+ "tail": "62 failed, 1996 passed in 60.21s (0:01:00)",
  "failed": [
   "tests/test_care.py::test_follow_ups_are_bounded[too_many]",
   "tests/test_care.py::test_gives_up_only_the_slots_he_needs",
@@ -65,6 +65,6 @@
   "tests/test_work_store.py::test_verified_change_can_finish[verifier-PASS]"
  ],
  "exit": 1,
- "wall_s": 66.9,
+ "wall_s": 61.4,
  "caught": true
 }

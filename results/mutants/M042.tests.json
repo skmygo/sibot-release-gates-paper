@@ -1,5 +1,5 @@
 {
- "tail": "10 failed, 2048 passed in 60.83s (0:01:00)",
+ "tail": "10 failed, 2048 passed in 55.49s",
  "failed": [
   "tests/test_care.py::test_his_work_goes_first",
   "tests/test_work_handoff.py::test_same_state_twice_changes_the_person_not_the_machine[progress]",
@@ -13,9 +13,9 @@
   "tests/test_work_manager.py::test_steer_reaches_the_session_before_the_item_closes[verifying]"
  ],
  "exit": 1,
- "wall_s": 62.1,
+ "wall_s": 57.2,
  "again": {
-  "tail": "10 failed in 4.24s",
+  "tail": "10 failed in 4.00s",
   "failed": [
    "tests/test_care.py::test_his_work_goes_first",
    "tests/test_work_handoff.py::test_same_state_twice_changes_the_person_not_the_machine[progress]",
@@ -29,7 +29,7 @@
    "tests/test_work_manager.py::test_steer_reaches_the_session_before_the_item_closes[verifying]"
   ],
   "exit": 1,
-  "wall_s": 5.3
+  "wall_s": 5.4
  },
  "caught": true
 }

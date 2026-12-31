@@ -1,5 +1,5 @@
 {
- "tail": "74 failed, 1984 passed in 56.34s",
+ "tail": "74 failed, 1984 passed in 54.93s",
  "failed": [
   "tests/test_care.py::test_follow_ups_are_bounded[cannot_roll_back]",
   "tests/test_care.py::test_follow_ups_are_bounded[off]",
@@ -77,6 +77,6 @@
   "tests/test_work_stall.py::test_worker_replaces_a_wrong_condition_without_asking[report]"
  ],
  "exit": 1,
- "wall_s": 57.6,
+ "wall_s": 56.5,
  "caught": true
 }

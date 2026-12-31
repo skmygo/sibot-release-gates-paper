@@ -3,10 +3,10 @@
  "runs": 348,
  "spent": {
   "table+gate": 5.6,
-  "no fault": 1.1,
-  "intake": 5.0,
-  "program": 126.5,
-  "random": 62.2
+  "no fault": 1.2,
+  "intake": 5.9,
+  "program": 128.5,
+  "random": 71.8
  },
  "by": "random",
  "detail": {
@@ -23,5 +23,5 @@
   "told": true,
   "reverted": false
  },
- "wall_s": 200.4
+ "wall_s": 213.0
 }

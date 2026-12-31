@@ -139,7 +139,7 @@
      }
     }
    ],
-   "wall_s": 2.5
+   "wall_s": 2.6
   }
  },
  "explore": {
@@ -147,8 +147,8 @@
    "systematic": 14064,
    "random": 2000
   },
-  "wall_s": 123.8,
-  "cpu_s": 2150.4,
+  "wall_s": 108.5,
+  "cpu_s": 2537.5,
   "by_rule": {
    "R3-merged": 58,
    "R3-stall": 8,
@@ -1514,5 +1514,5 @@
   "found": [],
   "violations": 0
  },
- "wall_s": 132.3
+ "wall_s": 120.1
 }

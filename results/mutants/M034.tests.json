@@ -1,5 +1,5 @@
 {
- "tail": "9 failed, 2049 passed in 57.36s",
+ "tail": "9 failed, 2049 passed in 57.96s",
  "failed": [
   "tests/test_care.py::test_gives_up_only_the_slots_he_needs",
   "tests/test_care.py::test_problem_found_on_the_way_gets_its_own_item",
@@ -12,9 +12,9 @@
   "tests/test_work_manager.py::test_outage_card_closes_when_nothing_had_to_change"
  ],
  "exit": 1,
- "wall_s": 58.3,
+ "wall_s": 59.3,
  "again": {
-  "tail": "9 failed in 3.85s",
+  "tail": "9 failed in 4.45s",
   "failed": [
    "tests/test_care.py::test_gives_up_only_the_slots_he_needs",
    "tests/test_care.py::test_problem_found_on_the_way_gets_its_own_item",
@@ -27,7 +27,7 @@
    "tests/test_work_manager.py::test_outage_card_closes_when_nothing_had_to_change"
   ],
   "exit": 1,
-  "wall_s": 5.0
+  "wall_s": 6.1
  },
  "caught": true
 }

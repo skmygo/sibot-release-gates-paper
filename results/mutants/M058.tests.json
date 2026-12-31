@@ -1,5 +1,5 @@
 {
- "tail": "218 failed, 1840 passed in 49.03s",
+ "tail": "218 failed, 1840 passed in 48.28s",
  "failed": [
   "tests/test_brief.py::test_done_rows_are_requests_with_their_outcome",
   "tests/test_brief.py::test_old_ask_is_pinned_every_three_days",
@@ -221,6 +221,6 @@
   "tests/test_work_tools.py::test_work_steer_reaches_next_brief"
  ],
  "exit": 1,
- "wall_s": 50.4,
+ "wall_s": 49.7,
  "caught": true
 }

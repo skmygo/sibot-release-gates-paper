@@ -1,17 +1,17 @@
 {
- "tail": "1 failed, 2057 passed in 60.67s (0:01:00)",
+ "tail": "1 failed, 2057 passed in 58.67s",
  "failed": [
   "tests/test_fleet.py::test_slots_cap"
  ],
  "exit": 1,
- "wall_s": 61.8,
+ "wall_s": 60.1,
  "again": {
-  "tail": "1 failed in 3.34s",
+  "tail": "1 failed in 3.53s",
   "failed": [
    "tests/test_fleet.py::test_slots_cap"
   ],
   "exit": 1,
-  "wall_s": 4.4
+  "wall_s": 4.9
  },
  "caught": true
 }

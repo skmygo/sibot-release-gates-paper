@@ -1,5 +1,5 @@
 {
- "tail": "5 failed, 2053 passed in 65.92s (0:01:05)",
+ "tail": "5 failed, 2053 passed in 50.50s",
  "failed": [
   "tests/test_uploads.py::test_chat_attachment_rules",
   "tests/test_uploads.py::test_chat_with_attachments",
@@ -8,9 +8,9 @@
   "tests/test_uploads.py::test_download_of_vanished_file_is_404[True]"
  ],
  "exit": 1,
- "wall_s": 67.0,
+ "wall_s": 51.7,
  "again": {
-  "tail": "5 failed in 3.85s",
+  "tail": "5 failed in 2.97s",
   "failed": [
    "tests/test_uploads.py::test_chat_attachment_rules",
    "tests/test_uploads.py::test_chat_with_attachments",
@@ -19,7 +19,7 @@
    "tests/test_uploads.py::test_download_of_vanished_file_is_404[True]"
   ],
   "exit": 1,
-  "wall_s": 5.0
+  "wall_s": 4.1
  },
  "caught": true
 }

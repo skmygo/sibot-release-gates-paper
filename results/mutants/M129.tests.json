@@ -1,5 +1,5 @@
 {
- "tail": "7 failed, 2051 passed in 60.38s (0:01:00)",
+ "tail": "7 failed, 2051 passed in 52.17s",
  "failed": [
   "tests/test_worker_script.py::test_checkout_with_origin_is_never_touched",
   "tests/test_worker_script.py::test_combined_deploy_reverts_every_merge",
@@ -10,9 +10,9 @@
   "tests/test_worker_script.py::test_two_deploys_of_one_repo_never_overlap"
  ],
  "exit": 1,
- "wall_s": 61.7,
+ "wall_s": 53.4,
  "again": {
-  "tail": "7 failed in 3.82s",
+  "tail": "7 failed in 3.23s",
   "failed": [
    "tests/test_worker_script.py::test_checkout_with_origin_is_never_touched",
    "tests/test_worker_script.py::test_combined_deploy_reverts_every_merge",
@@ -23,7 +23,7 @@
    "tests/test_worker_script.py::test_two_deploys_of_one_repo_never_overlap"
   ],
   "exit": 1,
-  "wall_s": 4.9
+  "wall_s": 4.4
  },
  "caught": true
 }

@@ -1,17 +1,17 @@
 {
- "tail": "1 failed, 2057 passed in 58.26s",
+ "tail": "1 failed, 2057 passed in 56.36s",
  "failed": [
   "tests/test_work_scheduler.py::test_repo_lock_overlap_vs_disjoint"
  ],
  "exit": 1,
- "wall_s": 59.2,
+ "wall_s": 57.6,
  "again": {
-  "tail": "1 failed in 3.52s",
+  "tail": "1 failed in 3.58s",
   "failed": [
    "tests/test_work_scheduler.py::test_repo_lock_overlap_vs_disjoint"
   ],
   "exit": 1,
-  "wall_s": 4.7
+  "wall_s": 5.1
  },
  "caught": true
 }

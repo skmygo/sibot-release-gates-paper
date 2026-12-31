@@ -1,5 +1,5 @@
 {
- "tail": "267 failed, 1791 passed in 62.54s (0:01:02)",
+ "tail": "267 failed, 1791 passed in 56.27s",
  "failed": [
   "tests/test_brief.py::test_done_rows_are_requests_with_their_outcome",
   "tests/test_care.py::test_does_not_use_shared_machines",
@@ -270,6 +270,6 @@
   "tests/test_work_tools.py::test_work_steer_reaches_next_brief"
  ],
  "exit": 1,
- "wall_s": 64.0,
+ "wall_s": 58.4,
  "caught": true
 }

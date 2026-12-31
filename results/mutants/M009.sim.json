@@ -3,7 +3,7 @@
  "runs": 1,
  "spent": {
   "table+gate": 5.7,
-  "no fault": 0.5
+  "no fault": 0.3
  },
  "by": "no fault",
  "detail": {
@@ -16,5 +16,5 @@
   "item": 1,
   "state": "queued"
  },
- "wall_s": 6.1
+ "wall_s": 6.0
 }

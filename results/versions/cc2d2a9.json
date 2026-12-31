@@ -874,7 +874,7 @@
    "read_only_cases": 960,
    "read_only_reached_release": 0,
    "read_only_examples": [],
-   "wall_s": 82.6
+   "wall_s": 82.0
   }
  },
  "explore": {
@@ -882,8 +882,8 @@
    "systematic": 11560,
    "random": 2000
   },
-  "wall_s": 85.4,
-  "cpu_s": 1480.1,
+  "wall_s": 84.5,
+  "cpu_s": 1963.2,
   "by_rule": {
    "R1-merge": 85,
    "R2-answer": 112,
@@ -45344,5 +45344,5 @@
   "found": [],
   "violations": 0
  },
- "wall_s": 171.3
+ "wall_s": 170.6
 }

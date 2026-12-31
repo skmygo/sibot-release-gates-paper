@@ -1,5 +1,5 @@
 {
- "tail": "7 failed, 2051 passed in 60.37s (0:01:00)",
+ "tail": "7 failed, 2051 passed in 54.96s",
  "failed": [
   "tests/test_work_machine.py::test_run_illegal_edges_raise[claimed-lease_expired]",
   "tests/test_work_machine.py::test_run_illegal_edges_raise[interrupted-beat]",
@@ -10,9 +10,9 @@
   "tests/test_work_machine.py::test_terminal_states_have_no_exit"
  ],
  "exit": 1,
- "wall_s": 61.7,
+ "wall_s": 57.2,
  "again": {
-  "tail": "7 failed in 1.67s",
+  "tail": "7 failed in 1.96s",
   "failed": [
    "tests/test_work_machine.py::test_run_illegal_edges_raise[claimed-lease_expired]",
    "tests/test_work_machine.py::test_run_illegal_edges_raise[interrupted-beat]",
@@ -23,7 +23,7 @@
    "tests/test_work_machine.py::test_terminal_states_have_no_exit"
   ],
   "exit": 1,
-  "wall_s": 2.9
+  "wall_s": 3.4
  },
  "caught": true
 }

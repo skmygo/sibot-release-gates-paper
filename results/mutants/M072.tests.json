@@ -1,5 +1,5 @@
 {
- "tail": "13 failed, 2045 passed in 63.81s (0:01:03)",
+ "tail": "13 failed, 2045 passed in 61.07s (0:01:01)",
  "failed": [
   "tests/test_proactive.py::test_ask_comes_only_from_ledger",
   "tests/test_proactive.py::test_one_summary_per_root",
@@ -16,9 +16,9 @@
   "tests/test_work_manager.py::test_one_summary_card_per_root"
  ],
  "exit": 1,
- "wall_s": 64.8,
+ "wall_s": 62.7,
  "again": {
-  "tail": "13 failed in 10.06s",
+  "tail": "13 failed in 10.92s",
   "failed": [
    "tests/test_proactive.py::test_ask_comes_only_from_ledger",
    "tests/test_proactive.py::test_one_summary_per_root",
@@ -35,7 +35,7 @@
    "tests/test_work_manager.py::test_one_summary_card_per_root"
   ],
   "exit": 1,
-  "wall_s": 10.8
+  "wall_s": 12.4
  },
  "caught": true
 }

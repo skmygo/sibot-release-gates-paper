@@ -2,8 +2,8 @@
  "caught": true,
  "runs": 2,
  "spent": {
-  "table+gate": 5.7,
-  "no fault": 0.4
+  "table+gate": 5.8,
+  "no fault": 0.5
  },
  "by": "no fault",
  "detail": {
@@ -16,5 +16,5 @@
   "item": 1,
   "state": "cancelled"
  },
- "wall_s": 6.1
+ "wall_s": 6.3
 }

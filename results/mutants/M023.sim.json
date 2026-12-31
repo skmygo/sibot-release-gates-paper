@@ -2,7 +2,7 @@
  "caught": true,
  "runs": 0,
  "spent": {
-  "gate": 7.3
+  "gate": 6.5
  },
  "by": "gate",
  "detail": {
@@ -20,5 +20,5 @@
    "kind": "change"
   }
  },
- "wall_s": 7.3
+ "wall_s": 6.5
 }

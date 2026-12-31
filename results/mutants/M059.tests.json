@@ -1,5 +1,5 @@
 {
- "tail": "16 failed, 2042 passed in 61.00s (0:01:01)",
+ "tail": "16 failed, 2042 passed in 56.65s",
  "failed": [
   "tests/test_ledger.py::test_answer_only_once",
   "tests/test_ledger.py::test_ask_dedupe",
@@ -19,9 +19,9 @@
   "tests/test_work_tools.py::test_work_answer_closes_ask"
  ],
  "exit": 1,
- "wall_s": 62.3,
+ "wall_s": 58.0,
  "again": {
-  "tail": "16 failed in 7.41s",
+  "tail": "16 failed in 8.35s",
   "failed": [
    "tests/test_ledger.py::test_answer_only_once",
    "tests/test_ledger.py::test_ask_dedupe",
@@ -41,7 +41,7 @@
    "tests/test_work_tools.py::test_work_answer_closes_ask"
   ],
   "exit": 1,
-  "wall_s": 8.6
+  "wall_s": 9.6
  },
  "caught": true
 }

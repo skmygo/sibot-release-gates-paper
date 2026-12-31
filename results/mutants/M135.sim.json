@@ -2,14 +2,14 @@
  "caught": true,
  "runs": 14,
  "spent": {
-  "table+gate": 3.6,
-  "no fault": 1.1,
-  "intake": 11.8
+  "table+gate": 5.4,
+  "no fault": 1.2,
+  "intake": 12.9
  },
  "by": "intake",
  "detail": {
   "rule": "crash",
   "detail": "TimeoutError"
  },
- "wall_s": 16.5
+ "wall_s": 19.5
 }

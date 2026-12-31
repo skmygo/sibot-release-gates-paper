@@ -1,17 +1,17 @@
 {
- "tail": "1 failed, 2057 passed in 61.74s (0:01:01)",
+ "tail": "1 failed, 2057 passed in 57.66s",
  "failed": [
   "tests/test_work_store.py::test_transition_writes_trail_and_event_atomically"
  ],
  "exit": 1,
- "wall_s": 63.1,
+ "wall_s": 59.3,
  "again": {
-  "tail": "1 failed in 2.34s",
+  "tail": "1 failed in 2.68s",
   "failed": [
    "tests/test_work_store.py::test_transition_writes_trail_and_event_atomically"
   ],
   "exit": 1,
-  "wall_s": 3.6
+  "wall_s": 4.0
  },
  "caught": true
 }

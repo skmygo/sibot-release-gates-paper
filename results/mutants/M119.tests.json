@@ -1,7 +1,7 @@
 {
- "tail": "2058 passed in 61.99s (0:01:01)",
+ "tail": "2058 passed in 57.02s",
  "failed": [],
  "exit": 0,
- "wall_s": 63.3,
+ "wall_s": 58.5,
  "caught": false
 }

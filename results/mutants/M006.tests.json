@@ -1,5 +1,5 @@
 {
- "tail": "6 failed, 2052 passed in 57.37s",
+ "tail": "6 failed, 2052 passed in 57.17s",
  "failed": [
   "tests/test_work_machine.py::test_item_illegal_edges_raise[needs_you-shipped]",
   "tests/test_work_machine.py::test_item_illegal_edges_raise[planned-claimed]",
@@ -9,9 +9,9 @@
   "tests/test_work_machine.py::test_terminal_states_have_no_exit"
  ],
  "exit": 1,
- "wall_s": 58.5,
+ "wall_s": 58.4,
  "again": {
-  "tail": "6 failed in 2.37s",
+  "tail": "6 failed in 2.56s",
   "failed": [
    "tests/test_work_machine.py::test_item_illegal_edges_raise[needs_you-shipped]",
    "tests/test_work_machine.py::test_item_illegal_edges_raise[planned-claimed]",
@@ -21,7 +21,7 @@
    "tests/test_work_machine.py::test_terminal_states_have_no_exit"
   ],
   "exit": 1,
-  "wall_s": 3.5
+  "wall_s": 4.0
  },
  "caught": true
 }

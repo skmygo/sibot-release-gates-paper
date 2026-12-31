@@ -1,17 +1,17 @@
 {
- "tail": "1 failed, 2057 passed in 58.13s",
+ "tail": "1 failed, 2057 passed in 56.79s",
  "failed": [
   "tests/test_fleet.py::test_report_ended_maps_to_run_state[body8-failed-blocked]"
  ],
  "exit": 1,
- "wall_s": 58.9,
+ "wall_s": 58.1,
  "again": {
-  "tail": "1 failed in 3.16s",
+  "tail": "1 failed in 2.96s",
   "failed": [
    "tests/test_fleet.py::test_report_ended_maps_to_run_state[body8-failed-blocked]"
   ],
   "exit": 1,
-  "wall_s": 4.3
+  "wall_s": 4.1
  },
  "caught": true
 }

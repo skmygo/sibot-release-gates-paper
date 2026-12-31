@@ -1,5 +1,5 @@
 {
- "tail": "6 failed, 2052 passed in 60.13s (0:01:00)",
+ "tail": "6 failed, 2052 passed in 57.26s",
  "failed": [
   "tests/test_work_manager.py::test_happy_path[ask]",
   "tests/test_work_manager.py::test_happy_path[change]",
@@ -9,9 +9,9 @@
   "tests/test_work_scheduler.py::test_session_waits_for_its_machine_but_not_forever"
  ],
  "exit": 1,
- "wall_s": 61.1,
+ "wall_s": 58.6,
  "again": {
-  "tail": "6 failed in 3.77s",
+  "tail": "6 failed in 3.26s",
   "failed": [
    "tests/test_work_manager.py::test_happy_path[ask]",
    "tests/test_work_manager.py::test_happy_path[change]",
@@ -21,7 +21,7 @@
    "tests/test_work_scheduler.py::test_session_waits_for_its_machine_but_not_forever"
   ],
   "exit": 1,
-  "wall_s": 4.9
+  "wall_s": 4.5
  },
  "caught": true
 }

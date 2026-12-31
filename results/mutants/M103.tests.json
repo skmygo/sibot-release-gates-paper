@@ -1,17 +1,18 @@
 {
- "tail": "1 failed, 2057 passed in 56.16s",
+ "tail": "2 failed, 2056 passed in 57.33s",
  "failed": [
-  "tests/test_report.py::test_plan_deps_unknown_or_cyclic"
+  "tests/test_report.py::test_plan_deps_unknown_or_cyclic",
+  "tests/test_weekly_quota.py::test_looking_asks_one_machine_at_most_once_a_minute"
  ],
  "exit": 1,
- "wall_s": 57.2,
+ "wall_s": 58.7,
  "again": {
-  "tail": "1 failed in 1.95s",
+  "tail": "1 failed, 1 passed in 2.93s",
   "failed": [
    "tests/test_report.py::test_plan_deps_unknown_or_cyclic"
   ],
   "exit": 1,
-  "wall_s": 2.9
+  "wall_s": 4.1
  },
  "caught": true
 }

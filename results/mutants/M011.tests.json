@@ -1,5 +1,5 @@
 {
- "tail": "64 failed, 1994 passed in 60.45s (0:01:00)",
+ "tail": "64 failed, 1994 passed in 56.03s",
  "failed": [
   "tests/test_care.py::test_follow_ups_are_bounded[too_many]",
   "tests/test_care.py::test_gives_up_only_the_slots_he_needs",
@@ -67,6 +67,6 @@
   "tests/test_work_tools.py::test_pass_notes_reach_summary_status_and_card"
  ],
  "exit": 1,
- "wall_s": 61.8,
+ "wall_s": 57.5,
  "caught": true
 }

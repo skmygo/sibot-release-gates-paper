@@ -1,12 +1,12 @@
 {
- "tail": "1 failed, 2057 passed in 57.36s",
+ "tail": "1 failed, 2057 passed in 57.11s",
  "failed": [
   "tests/test_work_manager.py::test_machine_that_comes_back_still_gets_to_report"
  ],
  "exit": 1,
- "wall_s": 58.4,
+ "wall_s": 58.9,
  "again": {
-  "tail": "1 failed in 3.51s",
+  "tail": "1 failed in 3.28s",
   "failed": [
    "tests/test_work_manager.py::test_machine_that_comes_back_still_gets_to_report"
   ],

@@ -4,10 +4,10 @@
  "spent": {
   "table+gate": 5.7,
   "no fault": 1.2,
-  "intake": 4.5,
-  "program": 263.5,
-  "random": 214.7,
-  "systematic": 605.9
+  "intake": 6.4,
+  "program": 236.5,
+  "random": 213.2,
+  "systematic": 611.9
  },
- "wall_s": 1095.5
+ "wall_s": 1074.9
 }
