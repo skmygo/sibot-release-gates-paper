@@ -144,8 +144,8 @@ P=$(mktemp -d "$V/pages.XXXX"); pdftoppm -r 80 -png "$V/rebuilt.pdf" "$P/p"; ls 
 打開印出來那個資料夾的 PNG。對的樣子：
 
 - 目前 19 頁，`references: ok`（沒有對不到的引用）。
-- 第 1 頁：標題 “When a Personal Agent Rewrites Itself: What Tests, Simulation, and Lean Each Catch in Its Release Rules”，下面是摘要。
-- 第 2 頁上方：Figure 1，從 request 到 report 的方塊流程圖，箭頭都有接上。
+- 第 1 頁：標題 “When a Personal Agent Rewrites Itself: What Tests, Simulation, and Lean Each Catch in Its Release Rules”，下面依序是兩位作者（Claude 標明不是人類作者、Hsiao Kuan Lee 標明 Corresponding Human）、日期、摘要，頁尾註明 CC BY 4.0。
+- 第 3 頁上方：Figure 1，從 request 到 report 的方塊流程圖，箭頭都有接上。
 - 第 5～8 頁：Table 2～6 有數字、沒有超出頁邊。第 17～18 頁：附錄 A 列出 D01～D29。
 
 ### 2. GitHub 上的文件頁
