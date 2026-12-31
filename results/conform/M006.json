@@ -1,0 +1,13 @@
+{
+ "subject": "M006",
+ "table": {
+  "ok": false,
+  "why": "Table.lean:21:38: error(lean.unknownIdentifier): Unknown constant `Gate.Table.St.None`\n\nNote: Inferred this name from the expected resulting type of `.None`:\n  St\nTable.lean:22:37: error(lean.unknownIdentifier): Unknown constant `Gate.Table.St.None`\n\nNote: Inferred this name from the expected result"
+ },
+ "traces": {
+  "traces": 814,
+  "steps": 41208,
+  "rejected": 0,
+  "where": []
+ }
+}

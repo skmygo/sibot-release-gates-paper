@@ -1,0 +1,30 @@
+{
+ "caught": true,
+ "runs": 14,
+ "spent": {
+  "table+gate": 5.7,
+  "no fault": 1.4,
+  "intake": 5.8,
+  "program": 42.3
+ },
+ "by": "program",
+ "detail": {
+  "rule": "R1-state",
+  "t": 125.4,
+  "item": 1,
+  "state": "shipping",
+  "old": "verifying",
+  "shape": [
+   "verifier",
+   "script",
+   "PASS_NOTES",
+   "partial",
+   "unran",
+   "done",
+   "typed"
+  ],
+  "why": "verdict PASS_NOTES, outcome partial, checks unran",
+  "answers": []
+ },
+ "wall_s": 55.3
+}

@@ -1,0 +1,24 @@
+{
+ "caught": true,
+ "runs": 0,
+ "spent": {
+  "gate": 6.5
+ },
+ "by": "gate",
+ "detail": {
+  "rule": "R1-state",
+  "edge": "done-deploy->shipping",
+  "why": "PASS contradicts its own report",
+  "cases": 144,
+  "example": {
+   "run_state": "succeeded",
+   "verdict": "PASS",
+   "outcome": "done",
+   "checks": "unran",
+   "where": "after_last_owner",
+   "override": null,
+   "kind": "change"
+  }
+ },
+ "wall_s": 6.5
+}

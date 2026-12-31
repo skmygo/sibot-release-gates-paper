@@ -1,0 +1,41 @@
+{
+ "tail": "13 failed, 2045 passed in 61.07s (0:01:01)",
+ "failed": [
+  "tests/test_proactive.py::test_ask_comes_only_from_ledger",
+  "tests/test_proactive.py::test_one_summary_per_root",
+  "tests/test_proactive.py::test_summaries_merge_in_one_turn",
+  "tests/test_proactive.py::test_summary_survives_restart_or_failed_turn[failed_turn]",
+  "tests/test_proactive.py::test_summary_survives_restart_or_failed_turn[restart]",
+  "tests/test_proactive.py::test_summary_waits_until_allowed[full]",
+  "tests/test_proactive.py::test_summary_waits_until_allowed[quiet]",
+  "tests/test_proactive.py::test_summary_waits_until_allowed[replying]",
+  "tests/test_turns.py::test_killed_summary_turn_is_told_again[hard]",
+  "tests/test_turns.py::test_killed_summary_turn_is_told_again[shutdown]",
+  "tests/test_turns.py::test_killed_summary_turn_is_told_again[spoke]",
+  "tests/test_turns.py::test_summary_cut_by_shutdown_is_marked",
+  "tests/test_work_manager.py::test_one_summary_card_per_root"
+ ],
+ "exit": 1,
+ "wall_s": 62.7,
+ "again": {
+  "tail": "13 failed in 10.92s",
+  "failed": [
+   "tests/test_proactive.py::test_ask_comes_only_from_ledger",
+   "tests/test_proactive.py::test_one_summary_per_root",
+   "tests/test_proactive.py::test_summaries_merge_in_one_turn",
+   "tests/test_proactive.py::test_summary_survives_restart_or_failed_turn[failed_turn]",
+   "tests/test_proactive.py::test_summary_survives_restart_or_failed_turn[restart]",
+   "tests/test_proactive.py::test_summary_waits_until_allowed[full]",
+   "tests/test_proactive.py::test_summary_waits_until_allowed[quiet]",
+   "tests/test_proactive.py::test_summary_waits_until_allowed[replying]",
+   "tests/test_turns.py::test_killed_summary_turn_is_told_again[hard]",
+   "tests/test_turns.py::test_killed_summary_turn_is_told_again[shutdown]",
+   "tests/test_turns.py::test_killed_summary_turn_is_told_again[spoke]",
+   "tests/test_turns.py::test_summary_cut_by_shutdown_is_marked",
+   "tests/test_work_manager.py::test_one_summary_card_per_root"
+  ],
+  "exit": 1,
+  "wall_s": 12.4
+ },
+ "caught": true
+}

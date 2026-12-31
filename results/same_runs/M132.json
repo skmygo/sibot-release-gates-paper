@@ -1,0 +1,10 @@
+{
+ "subject": "M132",
+ "traces": 6014,
+ "single": 5014,
+ "random": 1000,
+ "steps": 255160,
+ "rejected": 0,
+ "refused": {},
+ "two_open_runs": []
+}

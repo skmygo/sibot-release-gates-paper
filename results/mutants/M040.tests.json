@@ -1,0 +1,25 @@
+{
+ "tail": "5 failed, 2053 passed in 53.95s",
+ "failed": [
+  "tests/test_care.py::test_his_work_goes_first",
+  "tests/test_work_handoff.py::test_same_state_twice_changes_the_person_not_the_machine[progress]",
+  "tests/test_work_manager.py::test_interrupt_continues_the_same_session[beat_stale]",
+  "tests/test_work_manager.py::test_interrupt_continues_the_same_session[budget]",
+  "tests/test_work_manager.py::test_interrupt_continues_the_same_session[memory]"
+ ],
+ "exit": 1,
+ "wall_s": 55.3,
+ "again": {
+  "tail": "5 failed in 3.04s",
+  "failed": [
+   "tests/test_care.py::test_his_work_goes_first",
+   "tests/test_work_handoff.py::test_same_state_twice_changes_the_person_not_the_machine[progress]",
+   "tests/test_work_manager.py::test_interrupt_continues_the_same_session[beat_stale]",
+   "tests/test_work_manager.py::test_interrupt_continues_the_same_session[budget]",
+   "tests/test_work_manager.py::test_interrupt_continues_the_same_session[memory]"
+  ],
+  "exit": 1,
+  "wall_s": 4.3
+ },
+ "caught": true
+}

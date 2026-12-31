@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 58.44s",
+ "failed": [
+  "tests/test_work_scheduler.py::test_service_host_required_for_ops"
+ ],
+ "exit": 1,
+ "wall_s": 60.0,
+ "again": {
+  "tail": "1 failed in 2.80s",
+  "failed": [
+   "tests/test_work_scheduler.py::test_service_host_required_for_ops"
+  ],
+  "exit": 1,
+  "wall_s": 4.0
+ },
+ "caught": true
+}

@@ -1,0 +1,33 @@
+{
+ "tail": "9 failed, 2049 passed in 58.08s",
+ "failed": [
+  "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-before-owner-changed-again]",
+  "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-of-older-attempt]",
+  "tests/test_work_store.py::test_change_cannot_skip_verification[needs_you-passed]",
+  "tests/test_work_store.py::test_change_cannot_skip_verification[ops-needs_you-passed]",
+  "tests/test_work_store.py::test_change_cannot_skip_verification[override-not-by-you]",
+  "tests/test_work_store.py::test_change_cannot_skip_verification[owner-reports-PASS-itself]",
+  "tests/test_work_store.py::test_change_cannot_skip_verification[verdict-column-set-by-hand]",
+  "tests/test_work_store.py::test_change_cannot_skip_verification[verifier-FAIL]",
+  "tests/test_work_store.py::test_change_cannot_skip_verification[verifying-without-verifier-run]"
+ ],
+ "exit": 1,
+ "wall_s": 59.4,
+ "again": {
+  "tail": "9 failed in 2.91s",
+  "failed": [
+   "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-before-owner-changed-again]",
+   "tests/test_work_store.py::test_change_cannot_skip_verification[PASS-of-older-attempt]",
+   "tests/test_work_store.py::test_change_cannot_skip_verification[needs_you-passed]",
+   "tests/test_work_store.py::test_change_cannot_skip_verification[ops-needs_you-passed]",
+   "tests/test_work_store.py::test_change_cannot_skip_verification[override-not-by-you]",
+   "tests/test_work_store.py::test_change_cannot_skip_verification[owner-reports-PASS-itself]",
+   "tests/test_work_store.py::test_change_cannot_skip_verification[verdict-column-set-by-hand]",
+   "tests/test_work_store.py::test_change_cannot_skip_verification[verifier-FAIL]",
+   "tests/test_work_store.py::test_change_cannot_skip_verification[verifying-without-verifier-run]"
+  ],
+  "exit": 1,
+  "wall_s": 4.4
+ },
+ "caught": true
+}

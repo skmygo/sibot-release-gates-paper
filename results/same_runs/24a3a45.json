@@ -1,0 +1,25 @@
+{
+ "subject": "24a3a45",
+ "traces": 13560,
+ "single": 11560,
+ "random": 2000,
+ "steps": 555674,
+ "rejected": 8,
+ "refused": {
+  "look": [
+   "seed-194",
+   "seed-227",
+   "seed-409",
+   "seed-991",
+   "seed-1048",
+   "seed-1071",
+   "seed-1198"
+  ],
+  "settle run": [
+   "seed-41"
+  ]
+ },
+ "two_open_runs": [
+  "seed-41"
+ ]
+}

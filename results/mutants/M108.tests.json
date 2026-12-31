@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 58.17s",
+ "failed": [
+  "tests/test_work_manager.py::test_core_merge_waits_for_a_worker_that_can_guard"
+ ],
+ "exit": 1,
+ "wall_s": 59.6,
+ "again": {
+  "tail": "1 failed in 3.33s",
+  "failed": [
+   "tests/test_work_manager.py::test_core_merge_waits_for_a_worker_that_can_guard"
+  ],
+  "exit": 1,
+  "wall_s": 4.6
+ },
+ "caught": true
+}

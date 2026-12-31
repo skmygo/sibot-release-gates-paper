@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 59.63s",
+ "failed": [
+  "tests/test_work_store.py::test_expect_mismatch_is_noop"
+ ],
+ "exit": 1,
+ "wall_s": 61.6,
+ "again": {
+  "tail": "1 failed in 2.98s",
+  "failed": [
+   "tests/test_work_store.py::test_expect_mismatch_is_noop"
+  ],
+  "exit": 1,
+  "wall_s": 4.3
+ },
+ "caught": true
+}

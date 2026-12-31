@@ -1,0 +1,21 @@
+{
+ "tail": "3 failed, 2055 passed in 46.54s",
+ "failed": [
+  "tests/test_turns.py::test_concurrent_same_client_id_joins_first_turn[existing]",
+  "tests/test_turns.py::test_concurrent_same_client_id_joins_first_turn[new]",
+  "tests/test_turns.py::test_same_client_id_runs_once"
+ ],
+ "exit": 1,
+ "wall_s": 47.7,
+ "again": {
+  "tail": "3 failed in 3.01s",
+  "failed": [
+   "tests/test_turns.py::test_concurrent_same_client_id_joins_first_turn[existing]",
+   "tests/test_turns.py::test_concurrent_same_client_id_joins_first_turn[new]",
+   "tests/test_turns.py::test_same_client_id_runs_once"
+  ],
+  "exit": 1,
+  "wall_s": 4.1
+ },
+ "caught": true
+}

@@ -1,0 +1,11 @@
+name = "gate"
+defaultTargets = ["Gate", "conform"]
+
+[[lean_lib]]
+name = "Gate"
+srcDir = "lean"
+
+[[lean_exe]]
+name = "conform"
+srcDir = "lean"
+root = "Conform"

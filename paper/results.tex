@@ -1,0 +1,224 @@
+\section{Results: past defects}\label{sec:history}
+
+\begin{table}[t]
+\centering\small
+\caption{Past defects caught before their fix.  Tests: the complete suite of the version with the defect.  Either: enumeration or simulation.
+Lean: the definition of \S\ref{sec:criterion} on the fixed sample of \ConfTraces{} recorded runs; Lean, added: on the runs that the simulation judged (\S\ref{sec:lean}).}\label{tab:history}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Rule & Defects & Tests & Enumeration & Simulation & Either & Lean & Lean, added \\
+\midrule
+\tablerows{generated/history}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:history} gives the counts and Appendix~\ref{app:history} the single defects.
+
+\paragraph{Tests.}  On none of the versions with a defect did the project's own suite fail.  This was expected (\S\ref{sec:limits}): a
+defect the suite notices is not committed.  The tests that came with each fix fail on the old code in all cases (in one the test file cannot even be
+loaded there, in another the failure crashes the test runner), so the defects are real and could have been tested for; nobody had thought of them.
+
+\paragraph{Enumeration and simulation.}  They caught \HistEither{} of \HistDefects{}: \HistEnum{} by enumeration, \HistSim{} by simulation.
+Of the five defects the user named in advance they caught only \HistGivenCaught{}, the message that was accepted twice.  Two of the simulation's
+catches need no fault at all, only a bad change: the old version answered the health check and the broken release was reported as done
+(D14), and after a joint release was rolled back one item still said done (D13).  Others need one fault at the right place.  For D20 many
+different single faults in the simplest scenario are enough; each leaves a run that no machine will ever be offered again.
+
+\paragraph{What was missed, and why.}  Table~\ref{tab:missed} sorts the \HistMissed{} misses.  Two groups deserve a word.  In
+\HistMissJudge{} cases the simulator \emph{ran into} the defect and the check of the rules said nothing.  In D10 a merged change was never released
+in a run without any fault, but the check asked the item itself whether a release was promised, and that version had stored the answer
+``merge only''.  In D18 a finished report was thrown away and the work was done a second time; the item still finished, and no rule counts
+wasted work.  In D29 a second run was started for an item whose report had just been stored; nothing went wrong outside, so again no rule spoke, although the Lean
+model does object (\S\ref{sec:lean}).  Better exploration would not have helped there.  In \HistMissScenario{} further cases no scenario contained the situation, such as a user who
+types an objection to the question whether to merge (D03).  We did not add scenarios or checks for the missed defects afterwards, because that would
+measure our hindsight.  Fault placement and random interleaving were the smaller problem: \HistMissNotHit{} misses are due to sampling.
+
+\begin{table}[t]
+\centering\small
+\caption{Why enumeration and simulation missed a past defect.}\label{tab:missed}
+\begin{tabular}{@{}p{0.52\linewidth} p{0.34\linewidth} r@{}}
+\toprule
+Reason & Defects & Number \\
+\midrule
+\tablerows{generated/history_missed}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results: loosened versions}\label{sec:loosened}
+
+\begin{table}[t]
+\centering\small
+\caption{Loosened versions stopped by each method.  Sim.: enumeration and simulation together.}\label{tab:loosened}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Part of the code & Drawn & Tests & Sim. & Both & Only tests & Only sim. & Neither & Lean \\
+\midrule
+\tablerows{generated/loosened}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:loosened} compares the methods on \MutSample{} loosened versions, and here the tests have no handicap.  The project's tests stopped
+\MutTests{} (\MutTestsPct{}), enumeration and simulation \MutSim{} (\MutSimPct{}).  \MutBoth{} versions were stopped by both, \MutOnlyTests{} only by the tests
+and \MutOnlySim{} only by enumeration or simulation.  For this kind of damage the ordinary test suite is clearly the stronger instrument.
+
+\paragraph{What only enumeration or simulation stopped.}
+In one, a report that says ``passed with notes'' while one of its own checks was not run is
+accepted; enumerating all report shapes finds the contradiction that no test had tried.  In another, the periodic pass no longer looks at items that are being
+released; a worker that dies at the wrong moment then leaves the item there for ever.  In the third, the health check no longer waits
+between its attempts, and a good change to the dispatcher itself is rolled back because the restarted service was not up yet.
+
+\paragraph{What only the tests stopped.}
+Three groups account for most of them.  Some are about things the simulator leaves out: machines that go
+offline, connections dropped while a job is handed out, sign-in reminders, programs of different versions.  Some are about behaviour the rules do not
+mention, such as the number of jobs per machine or the size of a plan.  And some are guards in the storage layer that no caller
+runs into, so that only a test calling the layer directly notices.
+
+\paragraph{What nothing stopped.}  \MutNeither{} versions passed everything.  We read each of them (Table~\ref{tab:survivors}).  Most do not loosen a rule at
+all: the removed condition is implied by another one, or the change concerns wording or timing.  \MutUnsim{} touch parts
+that the simulator leaves out, so for them the question stays open.  For the rest we found no way to break a rule.  This classification is a judgement made by reading, unlike the other numbers of this section.
+
+\begin{table}[t]
+\centering\small
+\caption{The versions that neither the tests nor enumeration and simulation stopped, classified by reading.}\label{tab:survivors}
+\begin{tabular}{@{}p{0.80\linewidth} r@{}}
+\toprule
+Effect of the modification & Number \\
+\midrule
+\tablerows{generated/loosened_missed}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cost.}  Measured on a busy shared machine, the full suite takes about \TestsMedian{} seconds with four processes.  A loosened version that enumeration or simulation stops is stopped after
+\SimCaughtMedian{} seconds (median) with one process; a clean one uses the whole budget, about \SimCleanMedian{} seconds.  These are the only
+numbers in this paper that change from one repetition to the next.
+
+\section{Results: the newest version}\label{sec:newest}
+
+\paragraph{Rule 1 held in every case.}  The transition table allows \TabAllowed{} of its \TabCells{} cells; none of them takes a \emph{change} or \emph{ops}
+item without a verification to \emph{shipping} or \emph{done}.  All \ProgCases{} whole-program cases kept R1.  The storage layer taken alone is
+weaker: \GateBad{} of \GateCases{} report shapes that contradict themselves would be accepted there, and only the layer above
+refuses them.  This is a missing second line of defence, not a reachable violation.
+
+\paragraph{Can a read-only item reach a release?}  In the table, yes: nothing there distinguishes \emph{ask} from the other kinds, and a path
+from \emph{queued} to \emph{shipping} exists.  In the program, no: \AskShapes{} combinations of delivery setting, report, stray pull request, ending
+and user answer led to \AskReached{} merges or releases.  The flow of the work loop stops them, not the table.
+
+\paragraph{Rules 2 and 3 have seven holes.}  \SimSingle{} single-fault runs and \SimRandom{} random runs broke R2 \NewTwice{} times and R3 \NewMerged{}
+times (R3-merged) and \NewStall{} times (R3-stall).  Reading the traces reduced them to six causes, H1--H5 and H7 in Table~\ref{tab:holes};
+H6 came from the Lean work (\S\ref{sec:lean}).  Each has a fixed minimal run, and none shows in its control run: the same scenario without the
+fault or, for H7, with a version to look for.  All of the project's \SysTests{} tests pass on this version.  We reported the holes to the
+owner and changed nothing.
+
+We first took the H7 runs for H1.  The mistake surfaced when a loosened version was ``caught'' by a run without any fault, and the unmodified
+version turned out to do the same under a different schedule.  Catches of this kind were withdrawn (\code{docs/simulation.md}).  Violations grouped by eye should be checked against the faults that were really injected.
+
+\begin{table}[t]
+\centering\small
+\caption{Open holes in the newest version.  ``Status-only'' means that the health check returns a status code but not the running version.}\label{tab:holes}
+\begin{tabular}{@{}l l p{0.42\linewidth} p{0.34\linewidth}@{}}
+\toprule
+ & Rule & When & What happens \\
+\midrule
+H1 & R2 & Status-only repository; the worker dies after the release, before its report & the same commit is released again \\
+H2 & R3 & Status-only repository; the release command fails, the old version still answers & the item says done; the change is not live \\
+H3 & R3 & A bad release was rolled back; the worker dies before its report & the running version ``contains'' the merge, so the item says done \\
+H4 & R2 & The worker dies, the release command it started goes on & the next worker releases again, both at once \\
+H5 & R3 & The dispatcher releases itself, the new version does not start, and the watching worker dies or its revert fails & nobody rolls back and nobody can tell the user \\
+H6 & R2 & As H1 but with a version to compare; the one look at the site gets no answer & read as ``not there'': the same commit is released again \\
+H7 & R2 & Status-only repository; a bad change is rolled back while a second change waits for its release & the rollback releases both; the second change then releases the same commit again \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+H7 needs no fault at all, and H2 only a failing command.  H1, H3, H4 and H6 share one pattern: after losing the worker, the next one decides
+from a single observation of the site, and ``no evidence that it happened'' is treated as ``it did not happen''.
+
+\section{Results: does Lean add anything?}\label{sec:lean}
+
+\paragraph{The criterion.}  T3 fired: \SatNew{} of the abstract states seen in \SatRuns{} runs at (3, 3) had not been seen at (2, 2),
+far above the 5\% limit, so we used Lean.  T1 and T2 did not fire: every kind of R2 violation we saw also
+has a run with at most two machines and two faults, and no R2 defect was missed because of scale or order.  The control weakens this reading: \SatRuns{} fresh runs at the \emph{same} scale also gave \SatFresh{} new states.
+Most of the number says that random runs were far from exhausting even the small scale, not that scale matters.  A better criterion would
+have compared against that control.  We kept the one we had committed.
+
+\paragraph{The model.}  A file of \ModelLines{} lines describes the dispatcher's runs, the workers' release routine and the site.  Machines, runs and
+items are natural numbers without a bound, and a behaviour is a list of events of any length.  The step function is executable: the theorems and
+the trace check use the same definition.  Without \code{sorry} and with only Lean's standard axioms we proved, for any number of
+machines and any number of losses and restarts:
+
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item \emph{merge once}: no pull request is merged twice;
+\item \emph{one open run}: an item never has two open runs;
+\item \emph{report once}: no run's report is stored twice, and a reported run stays closed;
+\item \emph{never abandoned}: an item being worked on has an open run or a finished one still to be processed;
+\item \emph{release once}: a commit that is in place and healthy is not released again, \emph{if} four conditions hold: the worker
+checks the running version first, each repository has one release machine, a release command dies with its worker, and a reading ``not there''
+is true.
+\end{itemize}
+
+For each of the four conditions a short counterexample shows that the theorem fails without it.  Three more theorems are about the exported
+transition table itself.
+
+\paragraph{Does the model fit the program?}  \ConfTraces{} recorded runs of the newest version, \ConfSteps{} steps, were all accepted.  They use seeds that
+were not used while the model was written.  The \SameTraces{} runs of this version that the simulation judged, \SameSteps{} steps, were all accepted as well.  An early draft of the model
+did refuse some traces.  One refusal showed that the draft was too strict (a release that left the site unhealthy may be repeated by the same routine), another that the recorder reported an item as
+abandoned during a gap that the periodic pass closes.  Both were corrected before the counts of this paper; the draft was not kept, so we give no numbers for it.
+
+\paragraph{What it caught in the fixed sample.}  Of the \HistDefects{} past defects it caught \HistLean{}: D01, whose transition table no longer compiles against the theorems, and D11, where two
+release routines of one repository overlap and the model refuses the trace.  Of the \MutSample{} loosened versions it caught \MutLean{}: two of them change the
+exported table, and in the others an item is left with nobody to continue it, a step the model does not have.  All of these were also caught without Lean;
+Lean alone caught \MutLeanOnly{}.
+
+\paragraph{Refusals that do not count.}  The raw results hold more refusals than that.  In the fixed sample, the version before the fix is refused for \OldFlagged{} of the \HistDefects{} defects.
+Most of them are refused at least as often after the fix, because old versions carry defects that were repaired only later (Table~\ref{tab:refusals}).  Apart from the table of D01, two defects explain them.
+The first is D11: a machine starts a release routine while it is in another one.  Such refusals appear in versions before the fix of D11 and in none after it.  The second is D29: an item whose
+report has been stored but not yet read is taken for an orphan and gets a second open run.  These appear in versions up to the fix of D29 and in none after it.  To test this
+assignment we put the one line that repaired D29 into each old version and repeated every refused run of this kind, \OldFixedSecond{} in the fixed sample and \OldAddedSecond{} in the added runs: the
+model accepted all of them.  The test matters for D09, which looks like a catch in the fixed sample, with \LostReleaseFixedBefore{} refused runs before its fix and \LostReleaseFixedAfter{} after it.  All of them are D29, and in
+the added runs the version after the fix of D09 is still refused.  Finally, \OldAddedAbandon{} of the added runs were refused because nobody had an item for just over a minute after a
+restart; the periodic pass then took it up.  That is the threshold of our recorder, not a defect.
+
+\paragraph{What it caught in the runs of the simulation.}  This comparison was added later (\S\ref{sec:criterion}).  We had first concluded that Lean caught nothing the cheaper methods had missed.  That
+holds for the fixed sample only.  A check of the draft with other seeds found refused runs for the version before the fix of D29.  Among the runs that the simulation itself had judged, the model
+refuses \OrphanBefore{} of that version and \OrphanAfter{} of the repaired one.  So here Lean catches \HistLeanAdded{} past defects, and \HistLeanAddedOnly{} of them, D29, was missed by the tests, by enumeration and by the
+simulation.  Exploration was not the difference, as both saw the same runs.  The model objects because it demands something the three rules do not: an item never has two open runs.
+
+This demand does not need Lean.  We counted the open runs of each item in the simulator's database after every transaction.  In all \OldVersions{} old versions this plain check flags every run that the model refuses for
+a second open run, and no run that the model accepts.  Writing the model made us state the invariant; checking it takes a few lines in the simulator.
+
+For the \MutNeither{} loosened versions that nothing had stopped, the model saw \MutAddedRuns{} further runs and refused a run in \MutAddedRefused{} of them.
+
+\paragraph{What it was good for.}  Proving \emph{release once} forced the four conditions into the open, and three of them are false in
+the studied system in some configuration: no version to check (H1, H7), a command that outlives its worker (H4), and a look that gets no
+answer (H6).  The first two were already known from the simulation.  The third was not, because the simulated site always
+answered.  Once named, it took one fault in the simulator to confirm: with one unanswered look, \FlakyTwice{} of \FlakySeeds{} seeds released the same
+commit twice; with every look answered, \FlakyCalm{} did.  The proof itself told us nothing about the Python program.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{The two comparisons point in opposite directions.}  On past defects the tests score zero and enumeration with simulation \HistEither{} of \HistDefects{};
+on loosened versions the tests win.  Both are what one should expect.  Tests protect the conditions somebody thought of, and a loosening removes just
+such a condition.  Past defects are what is left after the tests have passed.  A study that used only artificial modifications would have concluded that the simulator is
+hardly needed; one that used only past defects would have concluded that the tests are useless.
+
+\paragraph{The check of the rules matters as much as the runs.}  More defects were missed because the check did not object than because the runs were too few.  The
+cause was the same each time: the check trusted something the system said about itself, or no rule spoke about the harm.  D29 shows the remedy: an internal invariant,
+stricter than the rules, finds a defect before it has done visible harm.  Before buying
+more runs it pays to ask of every rule: could the system be wrong about this and the check still agree?
+
+\paragraph{What we would do in practice.}  For a system of this size we would keep the tests as the gate for every change, export and enumerate the
+transition table on every change (it takes seconds), and run the simulator when the code of dispatching or releasing changes.  We would not maintain
+the Lean model as a gate.  Beyond the cheaper methods it caught one past defect, and the invariant behind that catch can be checked in the simulator, where we would add it.  We would, however, write down
+the invariants and the assumptions of \emph{release once} again for the next system, because the first named a defect and the second a hole that the simulator had passed over.
+
+\section{Conclusion}
+
+Three rules of a self-modifying personal agent were checked with its own tests, with enumeration and simulation of the real code, and with a Lean model.
+Rule~1 held in every case we enumerated in the newest version.  Rules~2 and~3 did not hold: we found \Holes{} open holes, although all of the project's tests pass.  Tests are the
+best defence against loosening a known condition; simulation finds what nobody had thought of, but only what its check can see.  The Lean model paid off through what it made us write down, an invariant that
+the simulation's check lacked and the assumptions behind \emph{release once}, rather than through the theorems themselves.

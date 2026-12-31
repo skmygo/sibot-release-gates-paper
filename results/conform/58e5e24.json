@@ -1,0 +1,38 @@
+{
+ "subject": "58e5e24",
+ "table": {
+  "ok": true,
+  "why": ""
+ },
+ "traces": {
+  "traces": 814,
+  "steps": 38744,
+  "rejected": 6,
+  "where": [
+   [
+    "seed-10151",
+    "settle 1 run 7"
+   ],
+   [
+    "seed-10247",
+    "settle 5 run 20"
+   ],
+   [
+    "seed-10291",
+    "look 1 12 2 0"
+   ],
+   [
+    "seed-10310",
+    "look 1 41 5 0"
+   ],
+   [
+    "seed-10390",
+    "look 1 18 3 0"
+   ],
+   [
+    "seed-10464",
+    "settle 3 run 17"
+   ]
+  ]
+ }
+}

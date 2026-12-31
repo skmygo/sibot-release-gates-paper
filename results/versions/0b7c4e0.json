@@ -1,0 +1,144 @@
+{
+ "version": "0b7c4e0",
+ "manager": false,
+ "thin": 3,
+ "rule1": {
+  "table": {
+   "kinds": [
+    "ask",
+    "change",
+    "ops",
+    "plan"
+   ],
+   "states": [
+    "cancelled",
+    "done",
+    "needs_you",
+    "planned",
+    "queued",
+    "shipping",
+    "verifying",
+    "working"
+   ],
+   "events": [
+    "blocked",
+    "cancel",
+    "claimed",
+    "deps_done",
+    "finished",
+    "needs_verify",
+    "passed",
+    "passed_ship",
+    "retry",
+    "reverify",
+    "ship_ok",
+    "shipped",
+    "user_answer"
+   ],
+   "cells": 832,
+   "allowed": 174,
+   "unverified_into_gated": [],
+   "reach_gated_without_verification": {
+    "ask": [
+     "done",
+     "shipping"
+    ],
+    "change": [],
+    "ops": [],
+    "plan": [
+     "done",
+     "shipping"
+    ]
+   },
+   "read_only_can_reach_shipping_in_table": [
+    "ask",
+    "plan"
+   ],
+   "wall_s": 0.0
+  },
+  "gate": {
+   "cases": 43200,
+   "blocked": 28160,
+   "violations": 560,
+   "found": [
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "PASS contradicts its own report",
+     "cases": 112,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    }
+   ],
+   "wall_s": 2.6
+  }
+ },
+ "wall_s": 2.7
+}

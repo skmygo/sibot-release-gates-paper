@@ -1,0 +1,25 @@
+{
+ "caught": true,
+ "runs": 31,
+ "spent": {
+  "table+gate": 4.5,
+  "no fault": 1.2,
+  "intake": 5.5,
+  "program": 264.0,
+  "random": 2.8
+ },
+ "by": "random",
+ "detail": {
+  "where": {
+   "seed": 16
+  },
+  "scenario": "random-16",
+  "faults": 3,
+  "machines": 2,
+  "rule": "R3-stall",
+  "t": 11662.5,
+  "item": 1,
+  "state": "shipping"
+ },
+ "wall_s": 278.0
+}

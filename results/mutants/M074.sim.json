@@ -1,0 +1,15 @@
+{
+ "caught": true,
+ "runs": 1,
+ "spent": {
+  "table+gate": 5.8,
+  "no fault": 0.1
+ },
+ "by": "no fault",
+ "detail": {
+  "rule": "error",
+  "where": "no fault",
+  "detail": "create_item: IndexError('pop from empty list')"
+ },
+ "wall_s": 5.9
+}

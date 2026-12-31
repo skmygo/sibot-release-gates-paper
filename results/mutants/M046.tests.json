@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 54.54s",
+ "failed": [
+  "tests/test_work_manager.py::test_steer_reaches_the_session_before_the_item_closes[working]"
+ ],
+ "exit": 1,
+ "wall_s": 56.0,
+ "again": {
+  "tail": "1 failed in 2.71s",
+  "failed": [
+   "tests/test_work_manager.py::test_steer_reaches_the_session_before_the_item_closes[working]"
+  ],
+  "exit": 1,
+  "wall_s": 3.9
+ },
+ "caught": true
+}

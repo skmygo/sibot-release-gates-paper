@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 65.06s (0:01:05)",
+ "failed": [
+  "tests/test_worker_script.py::test_merge_watches_the_deploy_and_rolls_back[down-\\u5065\\u5eb7\\u6aa2\\u67e5]"
+ ],
+ "exit": 1,
+ "wall_s": 66.5,
+ "again": {
+  "tail": "1 failed in 21.78s",
+  "failed": [
+   "tests/test_worker_script.py::test_merge_watches_the_deploy_and_rolls_back[down-\\u5065\\u5eb7\\u6aa2\\u67e5]"
+  ],
+  "exit": 1,
+  "wall_s": 23.1
+ },
+ "caught": true
+}

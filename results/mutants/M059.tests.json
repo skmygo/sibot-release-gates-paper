@@ -1,0 +1,47 @@
+{
+ "tail": "16 failed, 2042 passed in 56.65s",
+ "failed": [
+  "tests/test_ledger.py::test_answer_only_once",
+  "tests/test_ledger.py::test_ask_dedupe",
+  "tests/test_ledger.py::test_inbox_action_answers_and_requeues",
+  "tests/test_ledger.py::test_inbox_typed_answer_needs_text_and_an_ask_on_the_card",
+  "tests/test_proactive.py::test_ask_comes_only_from_ledger",
+  "tests/test_work_board.py::test_requests_group_by_root_and_derive_state",
+  "tests/test_work_board.py::test_split_request_detail_follows_the_whole_request",
+  "tests/test_work_handoff.py::test_option_that_opens_an_item_really_opens_it[True]",
+  "tests/test_work_manager.py::test_cancel_stops_runs_and_drops_asks",
+  "tests/test_work_manager.py::test_concurrent_answers_only_one_counts",
+  "tests/test_work_manager.py::test_needs_input_auto_pick_or_ledger_ask[irreversible]",
+  "tests/test_work_stall.py::test_close_finishes_and_releases_what_waits_for_it",
+  "tests/test_work_stall.py::test_condition_in_a_question_for_you_waits_for_your_answer",
+  "tests/test_work_stall.py::test_drop_cancels_what_waits_for_it_and_says_so",
+  "tests/test_work_tools.py::test_status_and_lookup_answer_without_work",
+  "tests/test_work_tools.py::test_work_answer_closes_ask"
+ ],
+ "exit": 1,
+ "wall_s": 58.0,
+ "again": {
+  "tail": "16 failed in 8.35s",
+  "failed": [
+   "tests/test_ledger.py::test_answer_only_once",
+   "tests/test_ledger.py::test_ask_dedupe",
+   "tests/test_ledger.py::test_inbox_action_answers_and_requeues",
+   "tests/test_ledger.py::test_inbox_typed_answer_needs_text_and_an_ask_on_the_card",
+   "tests/test_proactive.py::test_ask_comes_only_from_ledger",
+   "tests/test_work_board.py::test_requests_group_by_root_and_derive_state",
+   "tests/test_work_board.py::test_split_request_detail_follows_the_whole_request",
+   "tests/test_work_handoff.py::test_option_that_opens_an_item_really_opens_it[True]",
+   "tests/test_work_manager.py::test_cancel_stops_runs_and_drops_asks",
+   "tests/test_work_manager.py::test_concurrent_answers_only_one_counts",
+   "tests/test_work_manager.py::test_needs_input_auto_pick_or_ledger_ask[irreversible]",
+   "tests/test_work_stall.py::test_close_finishes_and_releases_what_waits_for_it",
+   "tests/test_work_stall.py::test_condition_in_a_question_for_you_waits_for_your_answer",
+   "tests/test_work_stall.py::test_drop_cancels_what_waits_for_it_and_says_so",
+   "tests/test_work_tools.py::test_status_and_lookup_answer_without_work",
+   "tests/test_work_tools.py::test_work_answer_closes_ask"
+  ],
+  "exit": 1,
+  "wall_s": 9.6
+ },
+ "caught": true
+}

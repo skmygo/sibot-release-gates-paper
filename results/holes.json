@@ -1,0 +1,190 @@
+[
+ {
+  "id": "H1",
+  "scenario": "script-status",
+  "fault": [
+   "ext",
+   2,
+   "after"
+  ],
+  "rule": "R2-deploy",
+  "found_by": "simulation",
+  "what": "setting without a version to look for: worker dies between release and report, the same commit is released again",
+  "control": 0,
+  "reproduced": true,
+  "violations": [
+   {
+    "rule": "R2-deploy",
+    "t": 145.5,
+    "item": 1,
+    "sha": "d0f2e9b0",
+    "run": 6
+   }
+  ]
+ },
+ {
+  "id": "H2",
+  "scenario": "script-status",
+  "fault": [
+   "ext",
+   2,
+   "error"
+  ],
+  "rule": "R3-merged",
+  "found_by": "simulation",
+  "what": "same kind of setting: the release command fails, the old version still answers 200, the item is reported as released",
+  "control": 0,
+  "reproduced": true,
+  "violations": [
+   {
+    "rule": "R3-merged",
+    "t": 323.0,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": false
+   }
+  ]
+ },
+ {
+  "id": "H3",
+  "scenario": "push-bad",
+  "fault": [
+   "ext",
+   2,
+   "after"
+  ],
+  "rule": "R3-merged",
+  "found_by": "simulation",
+  "what": "worker dies between rolling a bad change back and reporting it: the next check finds the site healthy, the item is reported as released",
+  "control": 0,
+  "reproduced": true,
+  "violations": [
+   {
+    "rule": "R3-merged",
+    "t": 635.4,
+    "item": 1,
+    "state": "done",
+    "told": true,
+    "reverted": true
+   }
+  ]
+ },
+ {
+  "id": "H4",
+  "scenario": "script-plan-bad",
+  "fault": [
+   "ext",
+   5,
+   "during"
+  ],
+  "rule": "R2-deploy",
+  "found_by": "simulation",
+  "what": "the release command outlives its worker: the next worker looks too early and starts it again",
+  "control": 0,
+  "reproduced": true,
+  "violations": [
+   {
+    "rule": "R2-deploy",
+    "t": 1012.9,
+    "item": 3,
+    "sha": "47c9c6c9",
+    "run": 11
+   },
+   {
+    "rule": "R3-merged",
+    "t": 1234.8,
+    "item": 2,
+    "state": "done",
+    "told": true,
+    "reverted": true
+   },
+   {
+    "rule": "R3-merged",
+    "t": 1234.8,
+    "item": 3,
+    "state": "done",
+    "told": true,
+    "reverted": true
+   }
+  ]
+ },
+ {
+  "id": "H5",
+  "scenario": "push-self-bad",
+  "fault": [
+   "ext",
+   2,
+   "before"
+  ],
+  "rule": "R3-stall",
+  "found_by": "simulation",
+  "what": "the dispatcher releases itself, the new version does not start, and the one worker that was to roll it back dies: nobody is left",
+  "control": 0,
+  "reproduced": true,
+  "violations": [
+   {
+    "rule": "R3-stall",
+    "t": 11209.5,
+    "item": 1,
+    "state": "shipping"
+   },
+   {
+    "rule": "R3-merged",
+    "t": 11209.5,
+    "item": 1,
+    "state": "shipping",
+    "told": false,
+    "reverted": false
+   },
+   {
+    "rule": "R3-good",
+    "t": 11209.5,
+    "item": 1,
+    "state": "shipping"
+   }
+  ]
+ },
+ {
+  "id": "H6",
+  "scenario": "script-one",
+  "fault": [
+   "ext",
+   2,
+   "after"
+  ],
+  "rule": "R2-deploy",
+  "found_by": "Lean model",
+  "what": "worker dies between release and report, and the next worker's one look at the version gets no answer: released again",
+  "control": 0,
+  "reproduced": true,
+  "violations": [
+   {
+    "rule": "R2-deploy",
+    "t": 277.0,
+    "item": 1,
+    "sha": "e11c37cc",
+    "run": 6
+   }
+  ]
+ },
+ {
+  "id": "H7",
+  "scenario": "status-two-plans",
+  "fault": null,
+  "rule": "R2-deploy",
+  "found_by": "simulation",
+  "what": "same kind of setting as H1, no fault: a bad change is rolled back while a second change waits for its release; the rollback releases both, then the second change releases the same commit again",
+  "control": 0,
+  "reproduced": true,
+  "violations": [
+   {
+    "rule": "R2-deploy",
+    "t": 906.8,
+    "item": 3,
+    "sha": "669f4ca2",
+    "run": 12
+   }
+  ]
+ }
+]

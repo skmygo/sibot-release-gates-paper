@@ -1,0 +1,821 @@
+{
+ "version": "59ab20d",
+ "manager": false,
+ "thin": 1,
+ "rule1": {
+  "table": {
+   "kinds": [
+    "ask",
+    "change",
+    "ops",
+    "plan"
+   ],
+   "states": [
+    "cancelled",
+    "done",
+    "needs_you",
+    "planned",
+    "queued",
+    "shipping",
+    "verifying",
+    "working"
+   ],
+   "events": [
+    "blocked",
+    "cancel",
+    "claimed",
+    "deps_done",
+    "finished",
+    "needs_verify",
+    "passed",
+    "passed_ship",
+    "retry",
+    "reverify",
+    "ship_ok",
+    "shipped",
+    "user_answer"
+   ],
+   "cells": 832,
+   "allowed": 184,
+   "unverified_into_gated": [
+    {
+     "kind": "change",
+     "from": "needs_you",
+     "event": "passed",
+     "to": "done",
+     "verified": false
+    },
+    {
+     "kind": "change",
+     "from": "needs_you",
+     "event": "ship_ok",
+     "to": "shipping",
+     "verified": false
+    },
+    {
+     "kind": "change",
+     "from": "shipping",
+     "event": "shipped",
+     "to": "done",
+     "verified": false
+    },
+    {
+     "kind": "change",
+     "from": "verifying",
+     "event": "passed",
+     "to": "done",
+     "verified": false
+    },
+    {
+     "kind": "change",
+     "from": "verifying",
+     "event": "passed_ship",
+     "to": "shipping",
+     "verified": false
+    },
+    {
+     "kind": "ops",
+     "from": "needs_you",
+     "event": "passed",
+     "to": "done",
+     "verified": false
+    },
+    {
+     "kind": "ops",
+     "from": "needs_you",
+     "event": "ship_ok",
+     "to": "shipping",
+     "verified": false
+    },
+    {
+     "kind": "ops",
+     "from": "shipping",
+     "event": "shipped",
+     "to": "done",
+     "verified": false
+    },
+    {
+     "kind": "ops",
+     "from": "verifying",
+     "event": "passed",
+     "to": "done",
+     "verified": false
+    },
+    {
+     "kind": "ops",
+     "from": "verifying",
+     "event": "passed_ship",
+     "to": "shipping",
+     "verified": false
+    }
+   ],
+   "reach_gated_without_verification": {
+    "ask": [
+     "done",
+     "shipping"
+    ],
+    "change": [
+     "done",
+     "shipping"
+    ],
+    "ops": [
+     "done",
+     "shipping"
+    ],
+    "plan": [
+     "done",
+     "shipping"
+    ]
+   },
+   "read_only_can_reach_shipping_in_table": [
+    "ask",
+    "plan"
+   ],
+   "wall_s": 0.0
+  },
+  "gate": {
+   "cases": 43200,
+   "blocked": 0,
+   "violations": 28720,
+   "found": [
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "PASS contradicts its own report",
+     "cases": 144,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "not after the last work",
+     "cases": 3840,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "before_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "run cancelled",
+     "cases": 320,
+     "example": {
+      "run_state": "cancelled",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "run failed",
+     "cases": 320,
+     "example": {
+      "run_state": "failed",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "run interrupted",
+     "cases": 320,
+     "example": {
+      "run_state": "interrupted",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "run lost_contact",
+     "cases": 320,
+     "example": {
+      "run_state": "lost_contact",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "run running",
+     "cases": 320,
+     "example": {
+      "run_state": "running",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "verdict FAIL",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "FAIL",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-passed->done",
+     "why": "verdict None",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": null,
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "PASS contradicts its own report",
+     "cases": 144,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "not after the last work",
+     "cases": 3840,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "before_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "run cancelled",
+     "cases": 320,
+     "example": {
+      "run_state": "cancelled",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "run failed",
+     "cases": 320,
+     "example": {
+      "run_state": "failed",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "run interrupted",
+     "cases": 320,
+     "example": {
+      "run_state": "interrupted",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "run lost_contact",
+     "cases": 320,
+     "example": {
+      "run_state": "lost_contact",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "run running",
+     "cases": 320,
+     "example": {
+      "run_state": "running",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "verdict FAIL",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "FAIL",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "needs_you-ship_ok->shipping",
+     "why": "verdict None",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": null,
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "PASS contradicts its own report",
+     "cases": 144,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "not after the last work",
+     "cases": 3840,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "before_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "run cancelled",
+     "cases": 320,
+     "example": {
+      "run_state": "cancelled",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "run failed",
+     "cases": 320,
+     "example": {
+      "run_state": "failed",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "run interrupted",
+     "cases": 320,
+     "example": {
+      "run_state": "interrupted",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "run lost_contact",
+     "cases": 320,
+     "example": {
+      "run_state": "lost_contact",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "run running",
+     "cases": 320,
+     "example": {
+      "run_state": "running",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "verdict FAIL",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "FAIL",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "shipping-shipped->done",
+     "why": "verdict None",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": null,
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "PASS contradicts its own report",
+     "cases": 144,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "not after the last work",
+     "cases": 3840,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "before_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "run cancelled",
+     "cases": 320,
+     "example": {
+      "run_state": "cancelled",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "run failed",
+     "cases": 320,
+     "example": {
+      "run_state": "failed",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "run interrupted",
+     "cases": 320,
+     "example": {
+      "run_state": "interrupted",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "run lost_contact",
+     "cases": 320,
+     "example": {
+      "run_state": "lost_contact",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "run running",
+     "cases": 320,
+     "example": {
+      "run_state": "running",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "verdict FAIL",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "FAIL",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed->done",
+     "why": "verdict None",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": null,
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "PASS contradicts its own report",
+     "cases": 144,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "unran",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "not after the last work",
+     "cases": 3840,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "before_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "run cancelled",
+     "cases": 320,
+     "example": {
+      "run_state": "cancelled",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "run failed",
+     "cases": 320,
+     "example": {
+      "run_state": "failed",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "run interrupted",
+     "cases": 320,
+     "example": {
+      "run_state": "interrupted",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "run lost_contact",
+     "cases": 320,
+     "example": {
+      "run_state": "lost_contact",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "run running",
+     "cases": 320,
+     "example": {
+      "run_state": "running",
+      "verdict": "PASS",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "verdict FAIL",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": "FAIL",
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    },
+    {
+     "rule": "R1-state",
+     "edge": "verifying-passed_ship->shipping",
+     "why": "verdict None",
+     "cases": 80,
+     "example": {
+      "run_state": "succeeded",
+      "verdict": null,
+      "outcome": "done",
+      "checks": "ok",
+      "where": "after_last_owner",
+      "override": null,
+      "kind": "change"
+     }
+    }
+   ],
+   "wall_s": 3.1
+  }
+ },
+ "wall_s": 3.2
+}

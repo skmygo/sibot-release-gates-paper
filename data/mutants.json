@@ -1,0 +1,1979 @@
+{
+ "base": "df05677",
+ "seed": 279,
+ "places": 980,
+ "strata": [
+  {
+   "layer": "fleet",
+   "op": "and",
+   "places": 108,
+   "sampled": 6
+  },
+  {
+   "layer": "fleet",
+   "op": "call",
+   "places": 27,
+   "sampled": 6
+  },
+  {
+   "layer": "fleet",
+   "op": "guard",
+   "places": 49,
+   "sampled": 5
+  },
+  {
+   "layer": "fleet",
+   "op": "member",
+   "places": 20,
+   "sampled": 5
+  },
+  {
+   "layer": "fleet",
+   "op": "or",
+   "places": 36,
+   "sampled": 5
+  },
+  {
+   "layer": "fleet",
+   "op": "sql",
+   "places": 3,
+   "sampled": 3
+  },
+  {
+   "layer": "intake",
+   "op": "and",
+   "places": 6,
+   "sampled": 4
+  },
+  {
+   "layer": "intake",
+   "op": "call",
+   "places": 2,
+   "sampled": 2
+  },
+  {
+   "layer": "intake",
+   "op": "guard",
+   "places": 7,
+   "sampled": 4
+  },
+  {
+   "layer": "loop",
+   "op": "and",
+   "places": 193,
+   "sampled": 9
+  },
+  {
+   "layer": "loop",
+   "op": "call",
+   "places": 83,
+   "sampled": 9
+  },
+  {
+   "layer": "loop",
+   "op": "guard",
+   "places": 109,
+   "sampled": 8
+  },
+  {
+   "layer": "loop",
+   "op": "member",
+   "places": 29,
+   "sampled": 8
+  },
+  {
+   "layer": "loop",
+   "op": "or",
+   "places": 86,
+   "sampled": 8
+  },
+  {
+   "layer": "loop",
+   "op": "sql",
+   "places": 11,
+   "sampled": 8
+  },
+  {
+   "layer": "rules",
+   "op": "and",
+   "places": 17,
+   "sampled": 6
+  },
+  {
+   "layer": "rules",
+   "op": "call",
+   "places": 10,
+   "sampled": 6
+  },
+  {
+   "layer": "rules",
+   "op": "guard",
+   "places": 11,
+   "sampled": 6
+  },
+  {
+   "layer": "rules",
+   "op": "member",
+   "places": 2,
+   "sampled": 2
+  },
+  {
+   "layer": "rules",
+   "op": "sql",
+   "places": 7,
+   "sampled": 5
+  },
+  {
+   "layer": "rules",
+   "op": "table",
+   "places": 64,
+   "sampled": 5
+  },
+  {
+   "layer": "worker",
+   "op": "and",
+   "places": 33,
+   "sampled": 5
+  },
+  {
+   "layer": "worker",
+   "op": "call",
+   "places": 7,
+   "sampled": 5
+  },
+  {
+   "layer": "worker",
+   "op": "guard",
+   "places": 42,
+   "sampled": 5
+  },
+  {
+   "layer": "worker",
+   "op": "or",
+   "places": 18,
+   "sampled": 5
+  }
+ ],
+ "mutants": [
+  {
+   "id": "M001",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "(table)",
+   "op": "table",
+   "line": 7,
+   "span": [
+    275,
+    1400
+   ],
+   "new_sha256": "5180f6a030ddf18e"
+  },
+  {
+   "id": "M002",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "(table)",
+   "op": "table",
+   "line": 7,
+   "span": [
+    275,
+    1400
+   ],
+   "new_sha256": "b9337e4631ed2b44"
+  },
+  {
+   "id": "M003",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "(table)",
+   "op": "table",
+   "line": 7,
+   "span": [
+    275,
+    1400
+   ],
+   "new_sha256": "5aa15fbfbe7688cb"
+  },
+  {
+   "id": "M004",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "(table)",
+   "op": "table",
+   "line": 7,
+   "span": [
+    275,
+    1400
+   ],
+   "new_sha256": "590045fcbe58797b"
+  },
+  {
+   "id": "M005",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "(table)",
+   "op": "table",
+   "line": 22,
+   "span": [
+    1414,
+    1538
+   ],
+   "new_sha256": "4fb7f8222d019eef"
+  },
+  {
+   "id": "M006",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "step_item",
+   "op": "guard",
+   "line": 48,
+   "span": [
+    2979,
+    2993
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M007",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "step_item",
+   "op": "and",
+   "line": 51,
+   "span": [
+    3109,
+    3157
+   ],
+   "new_sha256": "3f4d03f250716105"
+  },
+  {
+   "id": "M008",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "step_run",
+   "op": "guard",
+   "line": 61,
+   "span": [
+    3710,
+    3724
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M009",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "step_run",
+   "op": "and",
+   "line": 63,
+   "span": [
+    3796,
+    3839
+   ],
+   "new_sha256": "7085759f25b31f35"
+  },
+  {
+   "id": "M010",
+   "layer": "rules",
+   "file": "app/work/machine.py",
+   "function": "step_run",
+   "op": "guard",
+   "line": 63,
+   "span": [
+    3796,
+    3839
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M011",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "_last_owner_run",
+   "op": "sql",
+   "line": 71,
+   "span": [
+    2817,
+    2895
+   ],
+   "new_sha256": "9e3c97a505db74d0"
+  },
+  {
+   "id": "M012",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "_verified",
+   "op": "sql",
+   "line": 79,
+   "span": [
+    3390,
+    3571
+   ],
+   "new_sha256": "3553fee227978438"
+  },
+  {
+   "id": "M013",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "_verified",
+   "op": "sql",
+   "line": 79,
+   "span": [
+    3390,
+    3571
+   ],
+   "new_sha256": "40ead74ad39bf52e"
+  },
+  {
+   "id": "M014",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "_verified",
+   "op": "member",
+   "line": 83,
+   "span": [
+    3775,
+    3809
+   ],
+   "new_sha256": "8160570de57e3dc8"
+  },
+  {
+   "id": "M015",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "_verified",
+   "op": "member",
+   "line": 83,
+   "span": [
+    3775,
+    3809
+   ],
+   "new_sha256": "09b68e14f4b7d6cd"
+  },
+  {
+   "id": "M016",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "_verified",
+   "op": "sql",
+   "line": 85,
+   "span": [
+    3859,
+    3955
+   ],
+   "new_sha256": "bf6998456a432b58"
+  },
+  {
+   "id": "M017",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "_verified",
+   "op": "sql",
+   "line": 85,
+   "span": [
+    3859,
+    3955
+   ],
+   "new_sha256": "474b66766955e575"
+  },
+  {
+   "id": "M018",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "create_item_tx",
+   "op": "guard",
+   "line": 254,
+   "span": [
+    12960,
+    12992
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M019",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "create_item_tx",
+   "op": "guard",
+   "line": 259,
+   "span": [
+    13272,
+    13286
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M020",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "create_run_tx",
+   "op": "call",
+   "line": 311,
+   "span": [
+    16593,
+    16650
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M021",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "guard",
+   "line": 326,
+   "span": [
+    17576,
+    17616
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M022",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "and",
+   "line": 329,
+   "span": [
+    17724,
+    17779
+   ],
+   "new_sha256": "3b44ec57464eacb6"
+  },
+  {
+   "id": "M023",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "and",
+   "line": 329,
+   "span": [
+    17724,
+    17779
+   ],
+   "new_sha256": "87ed4b63ef3db2d8"
+  },
+  {
+   "id": "M024",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "and",
+   "line": 339,
+   "span": [
+    18140,
+    18181
+   ],
+   "new_sha256": "c67d897fe5fe5dd5"
+  },
+  {
+   "id": "M025",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "call",
+   "line": 340,
+   "span": [
+    18195,
+    18235
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M026",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "and",
+   "line": 342,
+   "span": [
+    18355,
+    18396
+   ],
+   "new_sha256": "791fe79cf8b3d530"
+  },
+  {
+   "id": "M027",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "call",
+   "line": 343,
+   "span": [
+    18410,
+    18448
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M028",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "call",
+   "line": 344,
+   "span": [
+    18461,
+    18498
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M029",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "call",
+   "line": 355,
+   "span": [
+    19132,
+    19162
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M030",
+   "layer": "rules",
+   "file": "app/work/store.py",
+   "function": "transition_tx",
+   "op": "call",
+   "line": 357,
+   "span": [
+    19197,
+    19298
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M031",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_contradiction",
+   "op": "member",
+   "line": 146,
+   "span": [
+    8111,
+    8145
+   ],
+   "new_sha256": "8160570de57e3dc8"
+  },
+  {
+   "id": "M032",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_gap_reason",
+   "op": "and",
+   "line": 163,
+   "span": [
+    8979,
+    9041
+   ],
+   "new_sha256": "2c90ae62eae56682"
+  },
+  {
+   "id": "M033",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "delivery_for",
+   "op": "or",
+   "line": 181,
+   "span": [
+    10329,
+    10340
+   ],
+   "new_sha256": "cf7159409ae999e7"
+  },
+  {
+   "id": "M034",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "look_live",
+   "op": "guard",
+   "line": 489,
+   "span": [
+    28790,
+    28798
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M035",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "nothing_new",
+   "op": "or",
+   "line": 655,
+   "span": [
+    39843,
+    39920
+   ],
+   "new_sha256": "c55bade7a262070f"
+  },
+  {
+   "id": "M036",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "left_out",
+   "op": "and",
+   "line": 672,
+   "span": [
+    41209,
+    41266
+   ],
+   "new_sha256": "ec5fc17db4650ddc"
+  },
+  {
+   "id": "M037",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "left_out",
+   "op": "and",
+   "line": 674,
+   "span": [
+    41378,
+    41449
+   ],
+   "new_sha256": "cc3bc4c9d9b62ca1"
+  },
+  {
+   "id": "M038",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "continue_",
+   "op": "and",
+   "line": 793,
+   "span": [
+    49967,
+    50008
+   ],
+   "new_sha256": "a57253ecfb6502c3"
+  },
+  {
+   "id": "M039",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "continue_",
+   "op": "member",
+   "line": 803,
+   "span": [
+    50710,
+    50730
+   ],
+   "new_sha256": "214bf69e64e0ef16"
+  },
+  {
+   "id": "M040",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "continue_",
+   "op": "member",
+   "line": 803,
+   "span": [
+    50749,
+    50785
+   ],
+   "new_sha256": "0f68dc4ef119bcad"
+  },
+  {
+   "id": "M041",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "continue_",
+   "op": "member",
+   "line": 803,
+   "span": [
+    50749,
+    50785
+   ],
+   "new_sha256": "8e553285d074b61d"
+  },
+  {
+   "id": "M042",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "continue_",
+   "op": "call",
+   "line": 804,
+   "span": [
+    50799,
+    50815
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M043",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "continue_",
+   "op": "call",
+   "line": 807,
+   "span": [
+    50932,
+    50975
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M044",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "continue_",
+   "op": "member",
+   "line": 808,
+   "span": [
+    50997,
+    51017
+   ],
+   "new_sha256": "214bf69e64e0ef16"
+  },
+  {
+   "id": "M045",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "merge",
+   "op": "call",
+   "line": 975,
+   "span": [
+    62981,
+    63091
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M046",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "owner_report",
+   "op": "guard",
+   "line": 1037,
+   "span": [
+    66698,
+    66711
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M047",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "op_result",
+   "op": "or",
+   "line": 1091,
+   "span": [
+    70601,
+    70642
+   ],
+   "new_sha256": "091584c7943a0d39"
+  },
+  {
+   "id": "M048",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "guarded",
+   "op": "and",
+   "line": 1149,
+   "span": [
+    75311,
+    75363
+   ],
+   "new_sha256": "f7d5d975abee5dab"
+  },
+  {
+   "id": "M049",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "gap",
+   "op": "member",
+   "line": 1195,
+   "span": [
+    79323,
+    79346
+   ],
+   "new_sha256": "9f94f208077eb21c"
+  },
+  {
+   "id": "M050",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "gap",
+   "op": "and",
+   "line": 1197,
+   "span": [
+    79444,
+    79518
+   ],
+   "new_sha256": "3986678557585315"
+  },
+  {
+   "id": "M051",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "passed",
+   "op": "guard",
+   "line": 1228,
+   "span": [
+    81753,
+    81773
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M052",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "deploy_due",
+   "op": "call",
+   "line": 1273,
+   "span": [
+    84579,
+    84596
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M053",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "dep_cancelled",
+   "op": "or",
+   "line": 1343,
+   "span": [
+    88372,
+    88424
+   ],
+   "new_sha256": "5bbb15fea1d4a4e8"
+  },
+  {
+   "id": "M054",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "dep_cancelled",
+   "op": "or",
+   "line": 1345,
+   "span": [
+    88456,
+    88558
+   ],
+   "new_sha256": "4f0fe1fbe4dd4204"
+  },
+  {
+   "id": "M055",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "user_answer",
+   "op": "call",
+   "line": 1421,
+   "span": [
+    93326,
+    93348
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M056",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "resume",
+   "op": "or",
+   "line": 1436,
+   "span": [
+    93940,
+    94026
+   ],
+   "new_sha256": "e0bb4dafa0a28d38"
+  },
+  {
+   "id": "M057",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "resume",
+   "op": "guard",
+   "line": 1442,
+   "span": [
+    94308,
+    94327
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M058",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_apply_tx",
+   "op": "call",
+   "line": 1534,
+   "span": [
+    100746,
+    100832
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M059",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_apply_tx",
+   "op": "call",
+   "line": 1549,
+   "span": [
+    101831,
+    102059
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M060",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_merged_tx",
+   "op": "sql",
+   "line": 1577,
+   "span": [
+    103558,
+    103789
+   ],
+   "new_sha256": "767b939bd21125c8"
+  },
+  {
+   "id": "M061",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_merged_tx",
+   "op": "sql",
+   "line": 1577,
+   "span": [
+    103558,
+    103789
+   ],
+   "new_sha256": "b725fb08cbffe5e9"
+  },
+  {
+   "id": "M062",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_merged_tx",
+   "op": "sql",
+   "line": 1577,
+   "span": [
+    103558,
+    103789
+   ],
+   "new_sha256": "2ca715593de5ac08"
+  },
+  {
+   "id": "M063",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_merged_tx",
+   "op": "sql",
+   "line": 1577,
+   "span": [
+    103558,
+    103789
+   ],
+   "new_sha256": "2422a1c63e9f525e"
+  },
+  {
+   "id": "M064",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_merges_tx",
+   "op": "sql",
+   "line": 1591,
+   "span": [
+    104470,
+    104708
+   ],
+   "new_sha256": "9ef2756cca913934"
+  },
+  {
+   "id": "M065",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_merges_tx",
+   "op": "sql",
+   "line": 1591,
+   "span": [
+    104470,
+    104708
+   ],
+   "new_sha256": "8820d65e377ba151"
+  },
+  {
+   "id": "M066",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_deploys_due",
+   "op": "sql",
+   "line": 1613,
+   "span": [
+    106138,
+    106317
+   ],
+   "new_sha256": "980866f06b623ed6"
+  },
+  {
+   "id": "M067",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_deploys_due",
+   "op": "sql",
+   "line": 1615,
+   "span": [
+    106423,
+    106557
+   ],
+   "new_sha256": "5a2dd787fd59b144"
+  },
+  {
+   "id": "M068",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_deploy_due_tx",
+   "op": "or",
+   "line": 1623,
+   "span": [
+    107147,
+    107318
+   ],
+   "new_sha256": "fc84bd5bd7237bbf"
+  },
+  {
+   "id": "M069",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_deploy_due_tx",
+   "op": "guard",
+   "line": 1623,
+   "span": [
+    107147,
+    107318
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M070",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_deploy_due_tx",
+   "op": "or",
+   "line": 1624,
+   "span": [
+    107229,
+    107316
+   ],
+   "new_sha256": "dcc4190ab1d2c7d4"
+  },
+  {
+   "id": "M071",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_after",
+   "op": "guard",
+   "line": 1752,
+   "span": [
+    116233,
+    116245
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M072",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_after",
+   "op": "call",
+   "line": 1761,
+   "span": [
+    116756,
+    116781
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M073",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_process",
+   "op": "and",
+   "line": 1765,
+   "span": [
+    116879,
+    116920
+   ],
+   "new_sha256": "7a21afe15c2479e5"
+  },
+  {
+   "id": "M074",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_drain",
+   "op": "and",
+   "line": 1795,
+   "span": [
+    118319,
+    118349
+   ],
+   "new_sha256": "fbc52419602aa13d"
+  },
+  {
+   "id": "M075",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "answer_with",
+   "op": "guard",
+   "line": 1929,
+   "span": [
+    126423,
+    126484
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M076",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "answer_with",
+   "op": "guard",
+   "line": 1935,
+   "span": [
+    126784,
+    126871
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M077",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "answer_with",
+   "op": "call",
+   "line": 1945,
+   "span": [
+    127610,
+    127833
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M078",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "_answered",
+   "op": "and",
+   "line": 1960,
+   "span": [
+    128859,
+    128972
+   ],
+   "new_sha256": "9740abeaac8534d3"
+  },
+  {
+   "id": "M079",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "tick",
+   "op": "member",
+   "line": 2024,
+   "span": [
+    132924,
+    132944
+   ],
+   "new_sha256": "214bf69e64e0ef16"
+  },
+  {
+   "id": "M080",
+   "layer": "loop",
+   "file": "app/work/manager.py",
+   "function": "tick",
+   "op": "member",
+   "line": 2031,
+   "span": [
+    133454,
+    133500
+   ],
+   "new_sha256": "d81118c0d13acfe0"
+  },
+  {
+   "id": "M081",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_dispatchable",
+   "op": "sql",
+   "line": 498,
+   "span": [
+    26484,
+    26560
+   ],
+   "new_sha256": "12ddfff0250b29c5"
+  },
+  {
+   "id": "M082",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_dispatchable",
+   "op": "guard",
+   "line": 500,
+   "span": [
+    26639,
+    26665
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M083",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "next",
+   "op": "and",
+   "line": 531,
+   "span": [
+    28410,
+    28465
+   ],
+   "new_sha256": "91910dc3dc8cbad8"
+  },
+  {
+   "id": "M084",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "next",
+   "op": "guard",
+   "line": 531,
+   "span": [
+    28410,
+    28465
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M085",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "next",
+   "op": "call",
+   "line": 532,
+   "span": [
+    28495,
+    28522
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M086",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "next",
+   "op": "call",
+   "line": 540,
+   "span": [
+    28783,
+    28832
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M087",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_claim",
+   "op": "call",
+   "line": 591,
+   "span": [
+    31929,
+    32021
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M088",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_owned_run",
+   "op": "or",
+   "line": 609,
+   "span": [
+    32792,
+    32849
+   ],
+   "new_sha256": "f81bb31b5ba1660e"
+  },
+  {
+   "id": "M089",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "deploying_run",
+   "op": "or",
+   "line": 616,
+   "span": [
+    33202,
+    33306
+   ],
+   "new_sha256": "0548f98597c04b33"
+  },
+  {
+   "id": "M090",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "deploying_run",
+   "op": "member",
+   "line": 616,
+   "span": [
+    33216,
+    33244
+   ],
+   "new_sha256": "893bd11f6c9b3b06"
+  },
+  {
+   "id": "M091",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "deploying_run",
+   "op": "member",
+   "line": 616,
+   "span": [
+    33216,
+    33244
+   ],
+   "new_sha256": "38a8554ce0b2995a"
+  },
+  {
+   "id": "M092",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_comeback_tx",
+   "op": "member",
+   "line": 625,
+   "span": [
+    33958,
+    33979
+   ],
+   "new_sha256": "780a02a598b35ce7"
+  },
+  {
+   "id": "M093",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_comeback_tx",
+   "op": "sql",
+   "line": 628,
+   "span": [
+    34086,
+    34220
+   ],
+   "new_sha256": "42545ba178c502db"
+  },
+  {
+   "id": "M094",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_comeback_tx",
+   "op": "sql",
+   "line": 628,
+   "span": [
+    34086,
+    34220
+   ],
+   "new_sha256": "575044da5eb05216"
+  },
+  {
+   "id": "M095",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_comeback_tx",
+   "op": "and",
+   "line": 631,
+   "span": [
+    34357,
+    34403
+   ],
+   "new_sha256": "d7ad124b5d8aad90"
+  },
+  {
+   "id": "M096",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_outcome",
+   "op": "member",
+   "line": 732,
+   "span": [
+    40226,
+    40245
+   ],
+   "new_sha256": "bda4b64fd2dfab9a"
+  },
+  {
+   "id": "M097",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "_outcome",
+   "op": "member",
+   "line": 732,
+   "span": [
+    40226,
+    40245
+   ],
+   "new_sha256": "02c7c71a4d3ea037"
+  },
+  {
+   "id": "M098",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "report",
+   "op": "call",
+   "line": 749,
+   "span": [
+    41314,
+    41343
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M099",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "report",
+   "op": "and",
+   "line": 779,
+   "span": [
+    43360,
+    43398
+   ],
+   "new_sha256": "0f9d7c68bf018388"
+  },
+  {
+   "id": "M100",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "sweep",
+   "op": "call",
+   "line": 909,
+   "span": [
+    51044,
+    51072
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M101",
+   "layer": "fleet",
+   "file": "app/fleet/service.py",
+   "function": "sweep",
+   "op": "call",
+   "line": 910,
+   "span": [
+    51081,
+    51108
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M102",
+   "layer": "fleet",
+   "file": "app/work/model.py",
+   "function": "_own_checks",
+   "op": "and",
+   "line": 528,
+   "span": [
+    19761,
+    19779
+   ],
+   "new_sha256": "02072913a53ae54e"
+  },
+  {
+   "id": "M103",
+   "layer": "fleet",
+   "file": "app/work/model.py",
+   "function": "_plan",
+   "op": "or",
+   "line": 565,
+   "span": [
+    21229,
+    21291
+   ],
+   "new_sha256": "1e532e35372ec265"
+  },
+  {
+   "id": "M104",
+   "layer": "fleet",
+   "file": "app/work/scheduler.py",
+   "function": "blocked_by",
+   "op": "and",
+   "line": 206,
+   "span": [
+    10162,
+    10228
+   ],
+   "new_sha256": "6459a8c4180dcd2f"
+  },
+  {
+   "id": "M105",
+   "layer": "fleet",
+   "file": "app/work/scheduler.py",
+   "function": "blocked_by",
+   "op": "guard",
+   "line": 208,
+   "span": [
+    10270,
+    10366
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M106",
+   "layer": "fleet",
+   "file": "app/work/scheduler.py",
+   "function": "_problem",
+   "op": "or",
+   "line": 230,
+   "span": [
+    11480,
+    11547
+   ],
+   "new_sha256": "26e6a02867aeaf5f"
+  },
+  {
+   "id": "M107",
+   "layer": "fleet",
+   "file": "app/work/scheduler.py",
+   "function": "_problem",
+   "op": "guard",
+   "line": 242,
+   "span": [
+    11982,
+    12095
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M108",
+   "layer": "fleet",
+   "file": "app/work/scheduler.py",
+   "function": "_problem",
+   "op": "or",
+   "line": 247,
+   "span": [
+    12324,
+    12385
+   ],
+   "new_sha256": "227afe9859f1d7ae"
+  },
+  {
+   "id": "M109",
+   "layer": "fleet",
+   "file": "app/work/scheduler.py",
+   "function": "_problem",
+   "op": "and",
+   "line": 249,
+   "span": [
+    12465,
+    12624
+   ],
+   "new_sha256": "9a9c31311a101f97"
+  },
+  {
+   "id": "M110",
+   "layer": "fleet",
+   "file": "app/work/scheduler.py",
+   "function": "_problem",
+   "op": "guard",
+   "line": 261,
+   "span": [
+    13211,
+    13308
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M111",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "op_merge_pr",
+   "op": "guard",
+   "line": 2299,
+   "span": [
+    116632,
+    116698
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M112",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "_merge_pr",
+   "op": "guard",
+   "line": 2325,
+   "span": [
+    118000,
+    118029
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M113",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "_merge_pr",
+   "op": "or",
+   "line": 2353,
+   "span": [
+    119738,
+    119789
+   ],
+   "new_sha256": "edeaf2f93904f68f"
+  },
+  {
+   "id": "M114",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "_merge_pr",
+   "op": "or",
+   "line": 2353,
+   "span": [
+    119738,
+    119789
+   ],
+   "new_sha256": "c5f2775b3aadd88d"
+  },
+  {
+   "id": "M115",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "_merge_pr",
+   "op": "call",
+   "line": 2355,
+   "span": [
+    119916,
+    119929
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M116",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "contains_commit",
+   "op": "and",
+   "line": 2390,
+   "span": [
+    121642,
+    121691
+   ],
+   "new_sha256": "a1c7d83c4a21dc5d"
+  },
+  {
+   "id": "M117",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "contains_commit",
+   "op": "or",
+   "line": 2393,
+   "span": [
+    121748,
+    121824
+   ],
+   "new_sha256": "238771850963db7d"
+  },
+  {
+   "id": "M118",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "contains_commit",
+   "op": "call",
+   "line": 2396,
+   "span": [
+    121952,
+    121969
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M119",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "health_check",
+   "op": "and",
+   "line": 2420,
+   "span": [
+    123400,
+    123440
+   ],
+   "new_sha256": "e2c06feeb4d54260"
+  },
+  {
+   "id": "M120",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "health_check",
+   "op": "and",
+   "line": 2424,
+   "span": [
+    123676,
+    123719
+   ],
+   "new_sha256": "3cda3a2c7601d188"
+  },
+  {
+   "id": "M121",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "wait_healthy",
+   "op": "or",
+   "line": 2443,
+   "span": [
+    124676,
+    124778
+   ],
+   "new_sha256": "bf5939200cdabec8"
+  },
+  {
+   "id": "M122",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "wait_healthy",
+   "op": "guard",
+   "line": 2443,
+   "span": [
+    124676,
+    124778
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M123",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "wait_live",
+   "op": "call",
+   "line": 2479,
+   "span": [
+    126820,
+    126879
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M124",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "wait_live",
+   "op": "call",
+   "line": 2490,
+   "span": [
+    127288,
+    127347
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M125",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "wait_live",
+   "op": "and",
+   "line": 2496,
+   "span": [
+    127696,
+    127749
+   ],
+   "new_sha256": "7896ffa3febc172a"
+  },
+  {
+   "id": "M126",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "run_deploy",
+   "op": "guard",
+   "line": 2539,
+   "span": [
+    130101,
+    130146
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M127",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "op_deploy_guard",
+   "op": "or",
+   "line": 2560,
+   "span": [
+    131604,
+    131628
+   ],
+   "new_sha256": "b7d56051250794b8"
+  },
+  {
+   "id": "M128",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "op_deploy_guard",
+   "op": "call",
+   "line": 2572,
+   "span": [
+    132322,
+    132336
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M129",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "_deploy_guard",
+   "op": "and",
+   "line": 2585,
+   "span": [
+    133008,
+    133188
+   ],
+   "new_sha256": "af88b08301edd0cf"
+  },
+  {
+   "id": "M130",
+   "layer": "worker",
+   "file": "worker/sibot_worker.py",
+   "function": "_deploy_guard",
+   "op": "guard",
+   "line": 2591,
+   "span": [
+    133505,
+    133520
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M131",
+   "layer": "intake",
+   "file": "app/chat/service.py",
+   "function": "begin",
+   "op": "and",
+   "line": 175,
+   "span": [
+    12058,
+    12083
+   ],
+   "new_sha256": "d2e292f1375be783"
+  },
+  {
+   "id": "M132",
+   "layer": "intake",
+   "file": "app/chat/service.py",
+   "function": "begin",
+   "op": "and",
+   "line": 175,
+   "span": [
+    12058,
+    12083
+   ],
+   "new_sha256": "c2a876592cbb287b"
+  },
+  {
+   "id": "M133",
+   "layer": "intake",
+   "file": "app/chat/service.py",
+   "function": "begin",
+   "op": "guard",
+   "line": 177,
+   "span": [
+    12164,
+    12182
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M134",
+   "layer": "intake",
+   "file": "app/chat/service.py",
+   "function": "accepting",
+   "op": "call",
+   "line": 234,
+   "span": [
+    15874,
+    15894
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M135",
+   "layer": "intake",
+   "file": "app/chat/service.py",
+   "function": "accepting",
+   "op": "call",
+   "line": 242,
+   "span": [
+    16220,
+    16231
+   ],
+   "new_sha256": "d74ff0ee8da3b980"
+  },
+  {
+   "id": "M136",
+   "layer": "intake",
+   "file": "app/routes/chat.py",
+   "function": "chat",
+   "op": "and",
+   "line": 173,
+   "span": [
+    9097,
+    9131
+   ],
+   "new_sha256": "db10ca55c679c68d"
+  },
+  {
+   "id": "M137",
+   "layer": "intake",
+   "file": "app/routes/chat.py",
+   "function": "chat",
+   "op": "guard",
+   "line": 173,
+   "span": [
+    9097,
+    9131
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M138",
+   "layer": "intake",
+   "file": "app/routes/chat.py",
+   "function": "chat",
+   "op": "guard",
+   "line": 177,
+   "span": [
+    9366,
+    9411
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  },
+  {
+   "id": "M139",
+   "layer": "intake",
+   "file": "app/routes/chat.py",
+   "function": "chat",
+   "op": "and",
+   "line": 181,
+   "span": [
+    9615,
+    9638
+   ],
+   "new_sha256": "59566257a37f061f"
+  },
+  {
+   "id": "M140",
+   "layer": "intake",
+   "file": "app/routes/chat.py",
+   "function": "chat",
+   "op": "guard",
+   "line": 187,
+   "span": [
+    10102,
+    10120
+   ],
+   "new_sha256": "60a33e6cf5151f2d"
+  }
+ ]
+}

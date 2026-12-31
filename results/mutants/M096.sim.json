@@ -1,0 +1,13 @@
+{
+ "caught": false,
+ "runs": 6014,
+ "spent": {
+  "table+gate": 5.8,
+  "no fault": 1.2,
+  "intake": 5.8,
+  "program": 255.2,
+  "random": 211.6,
+  "systematic": 627.2
+ },
+ "wall_s": 1106.8
+}

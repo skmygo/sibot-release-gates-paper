@@ -1,0 +1,17 @@
+{
+ "tail": "1 failed, 2057 passed in 51.07s",
+ "failed": [
+  "tests/test_uploads.py::test_chat_attachment_rules"
+ ],
+ "exit": 1,
+ "wall_s": 52.3,
+ "again": {
+  "tail": "1 failed in 2.87s",
+  "failed": [
+   "tests/test_uploads.py::test_chat_attachment_rules"
+  ],
+  "exit": 1,
+  "wall_s": 4.0
+ },
+ "caught": true
+}

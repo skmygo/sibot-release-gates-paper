@@ -1,0 +1,34 @@
+{
+ "subject": "cdb2a3a",
+ "table": {
+  "ok": true,
+  "why": ""
+ },
+ "traces": {
+  "traces": 814,
+  "steps": 39236,
+  "rejected": 5,
+  "where": [
+   [
+    "seed-10151",
+    "settle 1 run 7"
+   ],
+   [
+    "seed-10247",
+    "settle 5 run 20"
+   ],
+   [
+    "seed-10291",
+    "look 1 12 2 0"
+   ],
+   [
+    "seed-10310",
+    "look 1 41 5 0"
+   ],
+   [
+    "seed-10464",
+    "settle 3 run 17"
+   ]
+  ]
+ }
+}

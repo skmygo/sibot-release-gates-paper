@@ -1,0 +1,19 @@
+{
+ "tail": "2 failed, 2056 passed in 54.77s",
+ "failed": [
+  "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[False]",
+  "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[True]"
+ ],
+ "exit": 1,
+ "wall_s": 56.2,
+ "again": {
+  "tail": "2 failed in 4.19s",
+  "failed": [
+   "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[False]",
+   "tests/test_work_manager.py::test_combined_deploy_rolls_back_every_merge[True]"
+  ],
+  "exit": 1,
+  "wall_s": 5.4
+ },
+ "caught": true
+}

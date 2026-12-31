@@ -1,0 +1,20 @@
+{
+ "caught": true,
+ "runs": 483,
+ "spent": {
+  "table+gate": 5.5,
+  "no fault": 1.1,
+  "intake": 6.6,
+  "program": 262.8,
+  "random": 98.3
+ },
+ "by": "random",
+ "detail": {
+  "rule": "error",
+  "where": {
+   "seed": 468
+  },
+  "detail": "next: IllegalTransition('run claimed 不能 claim')"
+ },
+ "wall_s": 374.2
+}
