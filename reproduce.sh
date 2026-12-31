@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Repeats the experiments and rebuilds every number, every table and the PDF.
 #
-#   ./reproduce.sh          everything, from nothing (about three and a half hours with 24 processes); compares with the committed results at the end
+#   ./reproduce.sh          everything, from nothing (about four and a quarter hours with 24 processes); compares with the committed results at the end
 #   ./reproduce.sh quick    a fixed sample against the committed results (minutes)
 #   ./reproduce.sh paper    only tables and PDF from the committed results; needs no access to the studied system
 #

@@ -12,7 +12,7 @@
 ## 重跑
 
 ```
-SUT_SOURCE=<被研究系統的 git 位置> ./reproduce.sh         # 全部從頭跑，最後跟已提交的結果比對（24 個行程約 3 個半小時）
+SUT_SOURCE=<被研究系統的 git 位置> ./reproduce.sh         # 全部從頭跑，最後跟已提交的結果比對（24 個行程約 4 小時 15 分）
 SUT_SOURCE=<同上> ./reproduce.sh quick                    # 固定抽樣重跑，幾分鐘
 ./reproduce.sh paper                                      # 只從已提交的結果重做表格與 PDF，不需要被研究的系統
 ```
