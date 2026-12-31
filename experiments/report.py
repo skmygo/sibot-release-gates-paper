@@ -22,6 +22,7 @@ from conform import RANDOM  # noqa: E402
 from conform import SINGLES as CONFORM_SINGLES  # noqa: E402
 from loosen import RANDOM_SEEDS, SINGLES  # noqa: E402
 from own_tests import SUITE_LIMIT_S  # noqa: E402
+from saturation_batches import ARMS, BATCHES, BUDGETS, THRESHOLD, judge  # noqa: E402
 from scenarios import BASE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -212,6 +213,46 @@ def loosened() -> tuple[dict[str, Any], str, str, str]:
     return facts, small, per_op, missed
 
 
+def counterexamples() -> str:
+    source = (ROOT / "lean/Gate/Counterexamples.lean").read_text(encoding="utf-8")
+
+    def events(text: str) -> str:
+        out = []
+        for part in re.findall(r"merged|again \d+|\[[^\]]*\]", text):
+            out += [e.strip().lstrip(".").replace("(.", "(") for e in re.split(r",\s+", part[1:-1])] if part[0] == "[" else [part]
+        return ", ".join(f"\\mbox{{\\code{{{e}}}}}" for e in out)
+
+    found = {"Merged": re.search(r"def merged : List Event := (.*)", source)[1], "Again": re.search(r"def again .*? := (.*)", source)[1]}
+    found |= {k.title(): body for k, body in re.findall(r"(?s)theorem needs_(\w+) :.*?⟨(.*?), by decide⟩", source)}
+    if list(found) != ["Merged", "Again", "Checks", "Pinned", "Contained", "Truthful"]:
+        sys.exit(f"lean/Gate/Counterexamples.lean: unexpected definitions {list(found)}")
+    return "".join(f"\\newcommand{{\\Example{k}}}{{{events(v)}}}\n" for k, v in found.items())
+
+
+def signed(x: float) -> str:
+    return f"{x:.2f}".replace("-", "$-$")
+
+
+def saturation() -> tuple[dict[str, str], str]:
+    data, old = read("results/saturation_batches.json"), read("results/saturation.json")
+    summary = judge(data["batches"])
+    if summary != data["summary"] or data["threshold"] != THRESHOLD or set(summary["by_runs"]) != {str(n) for n in BUDGETS}:
+        sys.exit("results/saturation_batches.json: the summary does not follow from the batches")
+    rows, by = [], judge(data["batches"], 12)["by_runs"]
+    for n, r in by.items():
+        rows.append(f"{num(int(n))} & {r['control_share']:.1f} & {r['large_share']:.1f} & {signed(r['excess'])} & {signed(r['low'])} to {signed(r['high'])} & {signed(r['sd'])} & "
+                    f"{signed(r['min'])} to {signed(r['max'])} & {r['above_threshold']} & {r['verdict']} \\\\")
+    if {r["verdict"] for r in by.values()} != {"does not fire"} or min(r["low"] for r in by.values()) <= 0:
+        sys.exit("the paper says that the corrected T3 does not fire for any number of runs and that the excess is above zero")
+    main, first = by[str(old["large"]["runs"])], {k: old[k]["new"] / old[k]["states"] for k in ("same_scale_fresh_seeds", "large")}
+    text = {"SatBatches": num(BATCHES), "SatConfidence": "95\\%", "SatBatchRuns": num(BATCHES * len(ARMS) * BUDGETS[-1]), "SatRunsMin": num(BUDGETS[0]), "SatRunsMax": num(BUDGETS[-1]),
+            "SatOldExcess": f"{100 * (first['large'] - first['same_scale_fresh_seeds']):.2f}"}
+    text |= {f"SatExcess{k.title()}": f"{signed(main[v])}" for k, v in (("", "excess"), ("low", "low"), ("high", "high"), ("min", "min"), ("max", "max"))}
+    text |= {"SatExcessAbove": num(main["above_threshold"]), "SatExcessLeast": f"{min(r['excess'] for r in by.values()):.2f}", "SatExcessMost": f"{max(r['excess'] for r in by.values()):.2f}",
+             "SatExcessTop": f"{max(r['high'] for r in by.values()):.2f}", "SatControlFirst": f"{by[str(BUDGETS[0])]['control_share']:.1f}\\%", "SatControlLast": f"{by[str(BUDGETS[-1])]['control_share']:.1f}\\%"}
+    return text, "\n".join(rows)
+
+
 def reading() -> dict[str, int]:
     """How much of each cited work was read.  The note of every entry in paper/refs.bib has to say it and agree with data/reading.json; every entry has to be cited."""
     entries = dict(re.findall(r"(?s)@\w+\{([^,\s]+),(.*?)\n\}", (ROOT / "paper/refs.bib").read_text(encoding="utf-8")))
@@ -288,6 +329,8 @@ def main() -> None:
     text = {k: num(v) for k, v in n.items()}
     text |= {"MutTestsPct": pct(m["tests"], m["n"]), "MutSimPct": pct(m["sim"], m["n"]), "MutEitherPct": pct(m["n"] - m["neither"], m["n"]),
              "SatNew": f"{100 * sat['large']['new_share']:.1f}\\%", "SatFresh": f"{100 * sat['same_scale_fresh_seeds']['new_share']:.1f}\\%"}
+    batches, sat_rows = saturation()
+    text |= batches
     read_how = reading()                                     # not a result of an experiment, so not in results/summary.json
     text |= {k: num(v) for k, v in {"RefsCited": sum(read_how.values()), **read_how}.items()}
     spent = loose.pop("median_s")                            # measured times differ from run to run, so they have files of their own
@@ -296,10 +339,11 @@ def main() -> None:
         "times.tex": "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in times.items()),
         "numbers.tex": "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in text.items()),
         "history.tex": hist_small, "history_all.tex": hist_big, "history_missed.tex": hist_missed, "history_lean.tex": hist_lean, "loosened.tex": loose_small, "loosened_ops.tex": loose_ops, "loosened_missed.tex": loose_missed,
+        "counterexamples.tex": counterexamples(), "saturation.tex": sat_rows,
     }
     # rows for tabular: no newline token may follow the last \\, or booktabs' rules complain
-    outputs = {ROOT / "paper/generated" / k: "% generated by experiments/report.py\n" + v.rstrip("\n") + ("\n" if k in ("numbers.tex", "times.tex") else "%\n") for k, v in files.items()}
-    plain = {k: v.replace("{,}", ",").replace("\\%", "%") for k, v in text.items()}
+    outputs = {ROOT / "paper/generated" / k: "% generated by experiments/report.py\n" + v.rstrip("\n") + ("\n" if k in ("numbers.tex", "times.tex", "counterexamples.tex") else "%\n") for k, v in files.items()}
+    plain = {k: v.replace("{,}", ",").replace("\\%", "%").replace("$-$", "-") for k, v in text.items()}
     outputs[ROOT / "docs/summary.zh.md"] = re.sub(r"\{\{(\w+)\}\}", lambda m: plain[m[1]], (ROOT / "docs/summary.zh.in.md").read_text(encoding="utf-8"))
     outputs[ROOT / "results/summary.json"] = json.dumps({"numbers": n, "history": hist, "loosened": loose}, ensure_ascii=False, indent=1) + "\n"
     if by_hand := typed():

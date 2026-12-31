@@ -91,6 +91,9 @@ def main() -> None:
         left = [n for n, said in json.loads(got.stdout.strip().splitlines()[-1]).items() if said]
         say("Lean on the runs that show D29", same and bool(names) and not left, f"{len(names)} refused before the fix, {len(left)} after it")
 
+    got = subprocess.run([PYTHON, "experiments/saturation_batches.py", "--src", str(src), "--jobs", str(a.jobs), "--check", "500"], cwd=ROOT, capture_output=True, text=True)
+    say("corrected criterion T3", got.returncode == 0, "the first 500 runs of every part of batch 1")
+
     from loosen import OUT
     from mutants import apply, generate, sample
 

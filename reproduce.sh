@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Repeats the experiments and rebuilds every number, every table and the PDF.
 #
-#   ./reproduce.sh          everything, from nothing (about four and a quarter hours with 24 processes); compares with the committed results at the end
+#   ./reproduce.sh          everything, from nothing (about five and a half hours with 24 processes); compares with the committed results at the end
 #   ./reproduce.sh quick    a fixed sample against the committed results (minutes)
 #   ./reproduce.sh paper    only tables and PDF from the committed results; needs no access to the studied system
 #
@@ -60,6 +60,7 @@ all)
   lean
   step "every historical version: enumeration and simulation"; "$SUT_PYTHON" experiments/replay.py --jobs "$JOBS"
   step "criterion T3"; "$SUT_PYTHON" experiments/saturation.py --src "$SRC" --jobs "$JOBS"
+  step "criterion T3 as corrected after review"; "$SUT_PYTHON" experiments/saturation_batches.py --src "$SRC" --jobs "$JOBS"
   step "open holes"; "$SUT_PYTHON" experiments/holes.py --src "$SRC" --out results/holes.json
   "$SUT_PYTHON" experiments/flaky.py --src "$SRC" --seeds 50 --out results/flaky.json
   step "every historical defect: the project's tests"; python3 experiments/own_tests.py --jobs $((JOBS / 5 + 1))

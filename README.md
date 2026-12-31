@@ -13,7 +13,7 @@
 ## 重跑
 
 ```
-SUT_SOURCE=<被研究系統的 git 位置> ./reproduce.sh         # 全部從頭跑，最後跟已提交的結果比對（24 個行程約 4 小時 15 分）
+SUT_SOURCE=<被研究系統的 git 位置> ./reproduce.sh         # 全部從頭跑，最後跟已提交的結果比對（24 個行程約 5 小時 30 分）
 SUT_SOURCE=<同上> ./reproduce.sh quick                    # 固定抽樣重跑，幾分鐘
 ./reproduce.sh paper                                      # 只從已提交的結果重做表格與 PDF，不需要被研究的系統
 ```
@@ -25,7 +25,7 @@ TeX 引擎會自己下載固定版本並核對雜湊。`JOBS` 控制平行度，
 
 | 位置 | 是什麼 |
 |---|---|
-| `criteria/lean-criterion.md` | 什麼情況才做 Lean；在任何實驗之前寫好，結尾附判定結果 |
+| `criteria/lean-criterion.md` | 什麼情況才做 Lean；在任何實驗之前寫好，結尾附判定結果，以及審稿後補的 T3 修正標準與結果 |
 | `docs/rules.md` | 三條規則的可檢查定義 |
 | `docs/simulation.md` | 模擬了什麼、沒模擬什麼、各跑多少 |
 | `data/history.json` | 歷史錯誤清單：範圍、選取標準、排除的 commit 與原因 |

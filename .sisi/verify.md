@@ -9,7 +9,7 @@
 
 ## 先讀
 
-- **不要直接跑 `./reproduce.sh`（不帶參數）**：那是全部重跑，README 寫 24 個行程約 4 小時 15 分，驗收會被當成卡住停掉。替代做法是「二」的 B 加 C。
+- **不要直接跑 `./reproduce.sh`（不帶參數）**：那是全部重跑，README 寫 24 個行程約 5 小時 30 分，驗收會被當成卡住停掉。替代做法是「二」的 B 加 C。
   它一開始就把 `results/` 搬到 `.cache/committed`；不小心跑了，中斷後用 `git restore results` 救回來。
 - **`conform.py`、`loosen.py`、`own_tests.py` 看到已有的結果就跳過**，什麼都沒跑也回 0。要單獨重跑，先移走那一份舊結果（「二」的 C）。
 - 同一份 checkout 裡，A、B、C 要一項做完再做下一項：它們會改寫同一批檔案。
@@ -83,13 +83,13 @@ lake env lean lean/Axioms.lean > .cache/axioms.txt; python3 experiments/axioms.p
 - `Build completed successfully`。
 - `13 of 13 theorems checked`，而且 `forbidden words: none`（沒有 `sorry`、沒有自訂公理）。
 
-### B. 固定抽樣重跑（約 1 分 45 秒，**要憑證**，用 20 個行程）
+### B. 固定抽樣重跑（約 2 分鐘，**要憑證**，用 20 個行程）
 
 ```bash
 ./reproduce.sh quick 2>&1 | tee "$V/quick.txt" | grep -E '^(ok|BAD) |theorems|done$'; echo "exit ${PIPESTATUS[0]}"
 ```
 
-對的樣子：9 行都是 `ok`、沒有 `BAD`、`exit 0`。它會自己取一份被研究的系統放在 `.cache/sut`、裝好套件，再抽樣重跑並和已提交的結果比對。
+對的樣子：10 行都是 `ok`、沒有 `BAD`、`exit 0`。它會自己取一份被研究的系統放在 `.cache/sut`、裝好套件，再抽樣重跑並和已提交的結果比對。
 上線、GitHub、正式站在裡面都是假的，不會碰到真的服務。
 
 ### C. 單獨重跑某一支（要先做過 B）
@@ -107,7 +107,7 @@ wait; python3 experiments/compare.py "$C" results; echo "exit $?"
 git restore results
 ```
 
-約 2 分鐘。對的樣子：H1～H7 都是 `True` 而且 `control: 0`，最後是 `625 result files, 0 differ`、`exit 0`（檔案沒重跑出來也會算不同）。
+約 2 分鐘。對的樣子：H1～H7 都是 `True` 而且 `control: 0`，最後是 `626 result files, 0 differ`、`exit 0`（檔案沒重跑出來也會算不同）。
 
 只改到其中一支時，挑那一行就好。`holes.py`、`flaky.py` 幾秒，三個 `loosen.py sim` 約 20 秒，`conform.py` 約 2 分鐘。
 換別的編號時：`loosen.py sim` 挑 `results/mutants/*.sim.json` 裡 `caught` 是 `true` 的，沒被抓到的要跑滿，一個約 20 分鐘（已提交結果裡的時間）；
@@ -125,11 +125,11 @@ wait; python3 experiments/compare.py "$C" results; echo "exit $?"
 git restore results
 ```
 
-對的樣子一樣是 `625 result files, 0 differ`、`exit 0`。`own_tests.py` 的 `--only` 填修正的 commit，不是 D29 這種編號。
+對的樣子一樣是 `626 result files, 0 differ`、`exit 0`。`own_tests.py` 的 `--only` 填修正的 commit，不是 D29 這種編號。
 
 ### D. 做不到的：全部重跑
 
-`./reproduce.sh` 要 4 小時以上，這次沒有實跑，時間是 README 寫的。驗收用 B 加 C 代替。
+`./reproduce.sh` 要 5 小時以上，這次沒有實跑，時間是 README 寫的。驗收用 B 加 C 代替。
 工單真的要求全部重跑時，由做的人跑完把結果提交，驗收的人用 B 抽樣對。
 
 ## 三、怎麼看
@@ -143,10 +143,10 @@ P=$(mktemp -d "$V/pages.XXXX"); pdftoppm -r 80 -png "$V/rebuilt.pdf" "$P/p"; ls 
 
 打開印出來那個資料夾的 PNG。對的樣子：
 
-- 目前 19 頁，`references: ok`（沒有對不到的引用）。
+- 目前 22 頁，`references: ok`（沒有對不到的引用）。
 - 第 1 頁：標題 “When a Personal Agent Rewrites Itself: What Tests, Simulation, and Lean Each Catch in Its Release Rules”，下面依序是兩位作者（Claude 標明不是人類作者、Hsiao Kuan Lee 標明 Corresponding Human）、日期、摘要，頁尾註明 CC BY 4.0。
 - 第 3 頁上方：Figure 1，從 request 到 report 的方塊流程圖，箭頭都有接上。
-- 第 5～8 頁：Table 2～6 有數字、沒有超出頁邊。第 17～18 頁：附錄 A 列出 D01～D29。
+- 第 6～9 頁：Table 2～7 有數字、沒有超出頁邊；第 12 頁：Table 8 列出哪些結論能用到別的系統。第 19～21 頁：附錄 A 列出 D01～D29。第 22 頁：附錄 D 列出 Lean 的定理、條件與反例。
 
 ### 2. GitHub 上的文件頁
 

@@ -5,8 +5,8 @@
 project's own tests, by enumeration and simulation of the real code, and by a Lean model.
 \item Reasons for every miss.  In \HistMissJudge{} cases the simulator ran into a past defect and the check of the rules did not object, more than
 were missed for lack of random runs.
-\item A criterion for using a proof assistant that was fixed before the experiments, and an account of how it turned out, including
-its flaw.
+\item A criterion for using a proof assistant that was fixed before the experiments, and an account of how it failed.  It called for Lean because one of its tests
+lacked a control.  With the control, added after review and tested on \SatBatches{} new batches of runs, it does not.
 \item \Holes{} open holes in the newest version, each with a fixed run that reproduces it.  One of them came from an assumption the proof demanded.
 \end{itemize}
 The idea of standing release gates for self-modifying systems is not ours (\S\ref{sec:related}); the measurement is.
