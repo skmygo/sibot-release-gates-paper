@@ -5,7 +5,7 @@ change is released twice, whatever is lost or restarted; and a merged change is 
 three ways to check these rules before a release: the project's own tests, enumeration and fault-injecting simulation of the real code, and a Lean model of
 the dispatching protocol.  Of \HistDefects{} past defects, the tests of the time caught \HistTests{} (which selection makes nearly certain) and enumeration with simulation
 \HistEither{}.  Of \MutSample{} versions with a deliberately loosened condition, drawn before any result was known, the tests stopped \MutTests{} and enumeration with
-simulation \MutSim{}.  In the newest version, whose tests all pass, the first rule holds in all \ProgCases{} enumerated cases, while the other two
+simulation \MutSim{}.  In the newest version (\NewestDate{}), whose tests all pass, the first rule holds in all \ProgCases{} enumerated cases, while the other two
 have \Holes{} open holes, each with a fixed run that reproduces it.  Whether to use Lean was decided by a criterion written down beforehand.  We proved, for any
 number of machines and losses, that the modelled protocol does not release a commit twice under four stated conditions.  On a fixed sample of recorded runs the model
 caught \HistLean{} past defects and \MutLean{} loosened versions, all of them also caught without it.  Shown afterwards the very runs that the simulation had judged, it caught
