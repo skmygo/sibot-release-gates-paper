@@ -16,6 +16,7 @@
 \makeatletter\newcommand{\tablerows}[1]{\@@input #1 }\makeatother
 \input{generated/numbers}
 \input{generated/times}
+\input{generated/counterexamples}
 % the version that every "newest version" in the text refers to: NEWEST in experiments/report.py and the date of that commit
 \newcommand{\NewestCommit}{\code{df05677}}
 \newcommand{\NewestDate}{30~December 2026}
@@ -277,7 +278,7 @@ operators on Java programs, so it supports the practice and not our loosenings i
 \begin{itemize}
 \setlength{\itemsep}{1pt}
 \item \textbf{One system.}  All numbers come from one codebase used by one person.  They say what happened here, not how often it
-happens elsewhere.
+happens elsewhere.  Table~\ref{tab:scope} lists which conclusions carry over to other systems and which do not.
 \item \textbf{The defects are biased against the tests.}  The historical defects were selected from fixes in the project's history.  A
 defect that the tests had caught at once would never have been committed, so ``the tests of the time caught none'' is close to true
 by construction.  The loosened versions do not have this bias, and there the comparison is fair.

@@ -211,6 +211,54 @@ cause was the same each time: the check trusted something the system said about 
 stricter than the rules, finds a defect before it has done visible harm.  Before buying
 more runs it pays to ask of every rule: could the system be wrong about this and the check still agree?
 
+\paragraph{What carries over to other systems, and what does not.}  We studied one system, so a conclusion carries over only if it does not depend on what is special about that system.  Table~\ref{tab:scope}
+sorts our conclusions by this test and names the part of the paper on which each entry rests.  Two things carry over.  The method does, because it asks only for a version history, a test suite and code that can run against
+simulated surroundings.  The theorems do, for every system that behaves like the model and, for \emph{release once}, meets the four conditions; whether a given program does so must be checked for that program.  The counts and the
+ranking of the methods do not carry over.  What we recommend in the next paragraph is advice drawn from one case.
+
+\begin{table}[t]
+\centering\small
+\caption{Which conclusions carry over to other systems.}\label{tab:scope}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth} >{\raggedright\arraybackslash}p{0.58\linewidth}@{}}
+\toprule
+Conclusion & Ground in this paper \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Carries over}} \\
+\addlinespace[2pt]
+The method: rules that can be seen from outside, past defects replayed before and after their fix, loosenings drawn at random &
+Its steps name no part of the studied system (\S\ref{sec:methods}).  The rules, the simulator and the operators' targets have to be made anew, and we have not yet done so for a second system. \\
+\addlinespace
+\emph{Merge once}, \emph{one open run}, \emph{report once}, \emph{never abandoned} &
+Proved for every configuration of the model and any number of machines, losses and restarts (\S\ref{sec:lean}, Table~\ref{tab:theorems}).  They say nothing about a program that does not follow the model. \\
+\addlinespace
+\emph{Release once}, if the four conditions hold; none of the four can be dropped &
+Proved, with a counterexample for each condition (Table~\ref{tab:conditions}).  Here three of the four fail in some configuration (\S\ref{sec:lean}), so another system has to check them first. \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Does not carry over}} \\
+\addlinespace[2pt]
+How many past defects and loosened versions each method caught &
+One codebase, defects selected from its own fixes, one test suite and one simulator with known gaps (Tables~\ref{tab:gap}, \ref{tab:history} and~\ref{tab:loosened}, \S\ref{sec:limits}). \\
+\addlinespace
+Which method is best &
+The order turns around between past defects and loosened versions even within this system (Tables~\ref{tab:history} and~\ref{tab:loosened}). \\
+\addlinespace
+The \Holes{} open holes, and that R1 held &
+Found in one version of one program (\S\ref{sec:newest}). \\
+\addlinespace
+How far finite runs are from covering the behaviour, and so the verdict of T3 &
+Measured on this program with our scenarios and faults (\S\ref{sec:lean}). \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Open: seen here, to be tested elsewhere}} \\
+\addlinespace[2pt]
+The check of the rules matters as much as the number of runs &
+\HistMissJudge{} misses because the check did not object, \HistMissNotHit{} because of sampling (Table~\ref{tab:missed}); small numbers from one system. \\
+\addlinespace
+A proof helps mostly by making its assumptions explicit &
+One invariant and one hole (\S\ref{sec:lean}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{What we would do in practice.}  For a system of this size we would keep the tests as the gate for every change, export and enumerate the
 transition table on every change (it takes seconds), and run the simulator when the code of dispatching or releasing changes.  We would not maintain
 the Lean model as a gate.  Beyond the cheaper methods it caught one past defect, and the invariant behind that catch can be checked in the simulator, where we would add it.  We would, however, write down

@@ -46,3 +46,55 @@ Operator & Drawn & Tests & Enum.+sim. & Neither & Lean \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{The Lean theorems, conditions and counterexamples}\label{app:lean}
+
+The model of \S\ref{sec:lean} is \code{lean/Gate/Model.lean}.  Its function \code{step} takes a configuration, a state and an event and gives the next state or
+refuses the event.  A state is \emph{reachable} if some list of events leads to it from the empty system.  The list may have any length, and machines, runs, items, pull requests
+and commits are plain numbers without a bound.  A run is \emph{open} while it is queued, held by a machine, or away because its machine is silent.  Table~\ref{tab:theorems}
+gives the theorems, Table~\ref{tab:conditions} the conditions of \emph{release once} and what happens without each of them.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{The theorems.  Those of the first group are in \code{Proofs.lean} and hold in every reachable state; those of the second are in \code{Table.lean} and are decided over every row of the
+transition tables exported from the program (\NewestCommit{}).}\label{tab:theorems}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth} >{\raggedright\arraybackslash}p{0.43\linewidth} >{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
+\toprule
+Theorem & Statement & In plain words \\
+\midrule
+\code{merge\_once} & The list of merged pull requests has no repetition. & Nothing is merged twice. \\
+\code{one\_open\_run} & Two open runs that belong to the same item are the same run. & Never two sessions at once on one item. \\
+\code{report\_once} & The list of runs with a stored report has no repetition, and each of these runs is over. & A result counts once, and its run stays closed. \\
+\code{never\_abandoned} & For every item marked as busy there is a run of this item that is open, or that is over and still to be processed. & Work in progress always has somebody or something to continue it. \\
+\code{release\_once} & If \code{checks}, \code{pinned}, \code{contained} and \code{truthful} are all true, the flag \code{twice} is false. & What is in place and healthy is not released again. \\
+\midrule
+\code{verified\_first} & Every row that takes a \emph{change} or \emph{ops} item to \emph{done} or \emph{shipping} has the verification flag set. & R1, in the table. \\
+\code{final\_stays} & Every row that leaves \emph{done} or \emph{cancelled} has the event \code{deploy} or \code{reverted}. & A closed item is reopened only by a release or a rollback. \\
+\code{runs\_followed} & For every row of the run table, \code{step} takes the matching event to the matching state; a heartbeat of a held run changes nothing. & The model can follow every transition of a run. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first four theorems hold for every configuration.  Only \code{release\_once} needs the conditions, which are Boolean fields of the configuration \code{Cfg} in \code{Model.lean}.
+For each of them \code{Counterexamples.lean} proves that it cannot be dropped: with the other three true and this one false, there is a list of events after which \code{twice} is true.
+In these lists \code{merged} stands for \ExampleMerged{}: item~1 is merged as commit~1, and its run~1 is with machine~1.  \code{again m} stands for \ExampleAgain{}: run~1 is lost
+without a report, and run~2 goes to machine~\code{m}.  The arguments of \code{look} are machine, run, commit and whether the commit was seen; those of \code{release} are machine, run, commit and
+whether the site was healthy afterwards.  \code{late} is a release by a command whose worker is gone, \code{die} the death of a worker, \code{free} the regular end of its release routine.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{The four conditions of \code{release\_once} and the events that release a healthy commit twice without them.}\label{tab:conditions}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}p{0.40\linewidth} >{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\toprule
+Condition & Counterexample without it & In plain words \\
+\midrule
+\code{checks}: the worker asks the site which version is running before it releases. & \code{needs\_checks}: \ExampleChecks{} & The worker dies after the release and before its report.  The next one has no version to look for and releases again. \\
+\addlinespace
+\code{pinned}: releases of the repository are handed to one fixed machine. & \code{needs\_pinned}: \ExamplePinned{} & Machine~1 looks, then falls silent.  Machine~2 takes over and releases; machine~1 goes on with what it had started. \\
+\addlinespace
+\code{contained}: a release command stops together with the worker that started it. & \code{needs\_contained}: \ExampleContained{} & The worker dies, its command goes on.  The next worker looks before the command has finished, so both release. \\
+\addlinespace
+\code{truthful}: when the worker reads ``not there'', that is true, and stays true until its own release. & \code{needs\_truthful}: \ExampleTruthful{} & Nothing crashes and no report is lost.  One look fails although the version is there, so it is released again. \\
+\bottomrule
+\end{tabular}
+\end{table}
