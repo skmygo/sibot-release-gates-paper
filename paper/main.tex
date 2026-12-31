@@ -65,7 +65,8 @@ the user cares about:
 We then asked four questions.  Which defects of the past would each method have caught before they were fixed (\S\ref{sec:history})?
 When the rules are loosened on purpose, which modifications does each method stop (\S\ref{sec:loosened})?  What does each
 method still find in the newest version (\S\ref{sec:newest})?  And does a Lean proof add anything (\S\ref{sec:lean})?  The
-last question was open by design: we committed a written criterion for doing or dropping Lean before any result existed.
+last question was open by design: we committed a written criterion for doing or dropping Lean before any result existed.  The criterion called for Lean, but one of its tests was flawed; in a corrected
+form, written after review, it does not (\S\ref{sec:lean}).
 
 \input{contributions}
 
@@ -193,6 +194,16 @@ and simulation because of scale or order, not because of a missing observer.  \t
 mechanically: the exported transition table no longer compiles against the theorems, or the model refuses a trace recorded from the
 modified program.  ``A reader thinks the model would have caught it'' does not count.
 
+\paragraph{A correction made after review.}  T3 has no control.  It counts every state that is new at (3, 3), although a second set of runs at (2, 2) shows new states too.  The first version of this
+paper said so and left it at that; a review rightly asked for the corrected criterion and its outcome.  What follows was therefore \emph{written after the fact} and is not part of the criterion committed beforehand,
+whose text and verdict stay as they were.  We wrote it down and committed it before making the new runs, but we already knew the single batch of \S\ref{sec:lean}.
+
+A batch consists of three sets of $n$ runs, each with seeds of its own: a reference and a control at (2, 2) and an enlarged set at (3, 3).  The \emph{excess} is the share of the abstract states of the enlarged set that the
+reference lacks, minus the same share for the control; it is what the larger scale adds to mere resampling.  We draw \SatBatches{} batches whose seeds occur nowhere else in this paper.  For a given $n$, the corrected T3
+\emph{fires} if the \SatConfidence{} confidence interval of the mean excess ($t$ distribution over the batches) lies entirely above 5 percentage points, \emph{does not fire} if it lies entirely below, and is \emph{undecided}
+otherwise.  The 5 is the number of the first criterion; we did not look for a better one, because we would have chosen it with a result in view.  The test is made for five values of $n$ from \SatRunsMin{} to \SatRunsMax{},
+two below and two above the \SatRuns{} runs used before.  Only the same answer at all five counts as an answer; otherwise the corrected T3 is undecided.  Lean is called for only if it fires, since the burden of proof is on the additional method.
+
 \paragraph{Attribution.}  For a loosened version this definition is enough, because the model refuses nothing in the unmodified version.  For a past
 defect it is not.  An old version also contains every defect that was repaired later, and a refusal may be due to one of those.  As for the
 simulation, a refusal therefore counts only if it is there because of \emph{this} defect: the table compiles again after the fix, or runs of that kind are
@@ -218,7 +229,7 @@ standing invariants is kept across releases, a small bounded model is checked ex
 the checker notices, and traces are replayed through the model; the traces in the reported results are synthetic.  The idea of a pre-declared gate with standing invariants is Soni's, not ours.
 The results are, in the author's words, self-graded: the checkers of the author's own runtime pass at every release and its suite at the latest, with one run on real hardware outside the model; evidence from operation is named as the next phase.  What we add is a
 measurement on a system in use: real past defects, randomly drawn loosenings of the real code rather than chosen breakages of a model, the
-project's own tests as the baseline, and a criterion that could have told us not to use a proof assistant.
+project's own tests as the baseline, and a written criterion for using a proof assistant, which in its corrected form advises against one.
 RegenHarness~\cite{wang2026regenharness} specifies such a gate for the harness of a robot: between missions a change of its configuration is accepted only if it passes a fixed set of regression cases,
 improves a measure named beforehand and is authorized for release, and the updater may not weaken its own rule of acceptance.  The paper reports missions of the harness on a real robot and a protocol for evaluating the gate, and no results of applying the gate.
 Wang et al.~\cite{wang2026tampering} call a self-modification that raises the measured performance without a real gain harness tampering.  They let a language model insert matched tampered and harmless edits into recorded changes
@@ -289,6 +300,8 @@ the recorded traces show that the program did nothing the model forbids in the r
 \item \textbf{Violations need reading.}  Which defect caused a violation was decided by reading traces.  The deciding run is stored for every claim.
 \item \textbf{One comparison was added late.}  The first sample of runs for the Lean model was much smaller than the simulation's.  The comparison on equal runs was made after we knew that
 the small one had missed D29.
+\item \textbf{The decision for Lean does not survive the correction of its criterion.}  The corrected T3 was written after review, when one batch was already known, and it takes over a threshold that was a judgement from the start.
+By that criterion this paper would have no Lean model.  What we report about Lean is the outcome of a decision made by a flawed rule, not evidence for the rule.
 \item \textbf{No production data.}  We used the version history, the tests and the code.  How often the holes were met in daily use is unknown.
 \item \textbf{The code under study is private.}  The repository contains the experiments, the proofs and all raw results, but rerunning
 them needs access to the studied system.

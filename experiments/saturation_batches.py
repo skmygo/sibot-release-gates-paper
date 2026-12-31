@@ -59,7 +59,7 @@ def share(row: dict[str, int], arm: str) -> float:
     return 100 * row[f"{arm}_new"] / row[arm]
 
 
-def judge(batches: dict[str, Any]) -> dict[str, Any]:
+def judge(batches: dict[str, Any], digits: int = 3) -> dict[str, Any]:
     if len(batches) != BATCHES:
         sys.exit(f"{len(batches)} batches instead of {BATCHES}")
     by_runs = {}
@@ -73,7 +73,7 @@ def judge(batches: dict[str, Any]) -> dict[str, Any]:
                       "excess": mean, "sd": sd, "min": min(excess), "max": max(excess), "low": low, "high": high,
                       "above_threshold": sum(e > THRESHOLD for e in excess),
                       "verdict": "fires" if low > THRESHOLD else "does not fire" if high < THRESHOLD else "undecided"}
-        by_runs[n] = {k: round(v, 3) if isinstance(v, float) else v for k, v in by_runs[n].items()}
+        by_runs[n] = {k: round(v, digits) if isinstance(v, float) else v for k, v in by_runs[n].items()}
     verdicts = {r["verdict"] for r in by_runs.values()}
     return {"by_runs": by_runs, "verdict": verdicts.pop() if len(verdicts) == 1 else "undecided"}
 

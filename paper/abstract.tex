@@ -6,7 +6,9 @@ three ways to check these rules before a release: the project's own tests, enume
 the dispatching protocol.  Of \HistDefects{} past defects, the tests of the time caught \HistTests{} (which selection makes nearly certain) and enumeration with simulation
 \HistEither{}.  Of \MutSample{} versions with a deliberately loosened condition, drawn before any result was known, the tests stopped \MutTests{} and enumeration with
 simulation \MutSim{}.  In the newest version (\NewestDate{}), whose tests all pass, the first rule holds in all \ProgCases{} enumerated cases, while the other two
-have \Holes{} open holes, each with a fixed run that reproduces it.  Whether to use Lean was decided by a criterion written down beforehand.  We proved, for any
+have \Holes{} open holes, each with a fixed run that reproduces it.  Whether to use Lean was decided by a criterion written down beforehand.  It called for Lean, but one of its tests lacked a control.  A corrected criterion, written after review and
+applied to \SatBatches{} new batches of runs, does not: at \SatRuns{} runs a larger scale adds \SatExcess{} percentage points of new states on average (\SatConfidence{} confidence interval \SatExcessLow{} to \SatExcessHigh{}), below the
+threshold of 5.  With the model we proved, for any
 number of machines and losses, that the modelled protocol does not release a commit twice under four stated conditions.  On a fixed sample of recorded runs the model
 caught \HistLean{} past defects and \MutLean{} loosened versions, all of them also caught without it.  Shown afterwards the very runs that the simulation had judged, it caught
 \HistLeanAddedOnly{} past defect that tests and simulation had both missed, by an invariant that a plain check inside the simulator covers equally well.  The proof was

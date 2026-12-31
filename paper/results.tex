@@ -143,7 +143,32 @@ from a single observation of the site, and ``no evidence that it happened'' is t
 far above the 5\% limit, so we used Lean.  T1 and T2 did not fire: every kind of R2 violation we saw also
 has a run with at most two machines and two faults, and no R2 defect was missed because of scale or order.  The control weakens this reading: \SatRuns{} fresh runs at the \emph{same} scale also gave \SatFresh{} new states.
 Most of the number says that random runs were far from exhausting even the small scale, not that scale matters.  A better criterion would
-have compared against that control.  We kept the one we had committed.
+have compared against that control.  We kept the one we had committed, and its verdict is the reason why there is a Lean model in this paper.
+
+\paragraph{The corrected criterion would not have called for Lean.}  The corrected T3, written after review (\S\ref{sec:criterion}), does not fire.  Table~\ref{tab:saturation} gives the \SatBatches{} new batches, \SatBatchRuns{} runs in all.
+At \SatRuns{} runs, the number used before, the larger scale adds \SatExcess{} percentage points of new states on average (\SatConfidence{} confidence interval \SatExcessLow{} to \SatExcessHigh{}); single batches range from \SatExcessMin{} to \SatExcessMax{},
+and \SatExcessAbove{} of \SatBatches{} exceed 5.  The answer does not depend on the number of runs: from \SatRunsMin{} to \SatRunsMax{} the mean stays between \SatExcessLeast{} and \SatExcessMost{}, and no interval reaches beyond
+\SatExcessTop{}.  The one batch behind the first verdict had an excess of \SatOldExcess{}, just above the threshold; judged alone it would have been misleading.
+
+This is the opposite of the first verdict.  As T1 and T2 did not fire either, the corrected criterion would have told us to leave Lean out.  The larger scale does add something, since every interval lies above zero, but less than the
+criterion asks for.  Most of what looked like an effect of scale is resampling: the share of new states in the control falls only from \SatControlFirst{} to \SatControlLast{} while the runs grow sixteenfold.  We therefore no longer
+claim that Lean was used here for a good reason fixed beforehand.  The decision was fixed beforehand and we followed it, but it rested on a flawed test.  The theorems, and the counts of what the model caught, do not depend on why the model was
+written.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{The corrected T3, written after review, over \SatBatches{} independent batches.  Control and enlarged: mean share, in percent, of the abstract states that the reference runs of the batch lack, at (2, 2) and at (3, 3).
+Excess: enlarged minus control, in percentage points.  The threshold is 5.}\label{tab:saturation}
+\begin{tabular}{@{}r r r r c r c r l@{}}
+\toprule
+ & & & \multicolumn{5}{c}{Excess} & \\
+\cmidrule(lr){4-8}
+Runs $n$ & Control & Enlarged & Mean & \SatConfidence{} interval & Std.\ dev. & Range of batches & Above 5 & Corrected T3 \\
+\midrule
+\tablerows{generated/saturation}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{The model.}  A file of \ModelLines{} lines describes the dispatcher's runs, the workers' release routine and the site.  Machines, runs and
 items are natural numbers without a bound, and a behaviour is a list of events of any length.  The step function is executable: the theorems and
@@ -162,7 +187,7 @@ is true.
 \end{itemize}
 
 For each of the four conditions a short counterexample shows that the theorem fails without it.  Three more theorems are about the exported
-transition table itself.
+transition table itself.  Appendix~\ref{app:lean} states all eight theorems and the four conditions and lists the events of each counterexample.
 
 \paragraph{Does the model fit the program?}  \ConfTraces{} recorded runs of the newest version, \ConfSteps{} steps, were all accepted.  They use seeds that
 were not used while the model was written.  The \SameTraces{} runs of this version that the simulation judged, \SameSteps{} steps, were all accepted as well.  An early draft of the model
@@ -245,8 +270,8 @@ The order turns around between past defects and loosened versions even within th
 The \Holes{} open holes, and that R1 held &
 Found in one version of one program (\S\ref{sec:newest}). \\
 \addlinespace
-How far finite runs are from covering the behaviour, and so the verdict of T3 &
-Measured on this program with our scenarios and faults (\S\ref{sec:lean}). \\
+How far finite runs are from covering the behaviour, and so the verdicts of T3 and of its correction &
+Measured on this program with our scenarios and faults (Table~\ref{tab:saturation}). \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Open: seen here, to be tested elsewhere}} \\
 \addlinespace[2pt]
@@ -261,7 +286,7 @@ One invariant and one hole (\S\ref{sec:lean}). \\
 
 \paragraph{What we would do in practice.}  For a system of this size we would keep the tests as the gate for every change, export and enumerate the
 transition table on every change (it takes seconds), and run the simulator when the code of dispatching or releasing changes.  We would not maintain
-the Lean model as a gate.  Beyond the cheaper methods it caught one past defect, and the invariant behind that catch can be checked in the simulator, where we would add it.  We would, however, write down
+the Lean model as a gate, and by the corrected criterion we would not have written it.  Beyond the cheaper methods it caught one past defect, and the invariant behind that catch can be checked in the simulator, where we would add it.  We would, however, write down
 the invariants and the assumptions of \emph{release once} again for the next system, because the first named a defect and the second a hole that the simulator had passed over.
 
 \section{Conclusion}
@@ -269,4 +294,5 @@ the invariants and the assumptions of \emph{release once} again for the next sys
 Three rules of a self-modifying personal agent were checked with its own tests, with enumeration and simulation of the real code, and with a Lean model.
 Rule~1 held in every case we enumerated in the newest version.  Rules~2 and~3 did not hold: we found \Holes{} open holes, although all of the project's tests pass.  Tests are the
 best defence against loosening a known condition; simulation finds what nobody had thought of, but only what its check can see.  The Lean model paid off through what it made us write down, an invariant that
-the simulation's check lacked and the assumptions behind \emph{release once}, rather than through the theorems themselves.
+the simulation's check lacked and the assumptions behind \emph{release once}, rather than through the theorems themselves.  It was written because a criterion fixed beforehand called for it.  That criterion lacked a control, and the
+corrected one, written after review, would have left the model out.
