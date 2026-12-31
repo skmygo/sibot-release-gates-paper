@@ -170,7 +170,7 @@ rule before the fix and does not after it, and we read its trace to confirm the 
 repeated by a script.
 
 A test that fails while the full suite runs is run again apart from the rest of the suite, and if it passes then, it does not count as a
-failure, because a test can fail only for being slow on a busy machine.  This holds for the suites of~(1); the tests of~(2) are run once.
+failure, because a busy machine alone can make a test fail.  This holds for the suites of~(1); the tests of~(2) are run once.
 
 \subsection{Loosened versions}\label{sec:loosenedmethod}
 
@@ -295,7 +295,7 @@ them needs access to the studied system.
 
 \section{How AI was used}\label{sec:ai}
 
-An AI system (Claude, by Anthropic) did most of the work in this paper and is listed as an author, not as a human one: it wrote the simulator, the enumeration, the Lean model and proofs,
+An AI system (Claude, by Anthropic) did most of the work in this paper and is listed as a non-human author: it wrote the simulator, the enumeration, the Lean model and proofs,
 and this text; selected and classified the historical defects under a written criterion; and searched and read the literature.
 AI sessions also wrote much of the studied system and its tests.  The human author, Hsiao Kuan Lee, set the question, the three rules, the five starting
 defects and the limits of the work, and is the Corresponding Human.  Every number in the tables is produced by a script from the raw results, and the proofs are checked by Lean;

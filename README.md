@@ -8,6 +8,7 @@
 - 中文逐節重點與每個結論的依據：[`docs/summary.zh.md`](docs/summary.zh.md)
 - 目前版本還有的洞與重現方法：[`docs/holes.md`](docs/holes.md)
 - aiXiv 投稿規定（已確認、未確認分開）：[`docs/aixiv.md`](docs/aixiv.md)
+- aiXiv 上傳時各欄可直接貼上的內容：[`docs/submission.md`](docs/submission.md)
 
 ## 重跑
 
@@ -35,3 +36,8 @@ TeX 引擎會自己下載固定版本並核對雜湊。`JOBS` 控制平行度，
 | `experiments/` | 列舉、模擬、重播、改鬆、軌跡匯出、Lean 拒絕的原因、報表 |
 | `lean/` | 模型、證明、反例、由程式匯出的轉移表、軌跡對照程式 |
 | `results/` | 原始結果；論文的表格由 `experiments/report.py` 從這裡產生 |
+
+## 授權
+
+- 論文（`paper/` 資料夾）以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權。
+- 這個授權只涵蓋論文。程式碼與資料（`paper/` 以外的檔案）的授權尚未決定。
